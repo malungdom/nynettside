@@ -6,7 +6,7 @@ offisiell: false
 oliver: true
 ---
 
-Blant ljose borneminne
+Blant ljose barneminne
 er gryta hennar mor
 Ho står på gamle tomter
 der ville blomar gror
@@ -17,7 +17,7 @@ som gamle gryta kan
 
 Gryta hennar mor,
 Gryta hennar mor, 
-Blant ljose borneminne 
+Blant ljose barneminne 
 er gryta hennar mor
 
 No er det lengje sidan

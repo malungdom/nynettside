@@ -38,4 +38,4 @@ då gret både bymann og bonde
 Dar gjekk dampen, gamle dampen,
 far or triskorna, far stilt!
 Dar gjekk dampen, gamle dampen,
-å, detta var syrgjele illt!
+å, detta var syrgjele ilt!

@@ -25,11 +25,6 @@ som blir sendt ut for å slåst
 nokon stel i frå dei mange
 dei som kjem etter oss
 
-Ein himmel full av stjerner,
-blått hav så langt du ser,
-ei jord der blomar gror,
-kan du ynskje meir?
-
 Omkved.
 
 Men sei det til alle borna
