@@ -272,6 +272,19 @@
   font-style: italic;
 }
 
+/* Heavy em dash for Gloock headings: <span class='tankestrek' aria-hidden='true'></span>.
+   Gloock's own — is a hairline (0.01em), and heavier dash characters come from
+   each device's fallback font, so this draws a bar in the proportions of an
+   em dash, a little lighter than Gloock's stems (0.145em) for elegance. */
+@utility tankestrek {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.1em;
+  margin-right: 0.3em;
+  vertical-align: 0.27em;
+  background-color: currentColor;
+}
+
 /* Link arrow for big Gloock headings: <span class='lenkjepil'>›</span>.
    › is Gloock's own glyph (unlike ❯ and similar, which come from whatever
    fallback font the device has), scaled up so its stroke matches the heading. */

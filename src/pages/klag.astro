@@ -8,11 +8,11 @@ import Layout from '@layouts/Layout.astro';
 
     <!--Form-->
     <section id='form' class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
-    <form class='form' action="https://script.google.com/macros/s/AKfycbwSHxwjnUFyK1dxptj7y6ffI_ZNxA1O71TqshZgHq0T0CHrT7xJNeQqAeY0E17Ic_IRZg/exec" method="POST">
+    <form class='form' action="https://script.google.com/macros/s/AKfycbyTQsVoYoEgIwy77G-3WWO3nVgKjoLUlXOIEIq1Z3HCRLAokSa8nhu9MHsyVCx2oecbjA/exec" method="POST">
         <h1 class='text-headline'>Send inn klage</h1>
-        <input name="email" type="email" placeholder="Email" required>
-        <input name="name" placeholder="Name" required>
-        <textarea name="message" required></textarea>
+        <input name="email" type="email" placeholder="E-postadresse" required>
+        <input name="name" placeholder="Namn" required>
+        <textarea name="message" placeholder="Skriv detaljar om lovbrotet du vil melda" required></textarea>
 
         <!-- honeypot, hidden from humans -->
         <input name="website" style="display:none" tabindex="-1" autocomplete="off">

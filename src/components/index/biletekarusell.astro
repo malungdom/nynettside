@@ -1,0 +1,120 @@
+---
+// Photo carousel in a thin main-blue frame within the margined width.
+// Slides to the next photo every 10 seconds. Shows every image in
+// public/biletekarusell (read when the site is built), in file-name order.
+//
+// The frame is 4:3, the shape of most camera photos (square on phones), and
+// never taller than the screen. Photos always show their full height: wider
+// photos lose a little at the sides, narrower (portrait) photos sit centred
+// on the frame colour. Nothing is cut from the top or bottom.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const mappe = path.join(process.cwd(), 'public', 'biletekarusell');
+const bilete = fs.existsSync(mappe)
+    ? fs.readdirSync(mappe)
+        .filter((fil) => /\.(jpe?g|png|webp|avif)$/i.test(fil))
+        .sort((a, b) => a.localeCompare(b, 'nn'))
+        .map((fil) => `/biletekarusell/${encodeURIComponent(fil)}`)
+    : [];
+---
+
+{bilete.length > 0 && (
+    <section class='margined pb-[var(--global-gap)]'>
+        <div class='biletekarusell rounded-standard' aria-label='Bilete frå Norsk Målungdom' role='region'>
+            <div class='karusell-vindauge'>
+                <div class='karusell-spor'>
+                    {bilete.map((src) => (
+                        <div class='karusell-bilete'><img src={src} alt='' decoding='async' fetchpriority='low' /></div>
+                    ))}
+                    <!-- A copy of the first photo at the end, so the slide from the last back to the first also moves forward -->
+                    {bilete.length > 1 && (
+                        <div class='karusell-bilete' aria-hidden='true'><img src={bilete[0]} alt='' decoding='async' fetchpriority='low' /></div>
+                    )}
+                </div>
+            </div>
+        </div>
+    </section>
+)}
+
+<style>
+    .biletekarusell {
+        /* Tallest the frame may be: the screen below the banner, with some air */
+        --hogd-maks: calc(100svh - var(--banner-h-desktop) - 2 * var(--hl-con-gap));
+        --forhold: 4 / 3;
+        --ramme: 0.5rem;
+        width: min(100%, calc(var(--hogd-maks) * 4 / 3));
+        margin-inline: auto;
+        padding: var(--ramme);
+        background-color: var(--main-blue);
+    }
+    @media (max-width: 767px) {
+        .biletekarusell {
+            --hogd-maks: calc(100svh - var(--banner-h-mobile) - 2 * var(--hl-con-gap));
+            --forhold: 1 / 1;
+            width: min(100%, var(--hogd-maks));
+        }
+    }
+    .karusell-vindauge {
+        aspect-ratio: var(--forhold);
+        overflow: hidden;
+        border-radius: calc(var(--rounded-standard) / 2);
+    }
+    .karusell-spor {
+        display: flex;
+        height: 100%;
+        transition: transform 0.8s ease-in-out;
+    }
+    /* One slide: the photo at full height, centred; anything wider than the
+       slide is cut evenly from the left and right */
+    .karusell-bilete {
+        flex: 0 0 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .karusell-bilete img {
+        height: 100%;
+        width: auto;
+        max-width: none;
+        flex: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .karusell-spor {
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    const INTERVALL = 10_000;
+
+    document.querySelectorAll<HTMLElement>('.biletekarusell').forEach((karusell) => {
+        const spor = karusell.querySelector<HTMLElement>('.karusell-spor');
+        if (!spor) return;
+        const tal = spor.children.length - 1; // the last one is the copy of the first
+        if (tal < 2) return;
+        let indeks = 0;
+
+        setInterval(() => {
+            indeks += 1;
+            spor.style.transition = '';
+            spor.style.transform = `translateX(-${indeks * 100}%)`;
+            // With reduced motion there's no transition, so jump back at once
+            if (getComputedStyle(spor).transitionDuration === '0s' && indeks === tal) hoppTilStart();
+        }, INTERVALL);
+
+        // Arrived at the copy of the first photo: jump to the real one, unseen
+        spor.addEventListener('transitionend', () => {
+            if (indeks === tal) hoppTilStart();
+        });
+
+        function hoppTilStart() {
+            spor!.style.transition = 'none';
+            spor!.style.transform = 'translateX(0)';
+            indeks = 0;
+            void spor!.offsetHeight; // apply the jump before the transition comes back
+        }
+    });
+</script>

@@ -22,7 +22,9 @@
   line-height: 2rem;
 }
 .fraasegnCard h1 {
-  font-size: var(--font-subhead);
+  /* Between the subheading and the page headings: 60% of the headline size */
+  font-size: calc(var(--font-headline) * 0.6);
+  line-height: 1.2;
   padding-bottom: 1.5rem;
   text-align: center;
 }

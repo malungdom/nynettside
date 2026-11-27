@@ -2,6 +2,7 @@
 import Layout from '@layouts/Layout.astro';
 import Button from '@components/ui/button.astro';
 import Hero from '@components/index/hero.astro';
+import Biletekarusell from '@components/index/biletekarusell.astro';
 import HendingListe from '@components/hendingar/hendingListe.astro';
 import { getAktiveOppslag, getKomandeHendingar } from '@components/hendingar/hendingar';
 import '@styles/globals.css';
@@ -41,7 +42,9 @@ const goalCards = [
                 </div>
             ))}
         </div>
-        <a href='/politikk' class='w-full flex justify-center p-5 rounded-xl'><h1 class='text-black text-headline font-light '>Les om politikken vår <span class='lenkjepil' aria-hidden='true'>›</span></h1></a>
+        <!-- --hl-con-gap above and below, like "Sjå alle hendingar": above is this section's own gap; below, the negative margin shrinks the larger gap between sections (--global-gap) down to --hl-con-gap -->
+        <!-- Same 3-column grid as the goal cards, so the button is exactly as wide as the middle card and lines up with it -->
+        <div class='grid grid-cols-1 md:grid-cols-3 gap-10 mb-[calc(var(--hl-con-gap)-var(--global-gap))]'><a href='/politikk' class='stor-knapp stor-knapp-lys md:col-start-2'>Les om politikken vår&nbsp;&gt;</a></div>
     </section>
     <section id='hending-section' class='bg-[var(--light-blue)] py-[var(--hl-con-gap)]'>
         <div class='margined section-1-2 items-start'>
@@ -51,17 +54,41 @@ const goalCards = [
             <HendingListe hendingar={komandeHendingar} tom='Ingen planlagde hendingar akkurat no. Sjå innom igjen seinare!' />
         </div>
         <!-- pt matches the section's bottom padding, so the link sits equally far from the events and the section's end -->
-        <a href='/hendingar' class='w-full flex justify-center px-5 pt-[var(--hl-con-gap)] rounded-xl'><h1 class='text-black text-headline font-light '>Sjå alle hendingar <span class='lenkjepil' aria-hidden='true'>›</span></h1></a>
+        <!-- Same 1:2 grid as the events above, so the button starts at the left edge of the event cards (centred on phones) -->
+        <div class='margined section-1-2 pt-[var(--hl-con-gap)]'><a href='/hendingar' class='stor-knapp stor-knapp-kvit md:col-start-2 justify-self-center md:justify-self-start'>Sjå alle hendingar&nbsp;&gt;</a></div>
     </section>
     <!-- section class='margined gap-[var(--hl-con-gap)] grid grid-cols-1 md:grid-cols-2' -->
-    <section class='margined section-3-2 pb-[var(--global-gap)]'>
-            <p class='text-subhead font-light italic-serif leading-16 text-left'>
-			    «Det språklege mangfaldet i verda er umisteleg, av di kvart språk har sin unike måte å tolka røynda på. Norske dialektar, skriftspråk og mindretalsspråk er Noregs bidrag til det globale språkmangfaldet. Det er vår oppgåve å tryggja og byggja vidare på dette bidraget.»
-			</p>
-            <h1 class='text-headline text-left'>
-                Tufta til Norsk Målungdom
-            </h1>
+    <!-- Quote in a narrow centred column (max 48rem); on phones it fills the width inside the margined gutter -->
+    <section class='margined'>
+        <figure class='max-w-3xl mx-auto grid gap-[var(--hl-con-gap)] text-center'>
+            <!-- The « » are drawn large by the .sitat styles below, so they're not in the text -->
+            <blockquote class='sitat' lang='nn'>
+                <!-- Text on one line with the tags: no space between it and the « » on phones -->
+                <p class='text-subhead font-light italic-serif leading-16'>Det språklege mangfaldet i verda er umisteleg, av di kvart språk har sin unike måte å tolka røynda på. Norske dialektar, skriftspråk og mindretalsspråk er Noregs bidrag til det globale språkmangfaldet. Det er vår oppgåve å tryggja og byggja vidare på dette bidraget.</p>
+            </blockquote>
+            <figcaption>
+                <!-- nowrap keeps the dash on the same line as "Tufta" -->
+                <h1 class='text-headline'><span class='whitespace-nowrap'><span class='tankestrek' aria-hidden='true'></span>Tufta</span> til Norsk Målungdom</h1>
+            </figcaption>
+        </figure>
     </section>
+    <!--Målgåve: a light-blue band (like the events section) holding a white card about as wide as the event cards, centred. Split 2:3, the photo left and the text right (photo below on phones)-->
+    <section class='bg-[var(--light-blue)] py-[var(--hl-con-gap)]'>
+        <div class='margined'>
+        <div class='card bg-white rounded-standard overflow-hidden max-w-4xl mx-auto grid md:grid-cols-[2fr_3fr] text-left'>
+            <div class='flex flex-col justify-center gap-3 px-5 py-8 md:px-10'>
+                <h2 class='text-subhead font-bold leading-tight'>Fordi alle monnar drar!</h2>
+                <p class='text-body'>Me er avhengige av stabil økonomi for å få frie hender til politisk arbeid. Gode målfolk har i årevis stødd oss med målgåver, og det kjem godt til nytte.</p>
+                <p class='text-body'>Har du lyst til å gje målgåve? Trykk på lenkja under for å gje eit eingongsbeløp, eller registrer deg for å verta fast gjevar anten månadleg eller årleg.</p>
+                <p class='text-body'>Viss du gjev 500 kroner eller meir i gåve, kan du få skattefrådrag.</p>
+                <p class='text-body'><a class='text-link' href='https://malungdom.hypersys.no/page/malgave/donation'>Bli målgjevar i dag &gt;</a></p>
+            </div>
+            <img src='/maalgaave.jpg' alt='' loading='lazy' class='w-full h-auto md:h-full md:object-cover md:order-first' />
+        </div>
+        </div>
+    </section>
+    <!--Biletekarusell: full-screen photos from public/biletekarusell, a new one every 10 seconds-->
+    <Biletekarusell />
 </Layout>
 
 <script>
@@ -79,6 +106,109 @@ const goalCards = [
 </script>
 
 <style>
+    /* Big section buttons ("Les om politikken vår >", "Sjå alle hendingar >"):
+       as wide as their text, black regular-weight text, and a colour that stands
+       out from the band they sit in:
+         stor-knapp-lys   light blue, for white sections
+         stor-knapp-kvit  white, for light-blue sections
+       Hover/focus: main-blue with white text, the site's activation colour. */
+    .stor-knapp {
+        display: inline-block;
+        padding: 0.55em 1.2em;
+        font-size: calc(var(--font-headline) * 0.5);
+        font-weight: 400;
+        line-height: 1.25;
+        text-align: center;
+        color: #000;
+        background-color: var(--knapp-bg);
+        border-radius: var(--rounded-standard);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .stor-knapp-lys {
+        --knapp-bg: var(--light-blue);
+    }
+    .stor-knapp-kvit {
+        --knapp-bg: #fff;
+    }
+    @media (hover: hover) {
+        .stor-knapp:hover {
+            background-color: var(--main-blue);
+            color: #fff;
+        }
+    }
+    .stor-knapp:focus-visible {
+        background-color: var(--main-blue);
+        color: #fff;
+        outline: 2px solid var(--main-blue);
+        outline-offset: 3px;
+    }
 
+    /* The quote between guillemets in the quote's own serif, thin (decoration,
+       not an eye-catcher). The marks belong to the paragraph:
+         wide screens: justified text, large marks hanging in a gutter on each
+                       side (« top left, » bottom right)
+         phones:       left-aligned text, marks inline at the start and end
+       lang='nn' on the quote lets browsers hyphenate it as Nynorsk. */
+    .sitat {
+        position: relative;
+    }
+    .sitat p {
+        hyphens: auto;
+    }
+    .sitat p::before,
+    .sitat p::after {
+        font-family: "IBM Plex Serif", serif;
+        font-style: normal;
+        color: #000;
+    }
+    /* The text after "/" is what screen readers announce: nothing.
+       The plain line first is for browsers that don't know that syntax. */
+    .sitat p::before {
+        content: '«';
+        content: '«' / '';
+    }
+    .sitat p::after {
+        content: '»';
+        content: '»' / '';
+    }
 
+    @media (min-width: 768px) {
+        .sitat {
+            padding-inline: 4.5rem;
+        }
+        .sitat p {
+            text-align: justify;
+        }
+        /* Positioned against .sitat (the paragraph itself isn't positioned) */
+        .sitat p::before,
+        .sitat p::after {
+            position: absolute;
+            font-weight: 200;
+            font-size: 7rem;
+            line-height: 1;
+        }
+        .sitat p::before {
+            top: -0.36em;
+            left: 0;
+        }
+        .sitat p::after {
+            bottom: -0.15em;
+            right: 0;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .sitat p {
+            text-align: left;
+        }
+        /* Inline, a little oversized; line-height 0 keeps the lines evenly spaced */
+        .sitat p::before,
+        .sitat p::after {
+            font-weight: 300;
+            font-size: 1.5em;
+            line-height: 0;
+            vertical-align: -0.08em;
+        }
+    }
 </style>

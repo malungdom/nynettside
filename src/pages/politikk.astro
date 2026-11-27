@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/ui/button.astro'
 import FraasegnModal from '../components/politikk/fraasegner.astro';
 import FraasegnReact from '@components/politikk/fraasegnerReact';
+import { buildDay } from '@components/hendingar/hendingar';
 
 import '@styles/globals.css';
 
@@ -30,6 +31,23 @@ const fraasegnerMetadata = await Promise.all(
 
 
 const VISIBLE_COUNT = 5;
+
+// Statements expire after five years. Split the rest of the list (after the
+// first five) into the ones still in force and the older ones, using the date
+// the site is built. Each keeps its index in the full list, which the modal uses.
+const today = buildDay();
+const cutoff = `${Number(today.slice(0, 4)) - 5}${today.slice(4)}`; // same day, five years back
+const dayOf = (date: unknown) => {
+	const d = date ? new Date(date as string | number | Date) : null;
+	return d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(0, 10) : '';
+};
+const resten = fraasegnerMetadata.slice(VISIBLE_COUNT).map((stmt, j) => ({ ...stmt, index: j + VISIBLE_COUNT }));
+const nyareFraasegner = resten.filter((stmt) => dayOf(stmt.date) >= cutoff);
+const eldreFraasegner = resten.filter((stmt) => dayOf(stmt.date) < cutoff);
+const grupper = [
+	{ key: 'nyare', items: nyareFraasegner },
+	{ key: 'eldre', items: eldreFraasegner },
+].filter((gruppe) => gruppe.items.length > 0);
 
 const politiskProgram = [
 	{
@@ -125,7 +143,8 @@ const politiskProgram = [
 			<h1 class='text-headline'>Fråsegner</h1>
 			<p class='italic-serif text-subhead'>NMU uttalar seg om aktuelle tema</p>
 		</div>
-		<nav class='fraasegn-nav my-5' data-expanded='false'>
+		<!-- Three steps: the first five → also the rest still in force (under five years old) → also the older ones -->
+		<nav class='fraasegn-nav my-5'>
 			<div class='grid grid-cols-1 gap-2 md:gap-2'>
 				{fraasegnerMetadata.slice(0, VISIBLE_COUNT).map((stmt, i) => (
 					<div id={`stmt-${i}`} class='bg-[var(--light-blue)] program-link rounded-standard'>
@@ -133,22 +152,33 @@ const politiskProgram = [
 					</div>
 				))}
 			</div>
-			{fraasegnerMetadata.length > VISIBLE_COUNT && (
-				<>
-					<div class='fraasegn-extra' id='fraasegn-extra'>
-						<div class='fraasegn-extra-inner grid grid-cols-1 gap-2'>
-							{fraasegnerMetadata.slice(VISIBLE_COUNT).map((stmt, j) => (
-								<div id={`stmt-${j + VISIBLE_COUNT}`} class='program-link bg-[var(--light-blue)] rounded-standard' style={`--i: ${j}`}>
-									<p class='px-5 text-left text-body text-white'>{stmt.title}</p>
-								</div>
-							))}
-						</div>
+			{grupper.map((gruppe) => (
+				<div class='fraasegn-extra' id={`fraasegner-${gruppe.key}`} data-open='false'>
+					<div class='fraasegn-extra-inner grid grid-cols-1 gap-2'>
+						{gruppe.items.map((stmt, j) => (
+							<div id={`stmt-${stmt.index}`} class='program-link fraasegn-item bg-[var(--light-blue)] rounded-standard' style={`--i: ${j}`}>
+								<p class='px-5 text-left text-body text-black'>{stmt.title}</p>
+							</div>
+						))}
 					</div>
-					<button type='button' class='fraasegn-toggle' aria-expanded='false' aria-controls='fraasegn-extra'>
-						<span class='fraasegn-toggle-label'>Vis alle fråsegner ({fraasegnerMetadata.length})</span>
-						<svg class='fraasegn-toggle-icon' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'></polyline></svg>
+				</div>
+			))}
+			{grupper.length > 0 && (
+				<div class='fraasegn-knappar'>
+					<!-- First step: "Vis fleire" opens the statements still in force (or the older ones, if there are none) -->
+					<button type='button' class='fraasegn-toggle' data-handling='neste'>
+						{grupper[0].key === 'nyare' ? 'Vis fleire' : 'Sjå eldre'}
+						<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'></polyline></svg>
 					</button>
-				</>
+					<button type='button' class='fraasegn-toggle' data-handling='faerre' hidden>
+						Vis færre
+						<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 15 12 9 18 15'></polyline></svg>
+					</button>
+					<button type='button' class='fraasegn-toggle' data-handling='eldre' hidden>
+						Sjå eldre
+						<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'></polyline></svg>
+					</button>
+				</div>
 			)}
 		</nav>
 	</div>
@@ -157,27 +187,42 @@ const politiskProgram = [
 </Layout>
 
 <script>
+	// Statements open in steps: step 0 shows the first five, each further step
+	// opens the next group (still in force, then older). Buttons per step:
+	//   0:              "Vis fleire"
+	//   between:        "Vis færre" + "Sjå eldre"
+	//   everything open: "Vis færre" (back to step 0)
 	const nav = document.querySelector<HTMLElement>('.fraasegn-nav');
-	const toggle = nav?.querySelector('.fraasegn-toggle');
-	const label = toggle?.querySelector('.fraasegn-toggle-label');
-	const extra = nav?.querySelector('.fraasegn-extra');
-	if (nav && toggle && label && extra) {
-		const openText = label.textContent;
-		extra.setAttribute('inert', '');
-		toggle.addEventListener('click', () => {
-			const expanded = nav.dataset.expanded !== 'true';
-			nav.dataset.expanded = String(expanded);
-			toggle.setAttribute('aria-expanded', String(expanded));
-			label.textContent = expanded ? 'Vis færre' : openText;
-			if (expanded) {
-				extra.removeAttribute('inert');
-			} else {
-				extra.setAttribute('inert', '');
-				if (nav.getBoundingClientRect().top < 0) {
-					nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
-				}
+	const groups = [...(nav?.querySelectorAll<HTMLElement>('.fraasegn-extra') ?? [])];
+	const btnNeste = nav?.querySelector<HTMLButtonElement>('[data-handling="neste"]');
+	const btnFaerre = nav?.querySelector<HTMLButtonElement>('[data-handling="faerre"]');
+	const btnEldre = nav?.querySelector<HTMLButtonElement>('[data-handling="eldre"]');
+	if (nav && groups.length && btnNeste && btnFaerre && btnEldre) {
+		let steg = 0;
+		const render = () => {
+			groups.forEach((group, i) => {
+				const open = i < steg;
+				group.dataset.open = String(open);
+				group.inert = !open;
+			});
+			btnNeste.hidden = steg !== 0;
+			btnFaerre.hidden = steg === 0;
+			btnEldre.hidden = !(steg > 0 && steg < groups.length);
+		};
+		// Keep keyboard focus on a button that's still visible after the switch
+		const focusVisible = (...buttons: HTMLButtonElement[]) => buttons.find((b) => !b.hidden)?.focus();
+
+		btnNeste.addEventListener('click', () => { steg = 1; render(); focusVisible(btnEldre, btnFaerre); });
+		btnEldre.addEventListener('click', () => { steg = Math.min(steg + 1, groups.length); render(); focusVisible(btnEldre, btnFaerre); });
+		btnFaerre.addEventListener('click', () => {
+			steg = 0;
+			render();
+			btnNeste.focus();
+			if (nav.getBoundingClientRect().top < 0) {
+				nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			}
 		});
+		render();
 	}
 
 	// Desktop: the sticky "Fråsegner" heading may follow the reader down, but
@@ -193,11 +238,11 @@ const politiskProgram = [
 				stickyHeading.style.marginBottom = '';
 				return;
 			}
-			// The expanding block grows from zero height, so its bottom tracks the
-			// last statement on show, also while it animates open or shut.
+			// The expanding blocks grow from zero height, so their bottoms track the
+			// last statement on show, also while they animate open or shut.
 			const lastBottom = Math.max(
 				visibleList.getBoundingClientRect().bottom,
-				extra?.getBoundingClientRect().bottom ?? 0,
+				...groups.map((group) => group.getBoundingClientRect().bottom),
 			);
 			const rowBottom = nav.parentElement!.getBoundingClientRect().bottom;
 			stickyHeading.style.marginBottom = `${Math.max(0, Math.round(rowBottom - lastBottom))}px`;
@@ -221,11 +266,11 @@ const politiskProgram = [
 		overflow: hidden;
 		transition: padding-top 0.5s ease-in-out;
 	}
-	.fraasegn-nav[data-expanded='true'] .fraasegn-extra {
+	.fraasegn-extra[data-open='true'] {
 		grid-template-rows: 1fr;
 	}
 	/* Same gap as the visible list above (gap-2), only once opened */
-	.fraasegn-nav[data-expanded='true'] .fraasegn-extra-inner {
+	.fraasegn-extra[data-open='true'] .fraasegn-extra-inner {
 		padding-top: 0.5rem;
 	}
 
@@ -234,18 +279,25 @@ const politiskProgram = [
 		transform: translateY(-8px);
 		transition: opacity 0.3s ease, transform 0.3s ease;
 	}
-	.fraasegn-nav[data-expanded='true'] .fraasegn-item {
+	.fraasegn-extra[data-open='true'] .fraasegn-item {
 		opacity: 1;
 		transform: none;
 		transition-delay: calc(min(var(--i), 10) * 40ms + 100ms);
 	}
 
+	/* The buttons for the current step, side by side and centred */
+	.fraasegn-knappar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.5rem;
+	}
 	.fraasegn-toggle {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		margin: 1.5rem auto 0;
 		padding: 12px 20px;
 		border-radius: 4px;
 		background-color: var(--main-blue);
@@ -261,18 +313,10 @@ const politiskProgram = [
 		transform: scale(1.04);
 		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 	}
-	.fraasegn-toggle-icon {
-		transition: transform 0.4s ease;
-	}
-	.fraasegn-nav[data-expanded='true'] .fraasegn-toggle-icon {
-		transform: rotate(180deg);
-	}
-
 	@media (prefers-reduced-motion: reduce) {
 		.fraasegn-extra,
 		.fraasegn-extra-inner,
-		.fraasegn-item,
-		.fraasegn-toggle-icon {
+		.fraasegn-item {
 			transition: none !important;
 		}
 	}

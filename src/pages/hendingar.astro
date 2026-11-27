@@ -10,6 +10,7 @@ const hendingar = await getAlleInnslag();
 <Layout currentPage='/hendingar'>
     <section class='margined grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
         <h1 class='text-headline text-center'>Tidlegare hendingar</h1>
-        <HendingListe hendingar={hendingar} />
+        <!-- About as wide as the event column on the front page -->
+        <HendingListe hendingar={hendingar} class='max-w-4xl mx-auto' />
     </section>
 </Layout>

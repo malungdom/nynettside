@@ -1,0 +1,23 @@
+---
+import Layout from '@layouts/Layout.astro';
+---
+
+<Layout>
+
+    
+
+    <!--Form-->
+    <section id='form' class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
+    <form class='form' action="https://script.google.com/macros/s/AKfycbyTQsVoYoEgIwy77G-3WWO3nVgKjoLUlXOIEIq1Z3HCRLAokSa8nhu9MHsyVCx2oecbjA/exec" method="POST">
+        <h1 class='text-headline'>Ta kontakt med oss</h1>
+        <input name="email" type="email" placeholder="E-postaddresse" required>
+        <input name="name" placeholder="Namn" required>
+        <textarea name="message" placeholder="Skriv kva du har på hjarta!" required></textarea>
+
+        <!-- honeypot, hidden from humans -->
+        <input name="website" style="display:none" tabindex="-1" autocomplete="off">
+
+        <button type="submit">Send</button>
+    </form>
+    </section>
+</Layout>

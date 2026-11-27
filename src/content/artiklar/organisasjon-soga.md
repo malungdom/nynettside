@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "Soga til Norsk Målungdom"
 date: 
 slug: organisasjon/soga
 image: 
