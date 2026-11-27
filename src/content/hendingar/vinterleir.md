@@ -11,6 +11,8 @@ bileteopphav: []
 
 29.-31. januar samlast me på Høgtun Kultursenter på Øyslebø i Marnadal for vinterleik og hyttestemning!
 
-Påmelding før 13. desember: 200 kr Påmelding etter 13. desember: 300 kr
+Påmelding før 13. desember: 200 kr 
+
+Påmelding etter 13. desember: 300 kr
 
 Reise bllir dekt av NMU og siste frist for påmelding er 17. januar.
