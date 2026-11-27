@@ -3,6 +3,7 @@ title: "Vil du jobbe i Norsk Målungdom?"
 date: 
 slug: 2023/kontormedarbeidar
 image: src/assets/images/ingen
+vis_framside: false
 ---
 #Kontormedarbeidar
 

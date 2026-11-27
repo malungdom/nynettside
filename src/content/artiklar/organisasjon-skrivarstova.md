@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/skrivarstova
 image: 
+vis_framside: false
 ---
 # Om skrivarstova
 Skrivarstova er sett saman av skrivar og kontormedarbeidar, i tillegg til leiaren. Her kan du [kontakte skrivarstova](/kontakt).

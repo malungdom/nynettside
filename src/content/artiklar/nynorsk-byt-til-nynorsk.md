@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk/byt-til-nynorsk
 image: 
+vis_framside: false
 ---
 ## Kvifor byta til nynorsk?
 

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/styringsdokument/okonomiske-foresegner
 image: 
+vis_framside: false
 ---
 _Vedtatte av landsstyret 3. november 2013. Brigda av landsstyret 21. februar 2016, 17. februar 2019, 10. mai 2020, 13. juni 2021, 12. juni 2022 og 23. april 2023, 3. mars 2025 og 15. februar 2026. 
 

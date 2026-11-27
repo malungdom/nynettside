@@ -3,6 +3,7 @@ title: "Landsmøteordliste"
 date: 
 slug: 2021/landsmote/ordliste
 image: 
+vis_framside: false
 ---
 **Absolutt fleirtal:** Fleirtal med over helvta av røystene, ogso dei blanke.
 

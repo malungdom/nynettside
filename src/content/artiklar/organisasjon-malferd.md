@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/malferd
 image: 
+vis_framside: false
 ---
 Målferdopplegget går til vanleg over to skuletimar for éin klasse av gongen, og
 

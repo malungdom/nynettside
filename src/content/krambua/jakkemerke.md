@@ -1,5 +1,6 @@
 ---
 name: "Jakkemerke"
-pris: "20stk for 100 kroner"
+pris: "7 kroner (20 stk for 100 kroner)"
 image: "/krambua/jakkemerke.png"
+rekkjefolgje: 5
 ---

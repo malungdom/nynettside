@@ -4,9 +4,12 @@ import CTAcard from '@components/index/CTAcard.astro';
 const { id: divId } = Astro.props;
 ---
 
-<div id={divId}>
-    <div class='slide-up delay-2 w-full h-auto'>
-    	<div id='hero-gradient' class='hidden md:block absolute inset-0 w-full h-full bg-linear-to-t from-(--main-lav)/20 via-white/5 to-black/50'/>
+<!-- The whole hero slides in as one: the photo, and on mobile the headline and sign-up card below it -->
+<div id={divId} class='slide-up delay-2'>
+    <!-- relative: the gradient and foreground overlays cover only the photo -->
+    <div class='relative w-full h-auto'>
+    	<!-- Black at the top, via white, to purple at the bottom (matching the purple sign-up button). Same on all screen sizes. -->
+    	<div id='hero-gradient' class='absolute inset-0 w-full h-full bg-linear-to-t from-(--main-lav)/20 via-white/5 to-black/50'/>
         <div id='hero-foreground' class='absolute w-full h-full flex flex-col justify-between'>
             <div id='hero-headline' class='hidden md:block size-fit mx-auto mt-5 md:mt-10 p-0 md:p-0 md:px-5 rounded-[5px] card card-green card-flat'>
                 <h1 class='text-white text-headline p-0'>Ver med og kjemp for språket vårt!</h1>
@@ -16,9 +19,20 @@ const { id: divId } = Astro.props;
         <img src='/smib.webp' class='w-full h-auto md:h-[calc(100svh-var(--banner-h-desktop))] md:object-center md:object-cover'>
     </div>
     <div id='headline-CTA-mobile' class='md:hidden'>
-        <h1 id='headline-mobile' class='m-5 text-center text-headline pt-2'>
+        <h1 id='headline-mobile' class='bg-[var(--main-green)] text-white text-center text-headline px-5 py-8'>
             Ver med og kjemp for språket vårt!
         </h1>
         <CTAcard id='CTA-mobile'/>
-    <div/>
+    </div>
 </div>
+
+<style>
+    /* Equal green above and below the letters: trim the line box to the
+       capitals at the top and the baseline at the bottom, so py-8 is measured
+       from the text itself and not from the font's built-in extra space.
+       Browsers without text-box support fall back to plain equal padding. */
+    #headline-mobile {
+        line-height: 1.15;
+        text-box: trim-both cap alphabetic;
+    }
+</style>

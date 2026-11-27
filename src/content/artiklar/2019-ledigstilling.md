@@ -3,6 +3,7 @@ title: "Norsk Målungdom søkjer prosjektleiar"
 date: 
 slug: 2019/ledigstilling
 image: src/assets/images/ingen
+vis_framside: false
 ---
 Norsk Målungdom er ein landsfemnande ungdomsorganisasjon som jobbar for at alle skal ha høve og rett til å bruke dialekten sin og å skrive nynorsk. Frå 27. til 29. september inviterer vi medlemmane våre til ei talentutviklingstilskiping, der vi skal byggje medlemmar til å bli engasjerte, kunnskapsrike potensielle tillitsvalde. Vi søkjer etter ein prosjektleiar til å leie arbeidet med å førebu, gjennomføre og evaluere dette prosjektet. 
 

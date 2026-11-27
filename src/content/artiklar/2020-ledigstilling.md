@@ -3,6 +3,7 @@ title: "Norsk Målungdom søker kontormedarbeidar"
 date: 
 slug: 2020/ledigstilling
 image: src/assets/images/ingen
+vis_framside: false
 ---
 Norsk Målungdom søker kontormedarbeidar i 50 % stilling til kontoret vårt i Oslo. Søknadsfristen er 1. juni, med ønske om tiltreding frå august. 
 

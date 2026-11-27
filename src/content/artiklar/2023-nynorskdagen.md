@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: 2023/nynorskdagen
 image: src/assets/images/ingen
+vis_framside: false
 ---
 Den 12. mai 1885 gjorde Stortinget eit historisk vedtak. Då vedtok Stortinget å likestille nynorsk og bokmål gjennom «jamstillingsvedtaket». Dagen kallar me nynorskdagen, og vi vonar alle medlemene og lokallaga våre vil vere med på å spreie ordet. Målet er å få sjå litt meir nynorsk rundt oss, særskilt på plassar der vi vanlegvis ikkje ser han.
 

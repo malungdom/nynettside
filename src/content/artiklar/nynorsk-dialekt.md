@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk/dialekt
 image: 
+vis_framside: false
 ---
 Nynorsk byggjer på dei norske dialektane. Då Ivar Aasen sette saman landsmålet,
 

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/soga
 image: 
+vis_framside: false
 ---
 **2021:** NMU feirar 60 år med jubileumssamling i Lillestrøm, digitale utstillingar og arbeid med eit jubileumshefte. Det blir lagt ned mykje arbeid i å få rydda arkivet etter Norsk Målungdom. Nynorsk kultursentrum er god hjelp arbeidet, og vert for utstillinga. Det andre digitale landsmøtet blir halde, og møtelyden vedtek Program for språk i akademia og høgare utdanning. Stortinget vedtek endeleg ei ny språklov, som organisasjon har jobba med i fleire år. 
 

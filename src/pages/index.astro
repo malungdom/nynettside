@@ -2,8 +2,13 @@
 import Layout from '@layouts/Layout.astro';
 import Button from '@components/ui/button.astro';
 import Hero from '@components/index/hero.astro';
-import Hendingar from '@components/index/hendingar.astro';
+import HendingListe from '@components/hendingar/hendingListe.astro';
+import { getAktiveOppslag, getKomandeHendingar } from '@components/hendingar/hendingar';
 import '@styles/globals.css';
+
+// Current notices (newest first), then events from today on (soonest first).
+// Decided when the site is built.
+const komandeHendingar = [...await getAktiveOppslag(), ...await getKomandeHendingar()];
 
 const goalCards = [
     {
@@ -36,19 +41,21 @@ const goalCards = [
                 </div>
             ))}
         </div>
-        <a href='/politikk' class='w-full flex justify-center p-5 rounded-xl'><h1 class='text-[var(--text-lav)] text-headline font-light '>Les om politikken vår ></h1></a>
+        <a href='/politikk' class='w-full flex justify-center p-5 rounded-xl'><h1 class='text-black text-headline font-light '>Les om politikken vår <span class='lenkjepil' aria-hidden='true'>›</span></h1></a>
     </section>
     <section id='hending-section' class='bg-[var(--light-blue)] py-[var(--hl-con-gap)]'>
         <div class='margined section-1-2 items-start'>
             <div class='sticky-center'>
                 <h1 class='text-center h-full mx-auto md:text-left text-headline text-black'>Kvissleis skjer fram&shy;over?</h1>
             </div>
-            <Hendingar />
+            <HendingListe hendingar={komandeHendingar} tom='Ingen planlagde hendingar akkurat no. Sjå innom igjen seinare!' />
         </div>
+        <!-- pt matches the section's bottom padding, so the link sits equally far from the events and the section's end -->
+        <a href='/hendingar' class='w-full flex justify-center px-5 pt-[var(--hl-con-gap)] rounded-xl'><h1 class='text-black text-headline font-light '>Sjå alle hendingar <span class='lenkjepil' aria-hidden='true'>›</span></h1></a>
     </section>
     <!-- section class='margined gap-[var(--hl-con-gap)] grid grid-cols-1 md:grid-cols-2' -->
-    <section class='margined section-3-2'>
-            <p class='text-subhead font-light italic leading-16 text-left'>
+    <section class='margined section-3-2 pb-[var(--global-gap)]'>
+            <p class='text-subhead font-light italic-serif leading-16 text-left'>
 			    «Det språklege mangfaldet i verda er umisteleg, av di kvart språk har sin unike måte å tolka røynda på. Norske dialektar, skriftspråk og mindretalsspråk er Noregs bidrag til det globale språkmangfaldet. Det er vår oppgåve å tryggja og byggja vidare på dette bidraget.»
 			</p>
             <h1 class='text-headline text-left'>

@@ -3,6 +3,7 @@ title: "Vinterleiren 2017"
 date: 
 slug: 2017/vinterleir
 image: 
+vis_framside: false
 ---
 Ski og skulering, kos og kakao, hen og nynorsk i NRK – og mykje anna står på
 

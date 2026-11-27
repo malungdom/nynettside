@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk
 image: 
+vis_framside: false
 ---
 #### subpage-block ####
 

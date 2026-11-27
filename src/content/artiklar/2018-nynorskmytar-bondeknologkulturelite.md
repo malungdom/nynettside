@@ -3,6 +3,7 @@ title: "Nynorsk er eit språk for bondeknølar eller kultureliten"
 date: 
 slug: 2018/nynorskmytar/bondeknologkulturelite
 image: 
+vis_framside: false
 ---
 # 
 

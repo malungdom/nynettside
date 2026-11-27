@@ -1,7 +1,10 @@
 ---
 import { getCollection, reference, render } from 'astro:content'
 import Layout from '../layouts/Layout.astro';
+import Button from '@components/ui/button.astro';
+import { bileteUrl } from '@components/bilete/bilete';
 import '../styles/globals.css';
+import '@styles/artikkel.css';
 
 export async function getStaticPaths() {
     const [articles, hendingar] = await Promise.all([getCollection('artiklar'), getCollection('hendingar')]);
@@ -19,6 +22,10 @@ const { Content } = await render(article);
 const [articles, hendingar] = await Promise.all([getCollection('artiklar'), getCollection('hendingar')]);
 const allItems = [...articles, ...hendingar];
 const thisSlug = article.data.slug.toString();
+
+const imageSrc = bileteUrl(article.data.image);
+// Events with a sign-up link get a "Meld deg på!" button
+const paameldingslenkje = typeof article.data.paameldingslenkje === 'string' ? article.data.paameldingslenkje.trim() : '';
 
 let subpages = allItems
     .filter((page) => page.data.slug.toString().startsWith(thisSlug) && page.data.slug.toString() != thisSlug)
@@ -51,69 +58,18 @@ let subpages = allItems
 
 <Layout>
     <!-- Padding, not margin, for the side gutter: w-full plus margins made the page wider than the screen -->
-    <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto text-center gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] grid grid-cols-1'>
+    <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto text-center gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] grid grid-cols-1'>
         <h1 class='text-headline break-words'>{article.data.title}</h1>
-        {article.data.image ? <img src={article.data.image} class='w-full'> : <div/>}
+        {imageSrc ? <img src={imageSrc} class='w-full'> : <div/>}
+        {paameldingslenkje && (
+            <Button id='paamelding-knapp' colorSet='lav' path={paameldingslenkje} class='w-full'>
+                <p>Meld deg på!</p>
+            </Button>
+        )}
         <div class='content min-w-0'>
             <Content />
         </div>
     </div>
 </Layout>
 
-<style is:global>
-    @reference '../styles/globals.css';
-
-    .content {
-        text-align: left;
-        display: grid;
-        gap: 3rem;
-        /* Long words and URLs wrap instead of widening the page */
-        overflow-wrap: break-word;
-    }
-    .content > * {
-        min-width: 0;
-    }
-    .content img,
-    .content table {
-        max-width: 100%;
-    }
-
-    .content p, .content ul, .content ol {
-        line-height: 2.5rem;
-        font-size: var(--font-body);
-    }
-
-    .content ul > li {
-        text-indent: -5px;
-    }
-    .content ul > li:before {
-        content: '—';
-        padding-right: 1rem;
-        text-indent: -5px;
-    }
-    .content ol {
-        list-style-type: decimal;
-        list-style-position: inside;
-        
-    }
-
-    .content h1 {
-        font-family: 'Source Sans Pro', sans-serif;
-        font-size: var(--font-subhead);
-    }
-    .content h2 {
-        font-family: 'Source Sans Pro', sans-serif;
-        font-size: var(--font-subhead);
-        font-weight: 200;
-    }
-    .content small {
-        font-size: var(--font-body);
-        font-style: italic;
-        font-weight: 200;
-    }
-    .content p a {
-        @apply inline-block transition-all duration-150 hover:translate-x-1;
-        max-width: 100%;
-        color: var(--text-lav);
-    }
-</style>
+<!-- The .content article styles live in src/styles/artikkel.css (shared with /omnmu) -->

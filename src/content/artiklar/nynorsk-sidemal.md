@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk/sidemal
 image: 
+vis_framside: false
 ---
 Heilt sidan ordninga med obligatorisk sidemål vart innførd for snart hundre år
 

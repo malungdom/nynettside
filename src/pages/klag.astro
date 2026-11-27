@@ -3,10 +3,15 @@ import Layout from '@layouts/Layout.astro';
 ---
 
 <Layout>
-    <h1>Send inn klage</h1>
-    <form class='flex flex-col' action="https://script.google.com/macros/s/AKfycbwSHxwjnUFyK1dxptj7y6ffI_ZNxA1O71TqshZgHq0T0CHrT7xJNeQqAeY0E17Ic_IRZg/exec" method="POST">
-        <input name="name" placeholder="Name" required>
+
+    
+
+    <!--Form-->
+    <section id='form' class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
+    <form class='form' action="https://script.google.com/macros/s/AKfycbwSHxwjnUFyK1dxptj7y6ffI_ZNxA1O71TqshZgHq0T0CHrT7xJNeQqAeY0E17Ic_IRZg/exec" method="POST">
+        <h1 class='text-headline'>Send inn klage</h1>
         <input name="email" type="email" placeholder="Email" required>
+        <input name="name" placeholder="Name" required>
         <textarea name="message" required></textarea>
 
         <!-- honeypot, hidden from humans -->
@@ -14,4 +19,5 @@ import Layout from '@layouts/Layout.astro';
 
         <button type="submit">Send</button>
     </form>
+    </section>
 </Layout>

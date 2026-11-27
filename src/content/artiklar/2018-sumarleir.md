@@ -3,6 +3,7 @@ title: "Sumarleir 2018"
 date: 
 slug: 2018/sumarleir
 image: src/assets/images/<img src="slbanner.png" alt="">
+vis_framside: false
 ---
 # Påmelding
 ## ## Påmelding er lukka.

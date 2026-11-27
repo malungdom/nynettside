@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/tilskipingar
 image: 
+vis_framside: false
 ---
 Tilskipingane finn du under kvart sitt år:
 

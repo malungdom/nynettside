@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2017-2018
 image: 
+vis_framside: false
 ---
 Vedteke av landsmøtet på Sandane 31 mars til 2. april
 

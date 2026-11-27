@@ -3,6 +3,7 @@ title: "Landsmøtet 2026"
 date: 
 slug: 2026/landsmote
 image: 
+vis_framside: false
 ---
 # # Praktisk
 

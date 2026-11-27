@@ -3,6 +3,7 @@ title: "Fadderordninga"
 date: 
 slug: lokallag/fadder
 image: src/assets/images/none
+vis_framside: false
 ---
 **Sebastian Vinsent Natvik**
 

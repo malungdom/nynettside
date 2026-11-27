@@ -3,6 +3,7 @@ title: "Vinterleiren 2018"
 date: 
 slug: 2018/vinterleir
 image: 
+vis_framside: false
 ---
 # Program
 

@@ -3,6 +3,7 @@ title: "Språk i skulen"
 date: 
 slug: politikk/program/sprak-i-skulen
 image: 
+vis_framside: false
 ---
 <small>Vedteke på landsmøtet i Norsk Målungdom 15.–17. mars 2013. Brigda på landsmøtet i Norsk Målungdom 21.–23. mars 2014, 1.–3. april 2016,  31. mars–2. april 2017, 16.–18. mars 2018, 29.–31. mars 2019, 24.–25. april 2021 og 21.–23. april 2023. </small> 
 

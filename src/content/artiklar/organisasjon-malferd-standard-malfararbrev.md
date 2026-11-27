@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/malferd/standard-malfararbrev
 image: 
+vis_framside: false
 ---
 # Tilbod om målferd
 

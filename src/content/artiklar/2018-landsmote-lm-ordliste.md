@@ -3,6 +3,7 @@ title: "Landsmøteordliste"
 date: 
 slug: 2018/landsmote/lm-ordliste
 image: 
+vis_framside: false
 ---
 **Oppslagsord:** Forklaring 
 

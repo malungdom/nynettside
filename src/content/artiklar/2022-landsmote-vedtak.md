@@ -3,6 +3,7 @@ title: "Vedtak frå landsmøtet 2021"
 date: 
 slug: 2022/landsmote/vedtak
 image: 
+vis_framside: false
 ---
 # Val
 **Sentralstyret**<br>

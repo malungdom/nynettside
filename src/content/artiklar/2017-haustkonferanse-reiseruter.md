@@ -3,6 +3,7 @@ title: "Reiseruter"
 date: 
 slug: 2017/haustkonferanse/reiseruter
 image: 
+vis_framside: false
 ---
 # Generelt om reise
 I år skal haustkonferansen vere i Drammen. 

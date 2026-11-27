@@ -3,6 +3,7 @@ title: "Jubileumssamling"
 date: 
 slug: 2021/jubileumssamling
 image: src/assets/images/HK21banner.jpg
+vis_framside: false
 ---
 # # Vi feirar 60 år!
 

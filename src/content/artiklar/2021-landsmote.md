@@ -3,6 +3,7 @@ title: "Landsmøte 2021"
 date: 
 slug: 2021/landsmote
 image: 
+vis_framside: false
 ---
 # Kom på landsmøtet!
 Landsmøtet avgjer kva NMU skal meine og arbeide med i året som kjem. Her kan du lese [landsmøtekunngjeringa](https://drive.google.com/file/d/1Npo2Mcq29NnDCDAZs21rzcQzcjjTXFab/view?usp=sharing).

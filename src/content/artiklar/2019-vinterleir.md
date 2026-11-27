@@ -3,6 +3,7 @@ title: "Vinterleiren 2019"
 date: 
 slug: 2019/vinterleir
 image: src/assets/images/vlski1.jpg
+vis_framside: false
 ---
 # Program
 Vinterleiren 2019 har dialekttema! 

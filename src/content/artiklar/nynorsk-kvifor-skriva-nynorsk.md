@@ -3,6 +3,7 @@ title: "Kvifor skriva nynorsk?"
 date: 
 slug: nynorsk/kvifor-skriva-nynorsk
 image: 
+vis_framside: false
 ---
 Nynorsk er eit skriftspråk som høver for alle, same kvar ein kjem frå og kva dialekt ein talar. Alle dialektane i Noreg har utvikla seg frå gamalnorsk. Ved å byggja på dialektane i heile landet, tek nynorsken vare på den norske tradisjonen. Nynorsken er demokratisk, av di han byggjer på talemålet i alle delane av landet.
 

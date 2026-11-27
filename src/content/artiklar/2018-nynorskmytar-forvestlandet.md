@@ -3,6 +3,7 @@ title: "Nynorsk er eit språk for Vestlandet"
 date: 
 slug: 2018/nynorskmytar/forvestlandet
 image: 
+vis_framside: false
 ---
 # 
 

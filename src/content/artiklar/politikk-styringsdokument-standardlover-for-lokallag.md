@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/styringsdokument/standardlover-for-lokallag
 image: 
+vis_framside: false
 ---
 *Vedtekne på landsmøtet i Ørsta 2010. Brigda på landsmøtet i Gloppen 2017 og Bergen 2022.*
 

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/styringsdokument/lovene
 image: 
+vis_framside: false
 ---
 <small>Vedtekne på landsmøtet i Norsk Målungdom 12. mars 1989. Brigda på landsmøtet i Norsk Målungdom 15.–17. mars 1991, 13.–15. mars 1992, 12.–14. mars 1993, 31. mars–2. april 1995, 15.–17. mars 1996, 18.–20. mars 1999, 17.–19. mars 2000, 17.–19. mars 2002, 19.–21. mars 2004, 18.–20. mars 2005, 24.–26. mars 2006, 28.–30. mars 2008, 19.–21. mars 2010, 25.–27. mars 2011, 15.–17. mars 2013, 21.–23. mars 2014, 20.–22. mars 2015, 1.–3. april 2016, 31. mars–2. april 2017, 16.–18. mars 2018, 29.–31. mars 2019, 14.-15. november 2020 (omframt), 24.–25. april 2021, 18.–20. mars 2022, 21.–23. april 2023 og 5.–7. april 2024. </small>
 

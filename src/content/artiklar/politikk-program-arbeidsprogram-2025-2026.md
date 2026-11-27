@@ -3,6 +3,7 @@ title: "Arbeidsprogram 2025-2026"
 date: 
 slug: politikk/program/arbeidsprogram/2025-2026
 image: 
+vis_framside: false
 ---
 <small>Vedteke av landsmøtet i Drammen 4. - 6. april 2025.</small>
 

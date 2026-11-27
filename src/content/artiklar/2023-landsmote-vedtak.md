@@ -3,6 +3,7 @@ title: "Vedtak frå landsmøtet 2023"
 date: 
 slug: 2023/landsmote/vedtak
 image: 
+vis_framside: false
 ---
 # Val
 **Sentralstyret**<br>

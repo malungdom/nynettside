@@ -3,6 +3,7 @@ title: "Den nynorske draumelæraren"
 date: 
 slug: nynorsk/den-nynorske-draumeleraren
 image: src/assets/images/ingen
+vis_framside: false
 ---
 # Om heftet «Den nynorske draumelæraren»
 I 2016 hadde Pedagogstudentene og Norsk Målungdom kampanjen «Framtidas

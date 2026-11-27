@@ -3,6 +3,7 @@ title: "Landsmøte 2020"
 date: 
 slug: 2020/landsmote
 image: 
+vis_framside: false
 ---
 # Kom på landsmøtet!
 Frå 27. til 29. mars skipar vi til landsmøte for å avgjere kva NMU skal meine og arbeide med i året som kjem. Her kan du lese [landsmøtekunngjeringa](https://drive.google.com/a/malungdom.no/file/d/1LG2HuZCXn8QPJhtzbVM1jsmkmLicIVN_/view?usp=sharing).

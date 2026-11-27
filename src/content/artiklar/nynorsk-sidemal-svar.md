@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk/sidemal/svar
 image: 
+vis_framside: false
 ---
 Du vert ofte bombardert med mange ulike spørsmål, påstandar og motargument
 

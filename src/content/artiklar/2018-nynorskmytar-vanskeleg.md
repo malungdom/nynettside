@@ -3,6 +3,7 @@ title: "Nynorsk er vanskeleg(are) enn bokmål"
 date: 
 slug: 2018/nynorskmytar/vanskeleg
 image: 
+vis_framside: false
 ---
 Me har alle ei magekjensle for om eit språk er lett eller vanskeleg. Somme tykkjer engelsk er lett, medan andre tykkjer han er vanskelegare, og dei fleste som er vaksne opp med norsk som fyrstespråk, kan vere samde om at kinesisk må vere vanskeleg. Når me snakkar om kor vanskeleg eit språk er i kvardagen, snakkar me ikkje om den faktiske grammatiske kompleksiteten til språket. Den kan me måle og vurdere på ein vitskapleg måte ut i frå ulike kriterium, som kva bøyingsformer som finst, korleis desse kjem til uttrykk i språket, kva type lydar som finst, eller korleis orda er bygde opp. Men den grammatiske kompleksiteten til eit språk har ikkje nødvendigvis så mykje med å gjere kor vanskeleg me opplever at eit språk er.
 

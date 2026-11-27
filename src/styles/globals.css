@@ -66,6 +66,9 @@
 
     --margined-max-width: 1500px;
 
+    /* The site's corner rounding. .rounded-standard and .form use it. */
+    --rounded-standard: 5px;
+
     --bleed: calc(max(0px, (100vw - var(--margined-max-width)) / 2) + 15px);
   }
 
@@ -157,11 +160,96 @@
   }
 
   .rounded-standard {
-    border-radius: 5px;
+    border-radius: var(--rounded-standard);
   }
 
   .rounded-small {
     border-radius: 0px;
+  }
+
+  /* Form: a light-blue card for simple forms, with white fields.
+     Use it straight on <form class='form'>. It fills its container, so set
+     the width with the container (e.g. .margined). Put labels around fields,
+     <label>Namn <input></label>, to get the label above the field.
+     The card surface and shadow come from the .card rule further down.
+
+     These are defaults only: they sit in the base layer and use :where() to
+     keep specificity at a bare element, so any class you add (text-headline,
+     text-body, rounded-small, card-green, Tailwind utilities) wins over them. */
+  :where(.form) {
+    --card-bg: var(--light-blue);
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    padding: 2rem;
+    border-radius: var(--rounded-standard);
+    text-align: center;
+  }
+  :where(.form) label {
+    display: grid;
+    gap: 0.35rem;
+    text-align: left;
+    font-size: var(--font-body);
+    font-weight: 600;
+  }
+  :where(.form) :is(input, textarea, select):where(:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'])) {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    background-color: #fff;
+    border: 1px solid rgb(0 99 125 / 0.25);
+    border-radius: var(--rounded-standard);
+    font: inherit;
+    font-weight: 400;
+    /* 16px or more, or iOS zooms the page when a field gets focus */
+    font-size: max(1rem, var(--font-body));
+    text-align: left;
+    color: #000;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  :where(.form) textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+  :where(.form) ::placeholder {
+    color: #6b7b80;
+  }
+  :where(.form) :is(input, textarea, select):focus-visible {
+    outline: none;
+    border-color: var(--main-blue);
+    box-shadow: 0 0 0 3px rgb(0 99 125 / 0.25);
+  }
+  /* Only after the visitor has touched the field, not on page load */
+  :where(.form) :is(input, textarea, select):user-invalid {
+    border-color: #b42318;
+  }
+  :where(.form) :is(button, input):where([type='submit']) {
+    justify-self: center;
+    min-width: 10rem;
+    padding: 0.75rem 1.75rem;
+    background-color: var(--main-green);
+    border-radius: var(--rounded-standard);
+    font-size: var(--font-body);
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  /* main-blue is the site's activation colour */
+  :where(.form) :is(button, input):where([type='submit']):hover {
+    background-color: var(--main-blue);
+  }
+  :where(.form) :is(button, input):where([type='submit']):focus-visible {
+    outline: 2px solid var(--main-blue);
+    outline-offset: 3px;
+  }
+  :where(.form) :is(button, input):where([disabled]) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  @media (max-width: 768px) {
+    :where(.form) {
+      padding: 1.25rem;
+    }
   }
 }
 
@@ -179,12 +267,75 @@
   @apply inline-block transition-all duration-150 hover:translate-x-1;
   color: var(--text-lav);
 }
+@utility italic-serif {
+  font-family: "IBM Plex Serif", serif;
+  font-style: italic;
+}
+
+/* Link arrow for big Gloock headings: <span class='lenkjepil'>›</span>.
+   › is Gloock's own glyph (unlike ❯ and similar, which come from whatever
+   fallback font the device has), scaled up so its stroke matches the heading. */
+@utility lenkjepil {
+  display: inline-block;
+  font-size: 1.5em;
+  line-height: 0;
+  vertical-align: -0.06em;
+  margin-left: 0.1em;
+}
+
+/* Link rows (Politiske program on /politikk, Undersider on /omnmu).
+   Instant highlight in, short fade out; background and text share one
+   transition so they always move together. Kept outside the layers on
+   purpose: they override Tailwind colour classes on the same element,
+   as they did when they lived in politikk.astro. */
+.program-nav {
+  --hover-in: 40ms;
+  --hover-out: 280ms;
+}
+.program-link {
+  position: relative;
+  display: block;
+  padding-block: 1.25rem;
+  color: #000;
+  transition:
+    background-color var(--hover-out) cubic-bezier(0.25, 1, 0.5, 1),
+    color var(--hover-out) cubic-bezier(0.25, 1, 0.5, 1);
+}
+/* Stretch the hover area over half the gap on each side so the cursor never falls between rows */
+.program-link::after {
+  content: '';
+  position: absolute;
+  inset: -0.25rem 0;
+}
+.program-link p {
+  color: inherit;
+  transition: none;
+}
+@media (hover: hover) {
+  .program-link:hover {
+    background-color: var(--main-blue);
+    color: #fff;
+    transition-duration: var(--hover-in);
+    transition-timing-function: linear;
+  }
+}
+.program-link:focus-visible {
+  background-color: var(--main-blue);
+  color: #fff;
+  outline: 2px solid var(--main-darkgreen);
+  outline-offset: 2px;
+  transition-duration: var(--hover-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  .program-link {
+    transition: none;
+  }
+}
 
 
 @layer components {
-  /* Card: shared surface for all card-like boxes.
-	   Colour is set with a modifier class (or by overriding --card-bg). */
-  .card {
+  .card,
+  .form {
     background-color: var(--card-bg, var(--light-grey));
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
     transition: all 0.6s ease-in-out;

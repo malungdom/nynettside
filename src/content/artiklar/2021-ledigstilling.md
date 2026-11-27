@@ -3,6 +3,7 @@ title: "Vil du jobbe i Norsk Målungdom?"
 date: 
 slug: 2021/ledigstilling
 image: src/assets/images/ingen
+vis_framside: false
 ---
 Norsk Målungdom søker kontormedarbeidar i 50 % stilling til kontoret vårt i Oslo. Søknadsfristen er 1. august, med ønske om tiltreding frå september. 
 

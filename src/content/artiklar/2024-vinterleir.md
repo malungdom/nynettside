@@ -3,6 +3,7 @@ title: "Vinterleir på Eina 2024"
 date: 
 slug: 2024/vinterleir
 image: src/assets/images/vl20ski.jpg
+vis_framside: false
 ---
 # Praktisk
 **Kvar**: Skogstad leirstad på Eina på Toten <br/>

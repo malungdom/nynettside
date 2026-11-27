@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/tilskipingar/informasjon-til-foresette
 image: 
+vis_framside: false
 ---
 - Me har alltid ansvarlege vaksne tilstades på alle tilskipingar. Det er alltid
 

@@ -3,6 +3,7 @@ title: "Landsmøte 2022"
 date: 
 slug: 2022/landsmote
 image: 
+vis_framside: false
 ---
 # Kom på landsmøtet!
 Landsmøtet avgjer kva NMU skal meine og arbeide med i året som kjem. Her kan du lese [landsmøtekunngjeringa](https://drive.google.com/file/d/1N4xr8vFSTVkdHHRHWSGXbgiO7fNtBgwk/view?usp=sharing).

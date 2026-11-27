@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2022-2023
 image: 
+vis_framside: false
 ---
 <small>Vedteke av landsmøtet 18.–20. mars 2022.</small>
 

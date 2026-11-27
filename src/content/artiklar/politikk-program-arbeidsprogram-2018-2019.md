@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2018-2019
 image: 
+vis_framside: false
 ---
 <small>Vedteke av landsmøtet i Drammen 16. til 18. mars 2018.</small>
 

@@ -1,0 +1,109 @@
+---
+import Layout from '@layouts/Layout.astro';
+import '@styles/globals.css';
+import '@styles/artikkel.css';
+
+// Subpages listed under "Undersider". Add one line per page:
+//   { title: 'Namn på sida', path: '/omnmu/lenkje' },
+// Use ­ (soft hyphen) inside long words where they may break, as on /politikk.
+const undersider = [
+	{ title: 'Finn lokallag', path: '/omnmu/finn-lokallag' },
+];
+---
+
+<Layout currentPage='/omnmu'>
+	<!--Hero-seksjon-->
+	<div>
+	<section class='grid grid-cols-1 md:grid-cols-[3fr_3fr] bg-white'>
+		<div class='flex flex-col gap-10 justify-around md:pl-[var(--bleed)] md:pr-20 md:py-15 max-md:pb-10 my-0'>
+			<h1 class='text-center md:text-[3cqi] bg-[var(--main-green)] max-md:rounded-none text-white p-5'>Om NMU</h1>
+			<p class='text-subhead text-left italic-serif max-md:px-5'>
+				Me er ein landsdekkjande ungdomsorganisasjon som jobbar for nynorsk, dialektar og språkmangfald.
+				<br/>
+				<br/>
+				Me arbeider for at alle skal ha høve og rett til å skrive nynorsk, for å take vare på det språklege mangfaldet og å styrkje dei språklege rettane.
+
+				<br/>
+				<br/>
+				Me har rundt 1200 medlemar og har lokallag over heile landet. Bli med i eitt av dei i dag!
+			</p>
+		</div>
+		<div class='max-md:order-first'>
+			<img src='/gruppebilete.JPG' alt='Gruppebilete av medlemmer i Norsk Målungdom' class='block w-full md:w-[100svw] overflow-visible' />
+		</div>
+	</section>
+	<!--Undersider-->
+	<div class='bg-[var(--light-blue)] py-40 max-md:py-12'>
+	<section class='margined section-3-2 relative items-start'>
+		<nav class='program-nav grid grid-cols-1 gap-2 p-0'>
+			{undersider.map((side) => (
+				<a href={side.path} class='program-link bg-white rounded-standard'>
+					<p class='px-5 w-full text-left text-body'>{side.title}</p>
+				</a>
+			))}
+		</nav>
+		<div class='sticky-center grid gap-[var(--hl-con-gap)] max-md:order-first'>
+			<h1 class='text-headline'>Undersider</h1>
+		</div>
+	</section>
+	</div>
+	</div>
+	<!--Om oss: same layout as the body text of an article-->
+	<!-- The heading sits outside .content, as on article pages: inside it, h1 is styled as a smaller in-text heading -->
+	<section class='w-full max-w-4xl px-5 md:px-0 mx-auto grid gap-[var(--hl-con-gap)] text-center pb-[var(--global-gap)]'>
+		<h1 class='text-headline'>Litt om oss</h1>
+		<div class='content min-w-0'>
+			<p>NMU er partipolitisk uavhengig, og er ungdomsorganisasjonen til Noregs Mållag. Me arbeider for at alle skal ha høve og rett til å skrive nynorsk, for å take vare på det språklege mangfaldet og å styrkje dei språklege rettane.</p>
+			<p>Dette inneber at nynorskbrukarar får bli møtt av språket sitt i media, skulekvardagen og elles i samfunnet og at ein skal kunne bruke dialekten sin der ein vil. Me meiner òg at det norske samfunnet har eit ansvar for at brukarar av kvensk, dei samiske språka og andre minoritetsspråk skal respekterast og bli støtta opp om.</p>
+			<p>Kvart år vitjar NMU skular over heile landet, og arbeider særleg med dei språklege rettane til elevar både med nynorsk som hovudmål og som sidemål. Me passar på at mållova og andre språkrettar vert følgde. Andre saker me arbeider for er nynorskundervising for framandspråklege, nynorsk i media, innføring av nynorsk på nye område og meir nynorsk i næringslivet.</p>
+			<p>Det eldste lokallaget vart skipa alt i 1877 (Maalvinarlaget), og NMU kom til som samlande organisasjon i 1961, under namnet Noregs Student- og Elevmållag (NSEM).</p>
+
+			<h2>Informasjon</h2>
+			<dl class='informasjon'>
+				<dt>Postadresse</dt>
+				<dd>
+					Norsk Målungdom<br />
+					Dronningens gate 22<br />
+					0154 Oslo<br />
+					<a class='text-link' href='https://www.google.com/maps/search/?api=1&query=Dronningens+gate+22%2C+0154+Oslo'>Kart &gt;</a>
+				</dd>
+				<dt>E-post</dt>
+				<dd><a class='text-link' href='mailto:norsk@malungdom.no'>norsk@malungdom.no</a></dd>
+				<dt>Telefon</dt>
+				<dd><a class='text-link' href='tel:+4797342864'>97 34 28 64</a></dd>
+				<dt>Organisasjonsnummer</dt>
+				<dd>
+					959 358 451<br />
+					<a class='text-link' href='https://data.brreg.no/enhetsregisteret/oppslag/enheter/959358451'>Brønnøysundregistera &gt;</a>
+				</dd>
+				<dt>Kontonummer (medlemspengar)</dt>
+				<dd>3450.65.48618</dd>
+			</dl>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* Contact details: label above the value on phones, side by side from tablet up */
+	.informasjon {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.25rem 2rem;
+		font-size: var(--font-body);
+		line-height: 1.8;
+	}
+	.informasjon dt {
+		font-weight: 700;
+	}
+	.informasjon dd {
+		margin: 0 0 1rem;
+	}
+	@media (min-width: 768px) {
+		.informasjon {
+			grid-template-columns: max-content minmax(0, 1fr);
+		}
+		.informasjon dd {
+			margin: 0;
+		}
+	}
+</style>

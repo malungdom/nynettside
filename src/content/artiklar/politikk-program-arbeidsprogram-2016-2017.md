@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2016-2017
 image: 
+vis_framside: false
 ---
 _Vedteke av landsmøtet i Malvik 1.–3\. april_
 

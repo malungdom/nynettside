@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: 2017/sumarleir/reiseruter
 image: 
+vis_framside: false
 ---
 # Generelt om reise
 I år skal sumarleiren vere i Elverum. Dit kjem ein seg lettast med tog eller buss frå Gardermoen eller Oslo sentrum med togskifte på Hamar.

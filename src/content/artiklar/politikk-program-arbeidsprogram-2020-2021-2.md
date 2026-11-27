@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2020-2021-2
 image: 
+vis_framside: false
 ---
 <small>Arbeidsliste for november 2020–mars 2021, vedteke av det digitale omframme landsmøtet 14.–15. november 2020.</small>
 

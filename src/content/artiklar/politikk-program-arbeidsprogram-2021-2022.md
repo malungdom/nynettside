@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2021-2022
 image: 
+vis_framside: false
 ---
 <small>Vedteke av det digitale landsmøtet 24.–25. april 2021.</small>
 

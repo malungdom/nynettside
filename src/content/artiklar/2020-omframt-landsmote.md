@@ -3,6 +3,7 @@ title: "Omframt landsmøte 2020"
 date: 
 slug: 2020/omframt-landsmote
 image: 
+vis_framside: false
 ---
 # Kom på landsmøtet!
 Frå 14. til 15. november skipar vi til omframt landsmøte for å avgjere kva NMU skal meine og arbeide med fram til landsmøte i 2021. 

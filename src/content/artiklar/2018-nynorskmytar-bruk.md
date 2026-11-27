@@ -3,6 +3,7 @@ title: "Nynorsk er berre eit språk du lærer på skulen og ikkje får bruk for 
 date: 
 slug: 2018/nynorskmytar/bruk
 image: 
+vis_framside: false
 ---
 …eller er det eigentleg det? Som med det meste ein lærer på skulen, finst det ein viss sjanse for at ein ikkje kjem til å bruke det så mykje seinare. Det er likevel eit par ting som gjer at det å lære nynorsk er noko heilt anna enn det å lære til dømes algebra, tysk eller celledeling.
 

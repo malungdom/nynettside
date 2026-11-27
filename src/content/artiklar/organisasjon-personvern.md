@@ -3,6 +3,7 @@ title: "Personvern"
 date: 
 slug: organisasjon/personvern
 image: src/assets/images/none
+vis_framside: false
 ---
 # Personvernerklæring
 

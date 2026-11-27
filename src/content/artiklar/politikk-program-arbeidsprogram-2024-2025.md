@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2024-2025
 image: 
+vis_framside: false
 ---
 <small>Vedteke av landsmøtet på Vinstra 5. - 7. april 2024.</small>
 

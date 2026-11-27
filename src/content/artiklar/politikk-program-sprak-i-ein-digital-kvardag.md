@@ -3,6 +3,7 @@ title: "Språk i ein digital kvardag"
 date: 
 slug: politikk/program/sprak-i-ein-digital-kvardag
 image: 
+vis_framside: false
 ---
 <small>Vedteke på landsmøtet i Norsk Målungdom i Vinstra 2024.</small> 
 

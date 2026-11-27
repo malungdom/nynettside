@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/valnemnda
 image: 
+vis_framside: false
 ---
 # Kampen for nynorsken og dialektene – med deg på laget?
 

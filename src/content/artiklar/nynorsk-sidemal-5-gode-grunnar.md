@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk/sidemal/5-gode-grunnar
 image: 
+vis_framside: false
 ---
 ## 1. Sidemål gjev fridom til å velja
 Skulen skal gje oss kunnskap til å handla i samfunnet og til å ta sjølvstendige

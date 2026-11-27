@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2023-2024
 image: 
+vis_framside: false
 ---
 <small>Vedteke av landsmøtet i Sogndal 21. - 23. april 2023.</small>
 

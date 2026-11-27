@@ -3,6 +3,7 @@ title: "Nynorsk byggjer på arrogant nasjonalisme"
 date: 
 slug: 2018/nynorskmytar/nasjonalisme
 image: 
+vis_framside: false
 ---
 Sidan mange knytt nynorsken til nasjonalromantikken er det ein del som har eit inntrykk av at nynorsken byggjer på ein arrogant og sjåvinistisk nasjonalisme. Det er rett at nynorsken dukka opp i ei tid då Noreg nettopp var vorte eit eige land. Og mange som har argumentert for nynorsken har teke utgangspunkt i at eit sjølvstendig folk og eit sjølvstendig land, bør ha sitt eige språk. Det er difor ikkje feil å seie at det finst ein nasjonal argumentasjon for nynorsken. Men har denne argumentasjonen vore arrogant og sjåvinistisk? 
 

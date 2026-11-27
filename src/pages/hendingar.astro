@@ -1,0 +1,15 @@
+---
+import Layout from '@layouts/Layout.astro';
+import HendingListe from '@components/hendingar/hendingListe.astro';
+import { getAlleInnslag } from '@components/hendingar/hendingar';
+
+// Every event and notice, past and coming, newest first.
+const hendingar = await getAlleInnslag();
+---
+
+<Layout currentPage='/hendingar'>
+    <section class='margined grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
+        <h1 class='text-headline text-center'>Tidlegare hendingar</h1>
+        <HendingListe hendingar={hendingar} />
+    </section>
+</Layout>

@@ -3,6 +3,7 @@ title: "For medlemmar"
 date: 
 slug: organisasjon/formedlemmar
 image: src/assets/images/none
+vis_framside: false
 ---
 # Nyttige skjema
 

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: 2017/landsmote/reiseruter
 image: 
+vis_framside: false
 ---
 # Generelt om reise
 Landsmøtet skal vere i Sandane  i Gloppen kommune på Firda vidaregåande skule. For mange av lokallaga våre, særleg på Vestlandet, er det lett å reise til Sandane med buss. For dei som bur lengre unna, er fly det beste alternativet. Det er berre Widerøe som flyg til Sandane, og dei flyg berre frå Oslo. Me ordnar skyss til og frå flyplassen på Sandane. Dessverre går det ikkje tog til Sandane. Billettane forsvinn fort, særleg på flya, og prisane stig, så ting billettar så snart som råd!

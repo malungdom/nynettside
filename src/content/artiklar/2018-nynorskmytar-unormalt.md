@@ -3,6 +3,7 @@ title: "Det er unormalt og problematisk med flerie språk i eitt land"
 date: 
 slug: 2018/nynorskmytar/unormalt
 image: 
+vis_framside: false
 ---
 <iframe width="560" height="315" src="https://www.youtube.com/embed/P4iRQAMyWGI?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 

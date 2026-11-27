@@ -3,6 +3,7 @@ title: "Minneord for Leila Mariell Harila"
 date: 
 slug: 2019/minneord
 image: src/assets/images/ingen
+vis_framside: false
 ---
 <img src="leila.jpg" alt="">
 

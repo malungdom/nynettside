@@ -3,6 +3,7 @@ title: "Språk i akademia"
 date: 
 slug: politikk/program/sprak-i-akademia
 image: 
+vis_framside: false
 ---
 <small>Vedteke på landsmøtet i Norsk Målungdom 24.–25. april 2021.</small>
 

@@ -3,6 +3,7 @@ title: "Sommarleir 2026"
 date: 
 slug: 2026/sommarleir
 image: src/assets/images/vl20ski.jpg
+vis_framside: false
 ---
 # Praktisk
 **Kvar**: Nordvestlandet folkehøgskole <br/>

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon/soga/leiarar
 image: 
+vis_framside: false
 ---
 Du er sikkert interessert i [soga åt NMU](../) òg.
 

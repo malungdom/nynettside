@@ -3,6 +3,7 @@ title: "Landsmøteordliste"
 date: 
 slug: 2020/omframt-landsmote/lm-ordliste
 image: 
+vis_framside: false
 ---
 **Oppslagsord:** Forklaring 
 

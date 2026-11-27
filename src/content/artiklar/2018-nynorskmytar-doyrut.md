@@ -3,6 +3,7 @@ title: "Nynorsken døyr snart ut"
 date: 
 slug: 2018/nynorskmytar/doyrut
 image: 
+vis_framside: false
 ---
 **Heilt sidan før nynorsken vart til, har han vorte spådd ein snarleg død. Den som framleis ventar på at det skal skje, gjer ikkje lurt i å halda pusten.**
 

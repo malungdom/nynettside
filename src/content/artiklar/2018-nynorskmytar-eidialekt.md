@@ -3,6 +3,7 @@ title: "Nynorsken er basert på éi dialekt"
 date: 
 slug: 2018/nynorskmytar/eidialekt
 image: 
+vis_framside: false
 ---
 Somme trur at nynorsken er basert på éin dialekt, men er han eigentleg det? Nynorsken som Ivar Aasen laga, var eit slags gjennomsnitt av talemåla i Noreg på hans tid. I artikkelen *Om vort skriftsprog* uttrykkjer han kva intensjonane hans med nynorsken var. *Vort skriftsprog* var dansk på den tida. Noreg var utan eit eige skriftspråk etter at dei fleste skrivekunnige døydde under svartedauden. 
 

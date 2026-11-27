@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/styringsdokument/valnemndsforesegner
 image: 
+vis_framside: false
 ---
 _Vedtatte av landsmøtet 3. april 2016, brigda på landsmøtet 31. mars 2019._
 

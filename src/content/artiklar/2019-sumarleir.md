@@ -3,6 +3,7 @@ title: "Sommarleir 2019"
 date: 
 slug: 2019/sumarleir
 image: src/assets/images/SL19banner.png
+vis_framside: false
 ---
 # Påmelding
 Påmeldingsfristen har gått ut.  

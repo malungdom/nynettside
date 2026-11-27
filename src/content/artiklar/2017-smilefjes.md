@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: 2017/smilefjes
 image: src/assets/images/ingen
+vis_framside: false
 ---
 # 
 

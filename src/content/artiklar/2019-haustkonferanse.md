@@ -3,6 +3,7 @@ title: "Haustkonferanse: Nynorske talent"
 date: 
 slug: 2019/haustkonferanse
 image: src/assets/images/none
+vis_framside: false
 ---
 # Program
 <img src="program.jpg" alt="">

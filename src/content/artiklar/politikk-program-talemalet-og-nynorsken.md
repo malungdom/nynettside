@@ -3,6 +3,7 @@ title: "Talemålet og nynorsken"
 date: 
 slug: politikk/program/talemalet-og-nynorsken
 image: 
+vis_framside: false
 ---
 <small>Vedtatt på landsmøtet i Stavanger 2014. Brigda på landsmøtet i Gloppen 2017 og det digitale landsmøtet 2021.</small>
 

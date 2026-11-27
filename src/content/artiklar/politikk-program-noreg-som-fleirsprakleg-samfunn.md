@@ -3,6 +3,7 @@ title: "Noreg som fleirspråkleg samfunn"
 date: 
 slug: politikk/program/noreg-som-fleirsprakleg-samfunn
 image: 
+vis_framside: false
 ---
 <small>Vedteke på landsmøtet i Norsk Målungdom 27.–29. mars 2009 med namnet Noreg som fleirkulturelt samfunn. Brigda på landsmøtet i Norsk Målungdom 21.–23. mars 2014, 16.–18. mars 2018 og 18.–20. mars 2022.</small>
 

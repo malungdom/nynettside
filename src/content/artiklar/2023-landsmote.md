@@ -3,6 +3,7 @@ title: "Landsmøte 2023"
 date: 
 slug: 2023/landsmote
 image: 
+vis_framside: false
 ---
 # Kom på landsmøtet!
 Landsmøtet avgjer kva NMU skal meine og arbeide med i året som kjem. Landsmøtekunngjeringa kjem snart.

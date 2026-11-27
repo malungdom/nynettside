@@ -3,6 +3,7 @@ title: "Frifond"
 date: 
 slug: lokallag/frifond
 image: src/assets/images/none
+vis_framside: false
 ---
 # <center>**1. SØK**# Vil dokker smella saman ein kjekk bowlingkveld med eit glas Mozell attåt? Dra på konsert saman for å knyta band og digga til norsk musikk på dialekt? Laga den stiligaste juleavslutninga nokon sinne? Me deler ut flust med pengar til aktivitet i lokallaga, og desse pengane kan gjera draumane dokker til røynd!
 <br> Kvart år får Norsk målungdom rundt 350 000 kr i Frifondmiddel frå LNU (Landsrådet for Noregs barne- og ungdomsorganisasjonar), og desse midla skal delast ut til lokallag som vil finna på sprell gjennom året. Dette kan for eksempel vera pizza til medlemsmøte, popkorn og kino, tacokveld, bannermaling og vaffelstand; eller noko heilt anna!

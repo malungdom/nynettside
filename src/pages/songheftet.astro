@@ -53,13 +53,13 @@ const defaultList = lists[0].key
     </div>
     <section class='overflow-x-clip'>
         <div class='margined grid text-center items-center gap-[var(--hl-con-gap)]'>
-            <div class='card card-grey grid grid-cols-2 md:grid-cols-5 rounded-2xl p-3 md:p-10'>
+            <div class='card card-grey grid grid-cols-2 md:grid-cols-5 rounded-standard p-3 md:p-10'>
                 <div class='col-span-2 md:col-span-5 grid grid-cols-1 md:grid-cols-5'>
                     <h1 class='catalog-title text-center text-headline md:col-start-2 md:col-span-3 py-6 md:py-10'>Songkatalogen vår</h1>
-                    <button id='lucky-button' class='button md:col-start-2 md:col-span-3 bg-[var(--main-green)]'>
+                    <button id='lucky-button' class='button green-button md:col-start-2 md:col-span-3 bg-[var(--main-green)]'>
                         <p class='text-white text-subhead'>Prøv lukka!</p>
                     </button>
-                    <a href='#song-anchor' data-jump-to-song class='button flex items-center justify-center max-md:hidden md:col-start-2 md:col-span-3 bg-[var(--main-green)]'>
+                    <a href='#song-anchor' data-jump-to-song class='button green-button flex items-center justify-center max-md:hidden md:col-start-2 md:col-span-3 bg-[var(--main-green)]'>
                         <p class='text-white text-subhead'>Gå til songteksten</p>
                     </a>
                 </div>
@@ -82,7 +82,7 @@ const defaultList = lists[0].key
         <!-- Mobile shortcut. It sits at the end of the section and sticks to the
              bottom of the visible page, so it follows the reader through the
              catalogue and moves with the phone's toolbars as they slide in and out. -->
-        <a href='#song-anchor' data-jump-to-song class='button jump-mobile flex items-center justify-center sticky z-100 md:hidden bg-[var(--main-green)]'>
+        <a href='#song-anchor' data-jump-to-song class='button green-button jump-mobile flex items-center justify-center sticky z-100 md:hidden bg-[var(--main-green)]'>
             <p class='text-white text-subhead'>Gå til songteksten</p>
         </a>
     </section>
@@ -175,10 +175,22 @@ const defaultList = lists[0].key
         padding: 0 0.75rem;
         border: 0px solid black;
         border-radius: 10px;
+        border-radius: var(--rounded-standard);
         overflow-wrap: anywhere;
         rotate: 0deg;
         scale: 1;
         transition: rotate 0s, scale 0.5s ease;
+    }
+
+    /* Green action buttons turn main-blue, the site's activation colour, on hover.
+       Only on devices that can hover, so a tap on a phone doesn't leave them blue. */
+    .green-button {
+        transition: rotate 0s, scale 0.5s ease, background-color 0.15s ease;
+    }
+    @media (hover: hover) {
+        .green-button:hover {
+            background-color: var(--main-blue);
+        }
     }
 
 

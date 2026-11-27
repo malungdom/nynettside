@@ -3,6 +3,7 @@ title: "Språklege rettar"
 date: 
 slug: nynorsk/spraklege-rettar
 image: src/assets/images/ingen
+vis_framside: false
 ---
 # Elevrettar
 

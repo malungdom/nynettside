@@ -3,6 +3,7 @@ title: "Haustkonferansen 2017: Nynorsk myteknusar"
 date: 
 slug: 2017/haustkonferanse
 image: src/assets/images/haust.jpg
+vis_framside: false
 ---
 # Program
 [Trykk her](haustkonferanse-full.png) for å sjå det spanande programmet i stor versjon. 

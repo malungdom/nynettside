@@ -3,6 +3,7 @@ title: "Vinterleir i Ål 2026"
 date: 
 slug: 2026/vinterleir
 image: src/assets/images/vl20ski.jpg
+vis_framside: false
 ---
 # Praktisk
 **Kvar**: Hallingdal Leirsted i Ål i Hallingdal <br/>

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/tufta
 image: 
+vis_framside: false
 ---
 Vedteken av landsmøtet på Voss, 25. mars 2012, brigda av landsmøtet i Malvik, 3. april 2016, landsmøtet på Sandane, 2. april 2017 og det digitale landsmøtet 25. april 2021.
 

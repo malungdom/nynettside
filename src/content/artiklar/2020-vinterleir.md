@@ -3,6 +3,7 @@ title: "Vinterleiren 2020"
 date: 
 slug: 2020/vinterleir
 image: src/assets/images/vl20ski.jpg
+vis_framside: false
 ---
 # Program
 **Fredag**<br>

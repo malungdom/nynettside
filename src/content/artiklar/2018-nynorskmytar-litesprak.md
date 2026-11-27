@@ -3,6 +3,7 @@ title: "Nynorsk er eit lite språk"
 date: 
 slug: 2018/nynorskmytar/litesprak
 image: 
+vis_framside: false
 ---
 # 
 

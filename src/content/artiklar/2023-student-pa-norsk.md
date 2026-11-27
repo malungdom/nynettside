@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: 2023/student-pa-norsk
 image: src/assets/images/ingen
+vis_framside: false
 ---
 Norsk som fagspråk er under press på mange felt, både innanfor institusjonane og utanfor. *Tilstandsrapport for høyere utdanning 2022* syner at norsk som undervisingsspråk er på veg ned på alle fagfelt. Samla sett er nedgangen per student på ni prosentpoeng frå 2012 til 2021, men i nokre fag er endringa langt større. I humaniora har norskdelen gått ned frå 91,7 % til 80,4 %, medan naturvitskapane har ein reduksjon frå 80 % til 62,3 %. Av alle emne vart under tre fjerdedelar underviste på norsk i 2021.
 

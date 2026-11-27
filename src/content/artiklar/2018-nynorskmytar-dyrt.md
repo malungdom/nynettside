@@ -3,6 +3,7 @@ title: "Nynorsk er dyrt"
 date: 
 slug: 2018/nynorskmytar/dyrt
 image: 
+vis_framside: false
 ---
 Det hender både tidt og ofte at me nynorskbrukarar lyt hegne om dei språklege rettane våre. Me har rett på å møte og bli møtt med språket vårt, men stundom må me ta saka i eigne hender for at dette skal verte fylgt opp. Dette gjeld til dømes saker om skilting på nynorsk eller eksamen på eige skriftspråk. Når slike saker dukkar opp, treng du ikkje blade særleg langt ned i kommentarfeltet før nokon klagar på kor dyrt nynorsk er. 
 

@@ -3,6 +3,7 @@ title: "Sumartips"
 date: 
 slug: organisasjon/sumartips
 image: src/assets/images/none
+vis_framside: false
 ---
 # Sumarlytting
 **I karantene**

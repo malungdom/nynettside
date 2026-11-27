@@ -3,6 +3,7 @@ title: "Framsidebilete til facebook"
 date: 
 slug: 2018/nynorskmytar/lastned
 image: src/assets/images/ingen
+vis_framside: false
 ---
 <style>
 

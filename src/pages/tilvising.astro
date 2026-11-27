@@ -1,0 +1,139 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { bileteUrl } from '@components/bilete/bilete';
+
+// Image credits ("bileteopphav") entered in the CMS for articles, events and
+// statements, grouped by the page where the images are shown.
+
+type Opphav = {
+    bilete?: string;
+    tittel?: string;
+    opphavsperson?: string;
+    kjelde?: string;
+    lisens?: string;
+    lisenslenkje?: string;
+    fraa?: string; // which statement it belongs to, for /politikk
+};
+type Side = { tittel: string; url: string; opphav: Opphav[] };
+
+const lisensar: Record<string, string> = {
+    'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.no',
+    'Allemannseige': 'https://creativecommons.org/publicdomain/mark/1.0/deed.no',
+    'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/deed.no',
+    'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.no',
+    'CC BY-ND 4.0': 'https://creativecommons.org/licenses/by-nd/4.0/deed.no',
+    'CC BY-NC 4.0': 'https://creativecommons.org/licenses/by-nc/4.0/deed.no',
+    'CC BY-NC-SA 4.0': 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.no',
+    'CC BY-NC-ND 4.0': 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.no',
+    'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/deed.no',
+    'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/deed.no',
+    'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.no',
+    'CC BY-SA 2.0': 'https://creativecommons.org/licenses/by-sa/2.0/deed.no',
+};
+
+// Credits from one entry, keeping only items that name a creator or a licence
+function opphavFraa(data: Record<string, any>, fraa?: string): Opphav[] {
+    const liste = Array.isArray(data.bileteopphav) ? data.bileteopphav : [];
+    return liste
+        .filter((o: Opphav) => o && (o.opphavsperson || o.lisens))
+        .map((o: Opphav) => ({ ...o, fraa }));
+}
+
+const url = (slug: unknown) => '/' + String(slug ?? '').replace(/^\/+/, '');
+
+const [artiklar, hendingar, fraasegner] = await Promise.all([
+    getCollection('artiklar'),
+    getCollection('hendingar'),
+    getCollection('fraasegner'),
+]);
+
+const sider: Side[] = [];
+
+// Articles and events each have their own page
+for (const entry of [...artiklar, ...hendingar]) {
+    const opphav = opphavFraa(entry.data);
+    if (opphav.length) sider.push({ tittel: entry.data.title, url: url(entry.data.slug), opphav });
+}
+
+// Statements are shown in a pop-up on /politikk, so they share that page
+const politikkOpphav = fraasegner.flatMap((f) => opphavFraa(f.data, f.data.title));
+if (politikkOpphav.length) sider.push({ tittel: 'Politikk', url: '/politikk', opphav: politikkOpphav });
+
+sider.sort((a, b) => a.tittel.localeCompare(b.tittel, 'nn'));
+
+function kjeldeTekst(kjelde: string): string {
+    try {
+        return new URL(kjelde).hostname.replace(/^www\./, '');
+    } catch {
+        return kjelde;
+    }
+}
+const erLenkje = (s: string) => /^https?:\/\//i.test(s);
+---
+
+<Layout currentPage='/tilvising'>
+    <section class='margined grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
+        <h1 class='text-headline text-center'>Tilvising for opphav av bilete</h1>
+        <p class='text-body text-center max-w-3xl mx-auto'>
+            Somme av bileta på nettsida er laga av andre og brukte under Creative Commons-lisensar eller andre opne lisensar. Her er opphavet til desse bileta, sortert etter sida dei står på.
+        </p>
+
+        {sider.length === 0
+            ? <p class='text-body text-center italic-serif'>Ingen bilete er krediterte enno.</p>
+            : sider.map((side) => (
+                <section class='tilvising-side card card-grey card-flat rounded-standard'>
+                    <h2 class='tilvising-sidetittel text-subhead'>
+                        <a href={side.url} class='text-link'>{side.tittel}</a>
+                    </h2>
+                    <ul class='tilvising-liste'>
+                        {side.opphav.map((o) => {
+                            const lisensUrl = o.lisenslenkje || (o.lisens ? lisensar[o.lisens] : undefined);
+                            const lisensNamn = o.lisens === 'Anna lisens' ? 'eigen lisens' : o.lisens;
+                            const bilete = bileteUrl(o.bilete);
+                            return (
+                                <li class='tilvising'>
+                                    {bilete
+                                        ? <img class='tilvising-bilete rounded-standard' src={bilete} alt={o.tittel ?? ''} loading='lazy' />
+                                        : <div class='tilvising-bilete tilvising-bilete-tom rounded-standard' aria-hidden='true' />}
+                                    {/* One line on purpose: line breaks here would put spaces before the commas */}
+                                    <p class='text-body'>{o.tittel ? `«${o.tittel}»` : 'Bilete'}{o.opphavsperson && ` av ${o.opphavsperson}`}{lisensNamn && <>, {lisensUrl ? <a class='text-link' href={lisensUrl} rel='license'>{lisensNamn}</a> : lisensNamn}</>}{o.kjelde && <>. Kjelde: {erLenkje(o.kjelde) ? <a class='text-link' href={o.kjelde}>{kjeldeTekst(o.kjelde)}</a> : o.kjelde}</>}{o.fraa && <span class='italic-serif'> (fråsegna «{o.fraa}»)</span>}</p>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            ))}
+    </section>
+</Layout>
+
+<style>
+    .tilvising-side {
+        display: grid;
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+    .tilvising-sidetittel {
+        font-weight: 700;
+    }
+    .tilvising-liste {
+        display: grid;
+        gap: 1rem;
+    }
+    .tilvising {
+        display: grid;
+        grid-template-columns: 5rem minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    .tilvising-bilete {
+        width: 5rem;
+        height: 5rem;
+        object-fit: cover;
+    }
+    .tilvising-bilete-tom {
+        background-color: var(--light-blue);
+    }
+</style>

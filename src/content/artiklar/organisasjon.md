@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: organisasjon
 image: 
+vis_framside: false
 ---
 NMU er partipolitisk uavhengig, og er ungdomsorganisasjonen til
 

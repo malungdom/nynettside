@@ -3,6 +3,7 @@ title: "Tillitsvaldsamlinga: Meir nynorsk i kvardagen"
 date: 
 slug: 2018/tillitsvaldsamling
 image: src/assets/images/none
+vis_framside: false
 ---
 # # Program
 Sjå programmet i fullversjon [her](https://drive.google.com/file/d/1hg03BF-MlDD0WG2cX5qgbb9MuqjkcA4t/view?usp=sharing)

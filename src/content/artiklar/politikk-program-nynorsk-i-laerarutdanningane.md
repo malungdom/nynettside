@@ -3,6 +3,7 @@ title: "Nynorsk i lærar\u00ADutdanningane"
 date: 
 slug: politikk/program/nynorsk-i-laerarutdanningane
 image: 
+vis_framside: false
 ---
 _Vedteke på landsmøtet i Norsk Målungdom 31. mars–2. april 2017. Brigda på landsmøtet i Norsk Målungdom 21.–23. april 2023. 
 

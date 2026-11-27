@@ -3,6 +3,7 @@ title: "Salsvilkår"
 date: 
 slug: organisasjon/salsvilkaar
 image: src/assets/images/none
+vis_framside: false
 ---
 # Standard salsvilkår
 

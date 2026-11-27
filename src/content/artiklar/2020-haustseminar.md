@@ -3,6 +3,7 @@ title: "Haustseminar"
 date: 
 slug: 2020/haustseminar
 image: src/assets/images/none
+vis_framside: false
 ---
 # Program
 **Program for seminaret i Ørsta**

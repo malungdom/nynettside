@@ -1,5 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@layouts/Layout.astro';
 import Pinpoint from '@assets/images/pinpoint_blue.png';
 import LocationIcon from '@assets/images/pinpoint.png';
 import RegnbogeLogo from '@assets/images/regnboge-logo.png';
@@ -52,7 +52,7 @@ for (const chapter of coords) {
 
 ---
 <Layout currentPage='/omnmu'>
-	<section class='margined flex flex-col gap-[var(--global-gap)]'>
+	<section class='margined flex flex-col gap-[var(--global-gap)] pb-[var(--global-gap)]'>
 		<div class='grid pt-[var(--hl-con-gap)] items-center text-center gap-[var(--hl-con-gap)] w-full max-w-[30rem]'>
 			<h1 class='text-headline'>Finn ditt lokallag!</h1>
 			<div class='relative'>

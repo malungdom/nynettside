@@ -3,6 +3,7 @@ title: "Vil du jobbe som skrivar i Norsk Målungdom?"
 date: 
 slug: 2024/ledigstilling
 image: src/assets/images/ingen
+vis_framside: false
 ---
 #Norsk Målundom søkjer skrivar/dagleg leiar!
 

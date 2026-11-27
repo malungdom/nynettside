@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2020-2021-1
 image: 
+vis_framside: false
 ---
 <small>Mellombels arbeidsliste vedteke av det digitale landsmøtet 28. mars 2020.</small>
 

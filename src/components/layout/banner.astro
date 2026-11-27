@@ -61,16 +61,18 @@ import Button from '../ui/button.astro'
             </a>)}
         </div>    
         <div class={`h-full md:hidden flex flex-col justify-start p-0 pr-7`} >
-            <button id='hamburger-icon' class='h-full items-center align-center text-white text-2xl'>☰</button>
-            <div id='dropdown-menu' class='md:hidden fixed flex flex-col right-0 z-100 pr-0 pt-0'>
-                {pages.map((page, i) => <a
-                    href={page.path}
-                    class='link link-ver'
-                    data-text={page.name}>
-                        <div class='bg-black z-150'>
+            <button id='hamburger-icon' class='h-full items-center align-center text-white text-2xl' aria-label='Meny' aria-expanded='false' aria-controls='dropdown-menu'>☰</button>
+            <div id='dropdown-menu' class='md:hidden'>
+                <nav class='dropdown-inner' aria-label='Hovudmeny'>
+                    {pages.map((page) => (
+                        <a
+                            href={page.path}
+                            class:list={['dropdown-link', { 'dropdown-active': pagePath === page.path }]}
+                            aria-current={pagePath === page.path ? 'page' : undefined}>
                             {page.name}
-                        </div>
-                </a>)}
+                        </a>
+                    ))}
+                </nav>
             </div>
         </div>
 
@@ -97,21 +99,66 @@ import Button from '../ui/button.astro'
         transition: none;
     }
 
-    #dropdown-menu.menu-shown {
+    /* Mobile menu: a panel under the banner, against the right edge, as wide as
+       its longest page name. Slides open to fit however many pages there are.
+       Hidden from clicks and keyboard when closed. */
+    #dropdown-menu {
         position: fixed;
         top: var(--banner-h-mobile);
-        height: 15rem;    
-        transition: height 0.5s;
-        overflow: hidden;
-        pointer-events: auto;
-    }
-    #dropdown-menu {
-        height: 0rem;    
-        top: var(--banner-h-mobile);
-        transition: height 0.5s;
-        overflow: hidden;
+        right: 0;
+        width: max-content;
+        min-width: 12rem;
+        max-width: 100vw;
+        z-index: 100;
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
         pointer-events: none;
-
+        transition: grid-template-rows 0.4s ease, visibility 0s linear 0.4s;
+    }
+    #dropdown-menu.menu-shown {
+        grid-template-rows: 1fr;
+        visibility: visible;
+        pointer-events: auto;
+        transition: grid-template-rows 0.4s ease, visibility 0s;
+    }
+    .dropdown-inner {
+        min-height: 0;
+        overflow: hidden;
+        display: grid;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    }
+    .dropdown-link {
+        display: block;
+        padding: 1rem 1.25rem;
+        border-left: 4px solid transparent;
+        background-color: var(--light-blue);
+        color: #000;
+        font-size: var(--font-subhead);
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .dropdown-active {
+        border-left-color: var(--main-blue);
+        font-weight: 700;
+    }
+    @media (hover: hover) {
+        .dropdown-link:hover {
+            background-color: var(--main-blue);
+            color: #fff;
+        }
+    }
+    .dropdown-link:focus-visible {
+        outline: none;
+        background-color: var(--main-blue);
+        color: #fff;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        #dropdown-menu,
+        #dropdown-menu.menu-shown {
+            transition: none;
+        }
     }
 
     #hamburger-icon {
@@ -187,12 +234,20 @@ import Button from '../ui/button.astro'
     document.getElementById('hamburger-icon')?.classList.remove('rotated');
     document.getElementById('dropdown-menu')?.classList.remove('menu-shown');
 
-    document.querySelector('#hamburger-icon')?.addEventListener('click', () => {
-            burgerClosed = !burgerClosed;
-            document.getElementById('dropdown-menu')?.classList.toggle('menu-shown');
-            document.getElementById('hamburger-icon')?.classList.toggle('rotated');
-        }
-    )
+    function setMenu(open: boolean) {
+        burgerClosed = !open;
+        document.getElementById('dropdown-menu')?.classList.toggle('menu-shown', open);
+        const icon = document.getElementById('hamburger-icon');
+        icon?.classList.toggle('rotated', open);
+        icon?.setAttribute('aria-expanded', String(open));
+    }
+
+    document.querySelector('#hamburger-icon')?.addEventListener('click', () => setMenu(burgerClosed));
+
+    // Escape closes the menu
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !burgerClosed) setMenu(false);
+    });
 
     window.addEventListener('load', () => {
         const btn = document.querySelector('#banner-button');

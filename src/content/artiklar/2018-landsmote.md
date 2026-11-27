@@ -3,6 +3,7 @@ title: "Landsmøte 2018"
 date: 
 slug: 2018/landsmote
 image: 
+vis_framside: false
 ---
 # Påmelding
 Lokallaga vel normalt utsendingar på årsmøtet (høgsesongen for årsmøte

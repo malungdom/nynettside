@@ -3,6 +3,7 @@ title: "Vinterleir på Dovre 2025"
 date: 
 slug: 2025/vinterleir
 image: src/assets/images/vl20ski.jpg
+vis_framside: false
 ---
 # Praktisk
 **Kvar**: Hageseter Turisthytte på Dovre i Innlandet <br/>

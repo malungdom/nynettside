@@ -1,0 +1,31 @@
+---
+// A column of event and notice cards. Pass them already filtered and sorted.
+import Hending from './hending.astro';
+import type { Innslag } from './hendingar';
+
+interface Props {
+    hendingar: Innslag[];
+    tom?: string; // shown when there are no events
+    class?: string;
+}
+
+const { hendingar, tom = 'Ingen hendingar å vise.', class: className = '' } = Astro.props;
+---
+
+<div class={`hending-liste ${className}`}>
+    {hendingar.length > 0
+        ? hendingar.map((hending) => <Hending hending={hending} />)
+        : <p class='hending-tom italic-serif text-subhead'>{tom}</p>}
+</div>
+
+<style>
+    .hending-liste {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        width: 100%;
+    }
+    .hending-tom {
+        text-align: left;
+    }
+</style>

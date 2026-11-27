@@ -3,6 +3,7 @@ title: "Vinterleiren 2023"
 date: 
 slug: 2023/vinterleir
 image: src/assets/images/vl20ski.jpg
+vis_framside: false
 ---
 # 
 

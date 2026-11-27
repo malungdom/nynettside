@@ -3,6 +3,7 @@ title: "Internasjonalt program"
 date: 
 slug: politikk/program/internasjonalt-program
 image: 
+vis_framside: false
 ---
 <small>Vedteke på landsmøtet i Norsk Målungdom i Stavanger 2014. Brigda på landsmøtet i Norsk Målungdom 29. - 31. mars 2019 og 5. - 7. april 2024.</small> 
 

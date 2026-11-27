@@ -11,6 +11,28 @@ collections:
       - {label: "Dato", name: "date", widget: "datetime", time_format: false}
       - {label: "Vedteke av", name: "signatory", widget: "string"}
       - {required: false, label: "Bilete", name: "image", widget: "image"}
+      # Credits for Creative Commons images on this page. Shown on /tilvising.
+      # Defined once here (&bileteopphav) and reused in the other collections.
+      - &bileteopphav
+        label: "Bileteopphav (Creative Commons)"
+        label_singular: "bilete"
+        name: "bileteopphav"
+        widget: "list"
+        required: false
+        collapsed: true
+        summary: "{{fields.opphavsperson}} – {{fields.lisens}}"
+        hint: "Legg til eitt element per bilete som ikkje er vårt eige. Opphavet blir vist på sida «Tilvising for opphav av bilete»."
+        fields:
+          - {label: "Bilete", name: "bilete", widget: "image", required: false, hint: "Vel biletet det gjeld (valfritt)"}
+          - {label: "Tittel på biletet", name: "tittel", widget: "string", required: false}
+          - {label: "Opphavsperson", name: "opphavsperson", widget: "string", hint: "Namnet på fotografen eller kunstnaren, slik dei vil bli krediterte"}
+          - {label: "Kjelde", name: "kjelde", widget: "string", required: false, hint: "Lenkje til der biletet kjem frå, t.d. Wikimedia Commons"}
+          - label: "Lisens"
+            name: "lisens"
+            widget: "select"
+            default: "CC BY 4.0"
+            options: ["CC0 1.0", "Allemannseige", "CC BY 4.0", "CC BY-SA 4.0", "CC BY-ND 4.0", "CC BY-NC 4.0", "CC BY-NC-SA 4.0", "CC BY-NC-ND 4.0", "CC BY 3.0", "CC BY-SA 3.0", "CC BY 2.0", "CC BY-SA 2.0", "Anna lisens"]
+          - {label: "Lenkje til lisens", name: "lisenslenkje", widget: "string", required: false, hint: "Berre nødvendig om du valde «Anna lisens»"}
       - {label: "Brødtekst", name: body, widget: "markdown"}
 
   - name: "artikkel"
@@ -23,6 +45,11 @@ collections:
       - {label: "Dato", name: "date", widget: "datetime", time_format: false}
       - {label: "Lenkje", name: "slug", widget: "string", required: true}
       - {required: false, label: "Bilete", name: "image", widget: "image"}
+      # Notices (news, job postings…) shown with the events on the front page
+      - {label: "Vis i «Kvissleis skjer framover?»", name: "vis_framside", widget: "boolean", default: false, hint: "Vis artikkelen som eit oppslag saman med hendingane på framsida"}
+      - {label: "Ingress", name: "ingress", widget: "text", required: false, hint: "Kort tekst som blir vist på oppslagskortet på framsida, mellom tittelen og «Les meir!»."}
+      - {label: "Slutt å vise på framsida", name: "slutt_framside", widget: "datetime", type: "date", required: false, hint: "Berre i bruk når «Vis i «Kvissleis skjer framover?»» er på. Oppslaget forsvinn frå framsida etter denne datoen. Tomt: blir ståande til du tek det bort."}
+      - *bileteopphav
       - {label: "Brødtekst", name: body, widget: "markdown"}
 
   - name: "event"
@@ -35,7 +62,9 @@ collections:
       - {required: false, label: "Sluttdato", name: "enddate", widget: "datetime", time_format: false}
       - {label: "Stad", name: "place", widget: "string"}
       - {label: "Lenkje", name: "slug", widget: "string", required: true}
+      - {required: false, label: "Påmeldingslenkje", name: "paameldingslenkje", widget: "string", hint: "Lenkje til påmeldingsskjemaet. Når feltet er fylt ut, får hendingssida ein «Meld deg på!»-knapp."}
       - {required: false, label: "Bilete", name: "image", widget: "image"}
+      - *bileteopphav
       - {required: false, label: "Brødtekst", name: body, widget: "markdown"}
 
   - name: "lokallag"

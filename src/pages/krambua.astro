@@ -1,20 +1,84 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-import KrambuApplet from '@components/krambua/applet';
 
-const items = await getCollection('krambuvarer');
+// Items in the order set by "rekkjefolgje" in each file (lowest first), then by name
+const items = (await getCollection('krambuvarer')).sort((a, b) =>
+	(Number(a.data.rekkjefolgje) || Infinity) - (Number(b.data.rekkjefolgje) || Infinity) ||
+	String(a.data.name).localeCompare(String(b.data.name), 'nn')
+);
 ---
 
+<Layout currentPage='/krambua'>
+	<section class='margined text-center grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
+		<h1 class='text-headline'>Krambua</h1>
+		<p class='text-subhead'>Norsk Målungdom sel tingfang som bøker, klede og anna! Porto kjem i tillegg, vanlegvis på 30 eller 50 kr.</p>
+		<ul class='vare-rutenett'>
+			{items.map((item) => (
+				<li class='vare rounded-standard'>
+					<div class='vare-bilete rounded-standard'>
+						<img src={item.data.image} alt={item.data.name} loading='lazy' />
+					</div>
+					<h2 class='vare-namn'>{item.data.name}</h2>
+					<p class='vare-pris'>{item.data.pris}</p>
+					{item.data.skildring && <p class='vare-skildring'>{item.data.skildring}</p>}
+				</li>
+			))}
+		</ul>
+	</section>
+</Layout>
 
-<html>
-	<body>
-		<Layout currentPage = '/krambua'>
-			<section class='margined text-center grid gap-(--hl-con-gap)'>
-				<h1 class='justify-center pt-(--hl-con-gap)'>Krambua</h1>
-				<p>Norsk målungdom sel tingfang som bøker, klede og anna!</p>
-				<KrambuApplet items={items} client:load />	
-			</section>
-		</Layout>
-	</body>
-</html>
+<style>
+	/* 1 column on phones, then 2, 3 and 4 as the screen widens */
+	.vare-rutenett {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+		text-align: left;
+	}
+	@media (min-width: 500px) {
+		.vare-rutenett { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 900px) {
+		.vare-rutenett { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1200px) {
+		.vare-rutenett { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+
+	.vare {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 1rem 1rem 1.5rem;
+		background-color: var(--light-blue);
+	}
+	/* Square white frame so products of different shapes line up; the picture
+	   is scaled to fit inside it, never cropped or stretched */
+	.vare-bilete {
+		aspect-ratio: 1;
+		margin-bottom: 0.5rem;
+		padding: 0.75rem;
+		background-color: #fff;
+		overflow: hidden;
+	}
+	.vare-bilete img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+	.vare-namn {
+		font-size: var(--font-subhead);
+		font-weight: 700;
+		line-height: 1.25;
+	}
+	.vare-pris {
+		font-size: var(--font-body);
+		font-weight: 600;
+		color: var(--main-blue);
+	}
+	.vare-skildring {
+		font-size: var(--font-body);
+		line-height: 1.5;
+	}
+</style>

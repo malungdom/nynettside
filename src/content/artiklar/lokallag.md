@@ -3,6 +3,7 @@ title: "Lokallag"
 date: 
 slug: lokallag
 image: src/assets/images/None
+vis_framside: false
 ---
 ## # Lokallagsressursar
 Er du med i eit lokallag? Her finn du ressursar som kan vera nyttige!

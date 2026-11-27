@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk
 image: 
+vis_framside: false
 ---
 Nynorsken me kjenner i dag har utvikla seg frå landsmålet som Ivar Aasen laga
 

@@ -3,6 +3,7 @@ title: "Landsmøte 2019"
 date: 
 slug: 2019/landsmote
 image: src/assets/images/salenLM19.jpg
+vis_framside: false
 ---
 # Kom på landsmøtet!
 Frå 29. til 31. mars skipar vi til landsmøte for å avgjere kva NMU skal meine og arbeide med i året som kjem.

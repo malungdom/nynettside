@@ -3,6 +3,7 @@ title: "Motmæle"
 date: 
 slug: organisasjon/motmaele
 image: src/assets/images/none
+vis_framside: false
 ---
 # Bladstyret
 Avisa vert laga av bladstyret som vert sett ned av landsstyret kvar vår. Om du

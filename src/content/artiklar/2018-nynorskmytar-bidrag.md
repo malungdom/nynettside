@@ -3,6 +3,7 @@ title: "Om bidragsytarane"
 date: 
 slug: 2018/nynorskmytar/bidrag
 image: 
+vis_framside: false
 ---
 **Eline Bjørke** har skrive om nynorskmyten [*det er unormalt med fleire språk i eitt land*](https://malungdom.no/2018/nynorskmytar/unormalt/)
 

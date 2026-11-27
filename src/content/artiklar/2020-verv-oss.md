@@ -3,6 +3,7 @@ title: "Ofte stilte spørsmål"
 date: 
 slug: 2020/verv/oss
 image: 
+vis_framside: false
 ---
 ***Korleis verve?***
 

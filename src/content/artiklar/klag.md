@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: klag
 image: 
+vis_framside: false
 ---
 Studentar ved universitet og høgskular har krav på å få eksamen på nynorsk. Om studiestaden din ikkje kan gi deg oppgåveteksten på nynorsk bryt dei språklova, og du kan påpeike lovbrotet.
 

@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: nynorsk/ressursar
 image: 
+vis_framside: false
 ---
 ## Testar
 - Språkrådet sin [kartleggjingstest i nynorsk](http://elevrom.sprakradet.no/skolen/kartleggingstest)

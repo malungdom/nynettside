@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/program/arbeidsprogram/2019-2020
 image: 
+vis_framside: false
 ---
 <small>Vedteke av landsmøtet i Oslo 29. til 31. mars 2019.</small>
 

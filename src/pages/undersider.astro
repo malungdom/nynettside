@@ -1,18 +1,25 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import '../styles/globals.css';
+import Layout from "@layouts/Layout.astro";
+import '@styles/globals.css';
 
 import { getCollection } from "astro:content";
 
-const artiklar = await getCollection('artiklar');
+// Every page built from content: articles and events, sorted by address.
+// Slugs are written with or without a leading '/', so always add exactly one.
+// Without it the link is relative and resolves under /undersider/ on the live site.
+const [artiklar, hendingar] = await Promise.all([getCollection('artiklar'), getCollection('hendingar')]);
+const sider = [...artiklar, ...hendingar]
+    .map((side) => '/' + String(side.data.slug).replace(/^\/+/, ''))
+    .sort((a, b) => a.localeCompare(b, 'nn'));
 ---
 
 <Layout>
-    <div class='card card-grey text-justify'>
-        {artiklar.map(artikkel => (
-            <p class='text-body'>
-                <a href = {artikkel.data.slug} class='textLink'> {artikkel.data.slug} </a>
-            </p>
-        ))}
-    </div>
+    <section class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)] text-left'>
+        <h1 class='text-headline pb-[var(--hl-con-gap)]'>Undersider</h1>
+        <ul class='text-body'>
+            {sider.map((sti) => (
+                <li><a href={sti} class='underline'>{sti}</a></li>
+            ))}
+        </ul>
+    </section>
 </Layout>

@@ -3,6 +3,7 @@ title: "Nynorsk myteknusar"
 date: 
 slug: 2018/myteknusar
 image: src/assets/images/none
+vis_framside: false
 ---
 <style>
 

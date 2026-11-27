@@ -3,6 +3,7 @@ title: ""
 date: 
 slug: politikk/styringsdokument/etiske-foresegner
 image: 
+vis_framside: false
 ---
 _Vedtatte av landsstyret 28. april 2019, revidert av landsstyret 11. juni 2023._
 

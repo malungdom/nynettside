@@ -3,6 +3,7 @@ title: "Landsmøtet 2024"
 date: 
 slug: 2024/landsmote
 image: 
+vis_framside: false
 ---
 # Praktisk
 **Kvar**: Vinstra vidaregåande skule
