@@ -44,7 +44,7 @@ import Button from '../ui/button.astro'
     <div class='hidden md:flex md:pr-10 md:gap-10 items-center'>
         <nav class='flex flex-row gap-10'>
             {pages.map((page) => (
-                <a href={page.path}><p class:list={[`text-white text-subhead font-medium`, {'underline decoration-2': pagePath == page.path}]} >{page.name}</p></a>
+                <a href={page.path}><p class:list={[`banner-lenkje text-white font-medium`, {'underline decoration-2': pagePath == page.path}]} >{page.name}</p></a>
             ))}
         </nav>
         <div id='banner-button' class='banner-button cta-hidden no-transition'>
@@ -82,6 +82,13 @@ import Button from '../ui/button.astro'
 <style>
     body {
         margin: 0;
+    }
+
+    /* Desktop menu links: the banner's original size, an exception to the type
+       scale. It shrinks faster than --font-subhead on narrower screens, which
+       keeps the logo, menu and button on one line down to tablet width. */
+    .banner-lenkje {
+        font-size: clamp(0.8rem, 0.8rem + 0.5vw, 2rem);
     }
 
     .banner-button {

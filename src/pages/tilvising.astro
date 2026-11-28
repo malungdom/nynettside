@@ -14,6 +14,7 @@ type Opphav = {
     lisens?: string;
     lisenslenkje?: string;
     fraa?: string; // which statement it belongs to, for /politikk
+    bileteSrc?: string; // resolved (and resized) thumbnail URL, filled in below
 };
 type Side = { tittel: string; url: string; opphav: Opphav[] };
 
@@ -62,6 +63,11 @@ if (politikkOpphav.length) sider.push({ tittel: 'Politikk', url: '/politikk', op
 
 sider.sort((a, b) => a.tittel.localeCompare(b.tittel, 'nn'));
 
+// Thumbnails are shown at 80px, so 240px covers sharp screens
+for (const side of sider) {
+    for (const o of side.opphav) o.bileteSrc = await bileteUrl(o.bilete, 240);
+}
+
 function kjeldeTekst(kjelde: string): string {
     try {
         return new URL(kjelde).hostname.replace(/^www\./, '');
@@ -90,7 +96,7 @@ const erLenkje = (s: string) => /^https?:\/\//i.test(s);
                         {side.opphav.map((o) => {
                             const lisensUrl = o.lisenslenkje || (o.lisens ? lisensar[o.lisens] : undefined);
                             const lisensNamn = o.lisens === 'Anna lisens' ? 'eigen lisens' : o.lisens;
-                            const bilete = bileteUrl(o.bilete);
+                            const bilete = o.bileteSrc;
                             return (
                                 <li class='tilvising'>
                                     {bilete

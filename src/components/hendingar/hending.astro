@@ -2,7 +2,7 @@
 // One card for an event, or for a notice (an article shown with the events).
 // Used on the front page and on /hendingar.
 //   Event:  title / [calendar + date] / [pin + place] / "Les meir!", spread evenly
-//   Notice: title (+ ingress) at the top, "Les meir!" at the bottom
+//   Notice: title / [ingress] / "Les meir!", spread evenly
 import CalendarIcon from '@assets/images/calendar.png';
 import LocationIcon from '@assets/images/pinpoint.png';
 import { formatDate, lenkje, type Innslag } from './hendingar';
@@ -15,7 +15,7 @@ interface Props {
 const { hending } = Astro.props;
 const erHending = hending.collection === 'hendingar';
 const { title, place, date, enddate, slug, image } = hending.data;
-const imageSrc = bileteUrl(image);
+const imageSrc = await bileteUrl(image);
 // Notices can have a short "ingress" from the CMS, shown under the title
 const ingress = !erHending && typeof hending.data.ingress === 'string' ? hending.data.ingress.trim() : '';
 const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(enddate)}` : formatDate(date);
@@ -40,10 +40,10 @@ const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(e
                 )}
             </>
         ) : (
-            <div class='hending-topp'>
+            <>
                 <h1 class='hending-title'>{title}</h1>
                 {ingress && <p class='hending-ingress text-body'>{ingress}</p>}
-            </div>
+            </>
         )}
         <p class='hending-link text-body'><a class='text-link' href={lenkje(slug)}>Les meir! &gt;</a></p>
     </div>
@@ -55,9 +55,9 @@ const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(e
         display: grid;
         overflow: clip;
     }
-    /* A column of lines spread over the card's height: for an event the four
-       lines get equal space between them, for a notice the title block goes to
-       the top and "Les meir!" to the bottom. The gap is the minimum spacing when
+    /* A column of lines spread over the card's height with equal space between
+       them (title, date, place, link for an event; title, ingress, link for a
+       notice). The gap is the minimum spacing when
        the card is no taller than its text (e.g. on phones). */
     .hending-text {
         display: flex;
@@ -67,18 +67,15 @@ const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(e
         padding: 2rem 1.25rem;
         text-align: left;
     }
-    /* Body font, not the Gloock used for h1 elsewhere: Gloock doesn't read well this small */
+    /* Gloock: the site's font for big and small-but-important text (one weight) */
     .hending-title {
-        font-family: "Plus Jakarta Sans", sans-serif;
+        font-family: "Gloock", serif;
         font-size: var(--font-subhead);
-        font-weight: 700;
+        font-weight: 400;
+        font-synthesis: none;
         line-height: 1.25;
     }
     /* The icon + text pairs are laid out with Tailwind classes in the markup */
-    .hending-topp {
-        display: grid;
-        gap: 0.5rem;
-    }
     /* Fixed 3:2 frame at the card's image column width. The picture is scaled
        to fill the frame and cropped at the edges, never stretched out of shape. */
     .hending-image {

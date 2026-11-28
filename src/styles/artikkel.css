@@ -7,7 +7,8 @@
 .content {
     text-align: left;
     display: grid;
-    gap: 3rem;
+    /* Space between paragraphs: about one line of text */
+    gap: 1.5rem;
     /* Long words and URLs wrap instead of widening the page */
     overflow-wrap: break-word;
 }
@@ -20,7 +21,7 @@
 }
 
 .content p, .content ul, .content ol {
-    line-height: 2.5rem;
+    line-height: 1.7;
     font-size: var(--font-body);
 }
 
@@ -37,21 +38,26 @@
     list-style-position: inside;
 }
 
+/* Headings inside the text: the body font as titles (Gloock stays for the
+   page heading above the text). # is the stronger, ## the lighter. */
 .content h1 {
-    font-family: 'Source Sans Pro', sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: var(--font-subhead);
+    font-weight: 700;
+    line-height: 1.3;
 }
 .content h2 {
-    font-family: 'Source Sans Pro', sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: var(--font-subhead);
-    font-weight: 200;
+    font-weight: 600;
+    line-height: 1.3;
 }
 /* Same look as the italic-serif class (globals.css); the markdown can't carry classes */
 .content small {
     font-size: var(--font-body);
     font-family: "IBM Plex Serif", serif;
     font-style: italic;
-    font-weight: 200;
+    font-weight: 400;
 }
 .content p a {
     @apply inline-block transition-all duration-150 hover:translate-x-1;

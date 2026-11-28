@@ -1,6 +1,6 @@
 ---
 name: "«Hovudmål»-skuggelue"
 pris: "200 kroner"
-image: "/krambua/hovudmal-skuggelue.png"
+image: "/krambua/hovudmal-skuggelue.jpg"
 rekkjefolgje: 2
 ---

@@ -31,16 +31,13 @@ export default function FraasegnListe({ fraasegner }) {
 
     return ( 
         <>
-            <div style={{
-                'display': 'flex', 
-                'justify-content': 'center', 
-                'align-items': 'center', 
-                'width': '100%',
-                'height': '100%',
-                'position': 'fixed', 
-                'transform': 'translateY(-8rem)', 
-                pointerEvents: open ? 'auto' : 'none', 
-                'z-index': '100',
+            {/* Covers the screen below the banner (see .fraasegnOverlay); the card is
+                centred in it. It must be pinned with explicit offsets: a fixed box
+                without them sits where it would be in the page flow (below the
+                statements), which some browsers put off-screen. */}
+            <div className={styles.fraasegnOverlay} style={{
+                pointerEvents: open ? 'auto' : 'none',
+                zIndex: 100,
                 }}>
                 <div
                     id= 'blocker'
@@ -61,7 +58,7 @@ export default function FraasegnListe({ fraasegner }) {
                 />
                 <div className={styles.fraasegnCard} style={{
                     zIndex: '101',
-                    transform: open ? 'translateY(3dvh) translate(-50%, -50%) ' : 'translate(-50%, 100vh)',
+                    transform: open ? 'translate(-50%, -50%)' : 'translate(-50%, 100vh)',
                     visibility: open ? 'visible' : 'hidden',
                     transition: open ? 'transform 0.3s ease, visibility 0s' : 'transform 0.3s ease, visibility 0s linear 0.3s',
                 }}

@@ -23,7 +23,7 @@ const [articles, hendingar] = await Promise.all([getCollection('artiklar'), getC
 const allItems = [...articles, ...hendingar];
 const thisSlug = article.data.slug.toString();
 
-const imageSrc = bileteUrl(article.data.image);
+const imageSrc = await bileteUrl(article.data.image);
 // Events with a sign-up link get a "Meld deg på!" button
 const paameldingslenkje = typeof article.data.paameldingslenkje === 'string' ? article.data.paameldingslenkje.trim() : '';
 

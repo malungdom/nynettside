@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Alike&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Gloock&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=League+Spartan:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Gloock&family=IBM+Plex+Serif:ital,wght@0,200;0,300;0,400;1,200;1,300;1,400&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+/* The three faces: Gloock for headings, Plus Jakarta Sans for text and UI,
+   IBM Plex Serif italic for intros, quotes and asides. */
 @import "tailwindcss";
 
 @layer base {
@@ -12,12 +14,20 @@
     --global-gap: 75px;
     --hl-con-gap: 45px;
 
-    --font-headline: 3.5rem;
-    --font-body: 1.2rem;
-
-    --font-headline: clamp(2rem, 1rem + 4vw, 3.5rem);
-    --font-subhead: clamp(0.8rem, 0.8rem + 0.5vw, 2rem);
-    --font-body: clamp(0.55rem, 0.8rem + 0.3vw, 2rem);
+    /* Type scale. Every size grows smoothly from a 360px phone to a 1440px
+       screen (no separate phone sizes, so nothing jumps at a breakpoint).
+       Use these steps only; don't invent sizes in components.
+         --font-small     14 → 15px   small print, metadata
+         --font-body      16 → 18px   running text, buttons, navigation
+         --font-subhead   18 → 22px   intros, card titles, lead text
+         --font-display-s 24 → 32px   small display: popup titles, big buttons
+         --font-headline  36 → 56px   page and section headings (Gloock)
+       Weights: 400 for text, 600 for buttons/navigation/labels, 700 for titles. */
+    --font-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+    --font-body: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);
+    --font-subhead: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);
+    --font-display-s: clamp(1.5rem, 1.333rem + 0.741vw, 2rem);
+    --font-headline: clamp(2.25rem, 1.833rem + 1.852vw, 3.5rem);
 
     --main-blue: theme("colors.blue.300");
     --main-blue-dark: theme("colors.blue.300");
@@ -67,13 +77,12 @@
     --margined-max-width: 1500px;
 
     /* The site's corner rounding. .rounded-standard and .form use it. */
-    --rounded-standard: 5px;
+    --rounded-standard: 15px;
 
     --bleed: calc(max(0px, (100vw - var(--margined-max-width)) / 2) + 15px);
   }
 
   body {
-    font-family: "Source Sans Pro", sans-serif;
     font-family: "Plus Jakarta Sans", sans-serif;
     background-color: #ffffff;
 
@@ -92,7 +101,7 @@
   h1 {
     font-family: "Gloock";
     font-size: var(--font-headline);
-    color: var(--dark-grey);
+    line-height: 1.1;
     color: black;
   }
 
@@ -147,16 +156,31 @@
     line-height: 1.5;
   }
 
+  /* Size classes, each with the line spacing that suits its size (unitless, so
+     it scales with the text). Tailwind leading-* classes can still override. */
   .text-headline {
     font-size: var(--font-headline);
+    line-height: 1.1;
+  }
+
+  .text-display-s {
+    font-size: var(--font-display-s);
+    line-height: 1.2;
   }
 
   .text-subhead {
     font-size: var(--font-subhead);
+    line-height: 1.45;
   }
 
   .text-body {
     font-size: var(--font-body);
+    line-height: 1.6;
+  }
+
+  .text-small {
+    font-size: var(--font-small);
+    line-height: 1.5;
   }
 
   .rounded-standard {
@@ -257,10 +281,7 @@
   :root {
     --global-gap: 50px;
     --hl-con-gap: 25px;
-
-    --font-headline: 2.75rem;
-    --font-subhead: 1.375rem;
-    --font-body: 1rem;
+    /* Font sizes scale on their own (see the type scale above) */
   }
 }
 .text-link {
@@ -270,6 +291,15 @@
 @utility italic-serif {
   font-family: "IBM Plex Serif", serif;
   font-style: italic;
+}
+
+/* Gloock outside h1: the site's font for big text and for small-but-important
+   text (card titles, the front-page buttons). Gloock has one weight, so this
+   also stops browsers from faking a bold version of it. */
+@utility gloock {
+  font-family: "Gloock", serif;
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 /* Heavy em dash for Gloock headings: <span class='tankestrek' aria-hidden='true'></span>.

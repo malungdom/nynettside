@@ -4,6 +4,7 @@ date: 2026-11-27
 slug: /2027/ledigstilling
 image: /src/assets/images/pasted-image-1795741508337.png
 vis_framside: true
+ingress: Norsk Målungdom søkjer skrivar/dagleg leiar i 100% stilling.
 slutt_framside: 2026-12-01
 bileteopphav: []
 ---

@@ -1,16 +1,23 @@
+/* The area the popup lives in: the whole screen below the fixed banner */
+.fraasegnOverlay {
+  position: fixed;
+  top: var(--banner-h-desktop);
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 
+/* Centred in that area, never taller than it (with a little air) */
 .fraasegnCard {
   background-color: #fafafa;
-  position: fixed;
+  position: absolute;
   top: 50%;
   left: 50%;
   width: 90%;
   align-items: center;
   max-width: 800px;
-  margin: auto;
   height: 80vh;
-  margin-top: 2rem;
-  margin-bottom: 2rem;
+  max-height: calc(100% - 2rem);
   border-radius: 15px;
   border: 0.20rem solid var(--main-green);
   text-align: justify;
@@ -19,19 +26,21 @@
   color: #333;
   margin-bottom: 3rem;
   font-size: var(--font-body);
-  line-height: 2rem;
+  line-height: 1.7;
 }
 .fraasegnCard h1 {
-  /* Between the subheading and the page headings: 60% of the headline size */
-  font-size: calc(var(--font-headline) * 0.6);
+  /* The small display step of the type scale (globals.css) */
+  font-size: var(--font-display-s);
   line-height: 1.2;
   padding-bottom: 1.5rem;
   text-align: center;
 }
 
 @media(max-width: 768px) {
+  .fraasegnOverlay {
+    top: var(--banner-h-mobile);
+  }
   .fraasegnCard {
     text-align: left;
-    top: 65dvh
   }
 }

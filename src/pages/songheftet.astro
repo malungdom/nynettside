@@ -202,20 +202,11 @@ const defaultList = lists[0].key
             margin: 4px;
         }
         .song-button p {
-            font-size: 0.9rem;
+            font-size: var(--font-small);
             line-height: 1.25;
         }
-        .page-title {
-            font-size: 2.25rem;
-            line-height: 1.15;
-        }
-        .catalog-title {
-            font-size: 2rem;
-            line-height: 1.15;
-        }
+        /* Heading sizes come from the type scale (globals.css) */
         .song-title {
-            font-size: 2rem;
-            line-height: 1.15;
             overflow-wrap: anywhere;
         }
         .content {
@@ -223,7 +214,7 @@ const defaultList = lists[0].key
             margin-bottom: 30px;
         }
         .content :global(p) {
-            font-size: 1rem;
+            font-size: var(--font-body);
         }
         /* Plain anchor jump (no JavaScript): stop clear of the fixed banner */
         #song-anchor {
