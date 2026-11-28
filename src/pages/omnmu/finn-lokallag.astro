@@ -205,11 +205,9 @@ for (const chapter of coords) {
 		});
 	});
 
-	// Below 1280px the cards appear under the map, out of sight on phones. The
-	// first time a pin is picked there, scroll down to them; later picks don't,
-	// so people can keep exploring the map without being yanked around.
+	// Below 1280px the cards appear under the map, out of sight on phones, so
+	// every pin pick there scrolls down to them
 	const kortUnderKartet = window.matchMedia('(max-width: 1279px)');
-	let harScrolla = false;
 
 	// Show the cards of pin i's chapters and hide the rest
 	function vis(i) {
@@ -220,8 +218,7 @@ for (const chapter of coords) {
 		for (const kort of synlege) kort.classList.remove('hidden');
 		kartOgKort.classList.add('aktiv');
 
-		if (!harScrolla && kortUnderKartet.matches && synlege.length > 0) {
-			harScrolla = true;
+		if (kortUnderKartet.matches && synlege.length > 0) {
 			// Stop 1.5rem below the sticky banner (its real height, measured), so
 			// the top of the first card isn't hidden behind it
 			const banner = document.getElementById('site-banner');
