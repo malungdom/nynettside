@@ -8,7 +8,8 @@ const hendingar = await getAlleInnslag();
 ---
 
 <Layout currentPage='/hendingar'>
-    <section class='margined grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
+    <!-- --hending-bakgrunn: light-blue event cards on this white page -->
+    <section class='margined grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]' style='--hending-bakgrunn: var(--light-blue)'>
         <h1 class='text-headline text-center'>Tidlegare hendingar</h1>
         <!-- About as wide as the event column on the front page -->
         <HendingListe hendingar={hendingar} class='max-w-4xl mx-auto' />

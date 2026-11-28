@@ -315,7 +315,8 @@ for (const chapter of coords) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: stretch;
-		overflow: clip;
+		/* No overflow: clip: the card's clip-path (globals.css) rounds the
+		   logo's corners and lets it fill the card's grown edge on hover */
 		text-align: left;
 	}
 	.lokallag-kort.hidden {
@@ -354,10 +355,10 @@ for (const chapter of coords) {
 	/* Gloock, like the event card titles */
 	.lokallag-namn {
 		font-family: "Gloock", serif;
-		font-size: var(--font-subhead);
+		font-size: var(--font-display-m);
 		font-weight: 400;
 		font-synthesis: none;
-		line-height: 1.25;
+		line-height: 1.1;
 	}
 	/* Full card height, no margins. Square by default, which also sets the
 	   card's minimum height; if the text is taller, the frame stretches with
@@ -373,6 +374,10 @@ for (const chapter of coords) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		/* Always slightly enlarged from its left edge, so it already reaches the
+		   card's grown edge on hover; at rest the card's clip crops the extra */
+		transform-origin: left center;
+		scale: 1.08;
 	}
 	@media (min-width: 768px) {
 		.lokallag-tekst {

@@ -21,7 +21,7 @@ const ingress = !erHending && typeof hending.data.ingress === 'string' ? hending
 const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(enddate)}` : formatDate(date);
 ---
 
-<article class='hending card card-grey rounded-standard'>
+<article class='hending card rounded-standard'>
     <!-- Each line is its own element; the column spreads them out (see the styles) -->
     <div class='hending-text'>
         {erHending ? (
@@ -51,9 +51,13 @@ const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(e
 </article>
 
 <style>
+    /* Grey unless the page sets --hending-bakgrunn (/hendingar uses light blue;
+       the front page keeps grey, which stands out on its light-blue section) */
     .hending {
+        --card-bg: var(--hending-bakgrunn, var(--light-grey));
         display: grid;
-        overflow: clip;
+        /* No overflow: clip here: the card's clip-path (globals.css) rounds
+           the picture's corners and lets it fill the card's grown edge on hover */
     }
     /* A column of lines spread over the card's height with equal space between
        them (title, date, place, link for an event; title, ingress, link for a
@@ -70,21 +74,28 @@ const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(e
     /* Gloock: the site's font for big and small-but-important text (one weight) */
     .hending-title {
         font-family: "Gloock", serif;
-        font-size: var(--font-subhead);
+        font-size: var(--font-display-m);
         font-weight: 400;
         font-synthesis: none;
-        line-height: 1.25;
+        line-height: 1.1;
     }
     /* The icon + text pairs are laid out with Tailwind classes in the markup */
-    /* Fixed 3:2 frame at the card's image column width. The picture is scaled
-       to fill the frame and cropped at the edges, never stretched out of shape. */
+    /* Fixed frame at the card's image column width, 3:2 unless the page sets
+       --hending-bileteformat (the front page uses a shorter 2:1). The picture
+       is scaled to fill the frame and cropped at the edges, never stretched. */
     .hending-image {
         width: 100%;
         height: auto;
-        aspect-ratio: 3 / 2;
+        aspect-ratio: var(--hending-bileteformat, 3 / 2);
         object-fit: cover;
         object-position: center;
         align-self: center;
+        /* Always slightly enlarged from its inner edge, so it already reaches
+           the card's grown edge on hover (see the card hover in globals.css).
+           At rest the card's clip crops that extra; hover reveals it, and the
+           picture itself never moves. */
+        transform-origin: top center;
+        scale: 1.05;
     }
     @media (min-width: 768px) {
         .hending {
@@ -96,6 +107,10 @@ const when = !erHending ? '' : enddate ? `${formatDate(date)} – ${formatDate(e
         /* No image: let the text use the whole card instead of half of it */
         .hending-text:only-child {
             grid-column: 1 / -1;
+        }
+        /* The picture is the right column here: zoom from its left edge */
+        .hending-image {
+            transform-origin: left center;
         }
     }
 </style>

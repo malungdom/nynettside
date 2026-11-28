@@ -7,7 +7,6 @@ import '@styles/artikkel.css';
 //   { title: 'Namn på sida', path: '/omnmu/lenkje' },
 // Use ­ (soft hyphen) inside long words where they may break, as on /politikk.
 const undersider = [
-	{ title: 'Finn lokallag', path: '/omnmu/finn-lokallag' },
 	{ title: 'Vinnarar av Dialektprisen', path: '/organisasjon/dialektprisen' },
 	{ title: 'Målferd', path: '/organisasjon/malferd' },
 	{ title: 'Soga til Målungdomen', path: '/organisasjon/soga' },
@@ -33,6 +32,7 @@ const undersider = [
 				<br/>
 				Me har rundt 1200 medlemar og har lokallag over heile landet. Bli med i eitt av dei i dag!
 			</p>
+			<a href='/omnmu/finn-lokallag' class='lokallag-knapp max-md:mx-5'>Finn eit lokallag!</a>
 		</div>
 		<div class='max-md:order-first'>
 			<img src='/gruppebilete.JPG' alt='Gruppebilete av medlemmer i Norsk Målungdom' class='block w-full md:w-[100svw] overflow-visible' />
@@ -90,6 +90,42 @@ const undersider = [
 </Layout>
 
 <style>
+	/* "Finn eit lokallag!" under the hero text: like the big front-page buttons
+	   (Gloock, same size and shape, light blue with black text), but as wide
+	   as the hero text (stretched by the column; on phones inset like the text,
+	   with mx-5 matching its px-5), text centred. On hover it turns main blue
+	   with white text and grows --kort-vekst outward with a ring in the same
+	   colour, like the cards (globals.css). All the changes share one duration
+	   and easing, so the ring always matches the button's colour. */
+	.lokallag-knapp {
+		display: block;
+		padding: 0.55em 1.2em;
+		font-family: "Gloock", serif;
+		font-size: var(--font-display-s);
+		font-weight: 400;
+		font-synthesis: none;
+		line-height: 1.25;
+		text-align: center;
+		color: #000;
+		background-color: var(--light-blue);
+		border-radius: var(--rounded-standard);
+		box-shadow: 0 0 0 0 var(--light-blue);
+		transition: background-color 250ms ease-out, color 250ms ease-out, box-shadow 250ms ease-out;
+	}
+	@media (hover: hover) {
+		.lokallag-knapp:hover {
+			background-color: var(--main-blue);
+			color: #fff;
+			box-shadow: 0 0 0 var(--kort-vekst) var(--main-blue);
+		}
+	}
+	.lokallag-knapp:focus-visible {
+		background-color: var(--main-blue);
+		color: #fff;
+		outline: 2px solid var(--main-blue);
+		outline-offset: calc(var(--kort-vekst) + 3px);
+	}
+
 	/* Contact details: label above the value on phones, side by side from tablet up */
 	.informasjon {
 		display: grid;

@@ -21,12 +21,14 @@
          --font-body      16 → 18px   running text, buttons, navigation
          --font-subhead   18 → 22px   intros, card titles, lead text
          --font-display-s 24 → 32px   small display: popup titles, big buttons
+         --font-display-m 27 → 33px   Gloock card titles (1.5 × --font-subhead)
          --font-headline  36 → 56px   page and section headings (Gloock)
        Weights: 400 for text, 600 for buttons/navigation/labels, 700 for titles. */
     --font-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
     --font-body: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);
     --font-subhead: clamp(1.125rem, 1.042rem + 0.37vw, 1.375rem);
     --font-display-s: clamp(1.5rem, 1.333rem + 0.741vw, 2rem);
+    --font-display-m: clamp(1.6875rem, 1.5625rem + 0.556vw, 2.0625rem);
     --font-headline: clamp(2.25rem, 1.833rem + 1.852vw, 3.5rem);
 
     --main-blue: theme("colors.blue.300");
@@ -35,6 +37,9 @@
     --main-blue: #b2cee3;
     --main-blue: #00637d;
     --light-blue: #d7ebed;
+    /* Text colour in cards: a very dark blue in the same hue as --light-blue
+       and the main teal (#00637d) */
+    --text-blue-dark: #0c2a36;
     --halflight-blue: #b1c9cb;
     --dark-blue: #f2fbec;
 
@@ -77,7 +82,7 @@
     --margined-max-width: 1500px;
 
     /* The site's corner rounding. .rounded-standard and .form use it. */
-    --rounded-standard: 15px;
+    --rounded-standard: 10px;
 
     --bleed: calc(max(0px, (100vw - var(--margined-max-width)) / 2) + 15px);
   }
@@ -166,6 +171,11 @@
   .text-display-s {
     font-size: var(--font-display-s);
     line-height: 1.2;
+  }
+
+  .text-display-m {
+    font-size: var(--font-display-m);
+    line-height: 1.15;
   }
 
   .text-subhead {
@@ -386,6 +396,46 @@
   .card:hover {
     box-shadow: 0 10px 33px rgba(0, 0, 0, 0.9);
     transition: all 0.3s ease-in-out;
+  }
+  /* Card text is dark blue. Headings follow it too (h1 is black by default
+     in the base styles). Utility classes such as text-white still win, so
+     cards with white text on a dark background are unaffected. */
+  .card {
+    color: var(--text-blue-dark);
+  }
+  .card :is(h1, h2, h3, h4) {
+    color: inherit;
+  }
+  /* TEMPORARY: trying out card hover effects. The original soft shadows
+     (the two rules above) are overridden here, not deleted; delete this
+     block to bring them back. Forms (.form) keep their shadow.
+     Trial 2: on hover the card grows --kort-vekst outward on every side,
+     without moving or scaling its content and without shifting the page:
+     a ring in the card's own colour (a box-shadow spread) paints the extra
+     edge, and clip-path rounds it off. The clip-path also clips the card's
+     content to its rounded shape (instead of overflow: clip). Pictures that
+     sit flush with the edge are always slightly enlarged (in their own
+     component styles): at rest the clip crops the extra, on hover the grown
+     edge reveals it, so there's no gap and the picture never moves.
+     Flat cards (.card-flat) don't grow. */
+  :root {
+    --kort-vekst: 6px;
+  }
+  .card.rounded-standard {
+    --kort-radius: var(--rounded-standard);
+  }
+  .card.rounded-2xl {
+    --kort-radius: 1rem;
+  }
+  .card,
+  .card:hover {
+    box-shadow: 0 0 0 0 var(--card-bg, var(--light-grey));
+    clip-path: inset(0 round var(--kort-radius, 0px));
+    transition: box-shadow 250ms ease-out, clip-path 250ms ease-out;
+  }
+  .card:not(.card-flat):hover {
+    box-shadow: 0 0 0 var(--kort-vekst) var(--card-bg, var(--light-grey));
+    clip-path: inset(calc(-1 * var(--kort-vekst)) round calc(var(--kort-radius, 0px) + var(--kort-vekst)));
   }
   .card-flat,
   .card-flat:hover {
