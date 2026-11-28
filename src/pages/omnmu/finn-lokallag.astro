@@ -205,6 +205,12 @@ for (const chapter of coords) {
 		});
 	});
 
+	// Below 1280px the cards appear under the map, out of sight on phones. The
+	// first time a pin is picked there, scroll down to them; later picks don't,
+	// so people can keep exploring the map without being yanked around.
+	const kortUnderKartet = window.matchMedia('(max-width: 1279px)');
+	let harScrolla = false;
+
 	// Show the cards of pin i's chapters and hide the rest
 	function vis(i) {
 		const forVenstre = kart.getBoundingClientRect().left;
@@ -213,6 +219,17 @@ for (const chapter of coords) {
 		const synlege = gruppeIder[i].map((id) => document.getElementById(`card-${id}`)).filter(Boolean);
 		for (const kort of synlege) kort.classList.remove('hidden');
 		kartOgKort.classList.add('aktiv');
+
+		if (!harScrolla && kortUnderKartet.matches && synlege.length > 0) {
+			harScrolla = true;
+			// Stop 1.5rem below the sticky banner (its real height, measured), so
+			// the top of the first card isn't hidden behind it
+			const banner = document.getElementById('site-banner');
+			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+			const avstand = (banner ? banner.getBoundingClientRect().height : 5 * rem) + 1.5 * rem;
+			const mål = synlege[0].getBoundingClientRect().top + window.scrollY - avstand;
+			window.scrollTo({ top: Math.max(0, mål), behavior: roleg ? 'auto' : 'smooth' });
+		}
 
 		if (roleg) return;
 		const flytt = forVenstre - kart.getBoundingClientRect().left;
@@ -311,9 +328,11 @@ for (const chapter of coords) {
 	/* Text on the left, logo flush against the right edge. Only the text is
 	   padded; overflow: clip lets the card's rounded corners cut the logo's
 	   right corners. */
+	/* Phones: logo on top, text below at full width. From 768px: text on the
+	   left, logo on the right (see the media query further down). */
 	.lokallag-kort {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr);
 		align-items: stretch;
 		/* No overflow: clip: the card's clip-path (globals.css) rounds the
 		   logo's corners and lets it fill the card's grown edge on hover */
@@ -322,15 +341,24 @@ for (const chapter of coords) {
 	.lokallag-kort.hidden {
 		display: none;
 	}
+	/* Also for in-page links to a card (#card-…): stop below the sticky banner.
+	   The automatic scroll on the first pin pick measures the banner instead. */
+	.lokallag-kort {
+		scroll-margin-top: calc(var(--banner-h-desktop) + 1.5rem);
+	}
 	.lokallag-tekst {
 		display: grid;
 		align-content: center;
 		gap: 0.5rem;
-		padding: 1.75rem 1.25rem 1.75rem 1.5rem;
+		/* Phones: less on top, the logo band above already gives room; equal
+		   sides, and everything centred (left-aligned again from 768px) */
+		padding: 1rem 1.5rem 1.75rem;
+		text-align: center;
 	}
 	.lokallag-kolonne {
 		display: flex;
 		flex-direction: column;
+		align-items: center;
 		gap: 0.5rem;
 	}
 	/* Row of brand icons; they nudge up on hover, like the site's other links */
@@ -338,6 +366,7 @@ for (const chapter of coords) {
 	.lokallag-sosiale {
 		display: flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.75em;
 	}
 	.lokallag-sosiale a {
@@ -359,25 +388,27 @@ for (const chapter of coords) {
 		font-weight: 400;
 		font-synthesis: none;
 		line-height: 1.1;
+		/* Phones: centred under the centred logo; left-aligned from 768px */
+		text-align: center;
 	}
-	/* Full card height, no margins. Square by default, which also sets the
-	   card's minimum height; if the text is taller, the frame stretches with
-	   it and the logo is cropped a little at the sides to keep filling it. */
+	/* Logo frame on the right, full card height. Square by default, which also
+	   sets the card's minimum height; if the text is taller, the frame
+	   stretches with it. The logo sits inside with a margin on every side and
+	   is never cropped (object-fit: contain), so it stays clear of the card's
+	   edge both at rest and when the card grows on hover. */
+	/* Phones: a band across the top of the card, the logo centred */
 	.lokallag-logo {
+		order: -1;
 		position: relative;
-		width: 8rem;
-		aspect-ratio: 1;
+		height: 7.5rem;
 	}
 	.lokallag-logo img {
 		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		/* Always slightly enlarged from its left edge, so it already reaches the
-		   card's grown edge on hover; at rest the card's clip crops the extra */
-		transform-origin: left center;
-		scale: 1.08;
+		inset: 1.5rem 1.5rem 0 1.5rem;
+		width: calc(100% - 3rem);
+		height: calc(100% - 1.5rem);
+		object-fit: contain;
+		object-position: center;
 	}
 	@media (min-width: 768px) {
 		.lokallag-tekst {
@@ -391,9 +422,34 @@ for (const chapter of coords) {
 		}
 		.lokallag-namn {
 			grid-column: 1 / -1;
+			text-align: left;
+		}
+		/* Left-aligned again beside the logo */
+		.lokallag-tekst {
+			text-align: left;
+		}
+		.lokallag-kolonne {
+			align-items: flex-start;
+		}
+		.lokallag-sosiale {
+			justify-content: flex-start;
+		}
+		/* Bigger logo, with extra room towards the card's right edge (the text
+		   on the left already has its own padding) */
+		.lokallag-kort {
+			grid-template-columns: minmax(0, 1fr) auto;
 		}
 		.lokallag-logo {
-			width: 12rem;
+			order: 0;
+			width: 13.5rem;
+			height: auto;
+			aspect-ratio: 1;
+		}
+		.lokallag-logo img {
+			inset: 0.75rem 2.25rem 0.75rem 0.5rem;
+			width: calc(100% - 2.75rem);
+			height: calc(100% - 1.5rem);
+			object-position: center;
 		}
 	}
 </style>
