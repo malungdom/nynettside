@@ -31,8 +31,22 @@ const url = (x: NyhendeMaanad) => `/arkiv/nyhende/${x.aar}/${x.maanad}`;
                         {sak.data.lenkje ? <a href={sak.data.lenkje} class='underline'>{sak.data.title}</a> : sak.data.title}
                     </h2>
                     <div class='content nyhende-tekst min-w-0' set:html={sak.data.html} />
+                    {/* Posts from the 2010–2013 site keep its wording: "Les meir hjå A, B og C." / "Lagt ut av X, 2011-05-12" */}
+                    {Array.isArray(sak.data.lesmeir) && sak.data.lesmeir.length > 0 && (
+                        <p class='text-body nyhende-tekst'>
+                            Les meir hjå {sak.data.lesmeir.map((k: { namn: string; url: string }, i: number, alle: unknown[]) => (
+                                <>{i > 0 && (i === alle.length - 1 ? ' og ' : ', ')}<a href={k.url}>{k.namn}</a></>
+                            ))}.
+                        </p>
+                    )}
                     <p class='text-small nyhende-info'>
-                        Lagt ut {gamalDato(sak.data.date)}{sak.data.forfattar && <> av {sak.data.forfattar}</>}
+                        {sak.data.stil === 'ella'
+                            ? <>Lagt ut{sak.data.forfattar && <> av {sak.data.forfattar}</>}, {sak.data.date}</>
+                            : sak.data.stil === 'ella-artikkel'
+                                ? <>{sak.data.forfattar && <>{sak.data.forfattar}, </>}{sak.data.date}</>
+                            : sak.data.stil === 'tidleg'
+                                ? <>{gamalDato(sak.data.date)}</>
+                                : <>Lagt ut {gamalDato(sak.data.date)}{sak.data.forfattar && <> av {sak.data.forfattar}</>}</>}
                     </p>
                 </article>
             ))}

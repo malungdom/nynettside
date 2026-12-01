@@ -8,6 +8,7 @@ export type ArkivInnslag = CollectionEntry<'arkiv'>;
 export const kategoriar = [
     { key: 'hending', tittel: 'Landsmøte, leirar og konferansar' },
     { key: 'kampanje', tittel: 'Kampanjar og aksjonar' },
+    { key: 'mytar', tittel: 'Nynorsk myteknusar' },
     { key: 'tekst', tittel: 'Tekstar og kronikkar' },
     { key: 'soga', tittel: 'Organisasjonssoge' },
 ] as const;

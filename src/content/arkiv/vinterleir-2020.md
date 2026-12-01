@@ -1,0 +1,150 @@
+---
+title: "Vinterleiren 2020"
+date: 2020-01-15
+datopresisjon: år
+kategori: hending
+---
+*Frå 17. til 19. januar på Eina på Toten*
+
+# Program
+**Fredag**<br>
+
+16:00<br>
+
+Innsjekk, enkel servering og natursti<br>
+
+17:30<br>
+
+Språk i NRK v/ Ingvild Bryn<br>
+
+19:00<br>
+
+Språkteknologi v/ Benedicte Frostad<br>
+
+20:30<br>
+
+Middag<br>
+
+Etterpå<br>
+
+Verte-kjende-leikar<br>
+
+**Laurdag**<br>
+
+09:00<br>
+
+Frukost<br>
+
+10:00<br>
+
+Parallelle punkt:<br>
+
+Retorikk v/ Kristofer Olai Ravn Stavseng<br>
+
+Det nye språket på internett v/ Gunnhild Skjold<br>
+
+Klimaendringar v/ Christoph Franzen<br>
+
+11:30<br>
+
+Skotske språkaktivistar v/ James K. Puchowski<br>
+
+13:00<br>
+
+Dugurd m/ nistesmørjing<br>
+
+14:00<br>
+
+Parallelle punkt:<br>
+
+Skitur og utetid<br>
+
+Innetid<br>
+
+*Tova gryteunderlag v/ Ingunn V. Steinsvåg*<br>
+
+*Midlandsnormalen v/ Felix Knuth*<br>
+
+*Tips og triks for eit betre liv v/ Frida Pernille Mikkelsen*<br>
+
+17:30<br>
+
+Kvinner i nynorsksoga v/ Eli Bjørhusdal<br>
+
+19:00<br>
+
+Middag<br>
+
+Etterpå<br>
+
+Kviss og loddtrekking<br>
+
+**Sundag**<br>
+
+09:00<br>
+
+Frukost<br>
+
+10:00<br>
+
+Parallelle punkt:<br>
+
+Språk i høgare utdanning v/ Ragnhild Kvifte<br>
+
+Prinsipprogrammet til Noregs Mållag v/ Svein Soldal Eggerud<br>
+
+11:30<br>
+
+I hovudet til sidemålslæraren v/ Elise Tørring<br>
+
+13:00<br>
+
+Appell v/ Gunnhild Skjold<br>
+
+13:15<br>
+
+Dugurd m/ nistesmørjing, pakking, farvel og avreise<br>
+
+## 
+
+# Praktisk
+## Tørre fakta
+**Kvar**: Skogstad leirstad på Eina på Toten 
+
+**Når**: 17. til 19. januar
+
+**Pris**: 700 kr om du betaler før leiren (800 kr etter)
+
+**Reisedekking**: Me kostar reisa for alle som kjem på leiren.
+
+**Pakkeliste**:
+
+- sovepose
+
+- toalettsaker
+
+- handkle
+
+- varme klede
+
+- ski, viss du vil gå på ski
+
+# Reiseruter
+I år skal vinterleiren vere på Eina på Toten. 
+
+Leirstaden ligg 500 meter frå togstasjonen, så det enklaste og billegaste for dei som bur i nærleiken av ei togline, er å ta toget. Ting billettar så tidleg som mogleg, og kjøp miniprisbillettar viss det er.  
+
+For folk som bur verkeleg langt vekke frå Eina (Nord-Noreg, til dømes), kan det henda fly er einaste fornuftige reisemåte mtp. tidsbruk og reisebelastning.  Ved bruk av fly tilrår me å kryssjekka prisar på Widerøe, SAS og Norwegian. 
+
+Merk: Me dekkjer i utgangspunktet ikkje fly frå andre stader i Sør-Noreg – det må i så fall avtalast med oss på førehand. Du kan eventuelt få refundert tilsvarande billegaste reisemåte, og ta mellomlegget sjølv.
+
+Dersom du er i tvil om reisemåte, anten det handlar om pris eller noko anna, ta kontakt med praktisk ansvarleg Frida Pernille Mikkelsen på e-post frida@malungdom.no. 
+
+# Informasjon til føresette
+Det hender at foreldre er litt redde for å sende ungdomane sine avgarde aleine.
+
+Difor har me laga eit [informasjonsskriv til
+
+føresette](/organisasjon/tilskipingar/informasjon-til-foresette/) slik
+
+## dei kan kjenne seg tryggare.

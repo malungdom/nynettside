@@ -7,12 +7,12 @@ vis_framside: false
 ---
 Tilskipingane finn du under kvart sitt år:
 
-- [2021](/2021/)
+- [2021](/arkiv#hending)
 
-- [2020](/2020/)
+- [2020](/arkiv#hending)
 
-- [2019](/2019/)
+- [2019](/arkiv#hending)
 
-- [2018](/2018/)
+- [2018](/arkiv#hending)
 
-- [2017](/2017/)
+- [2017](/arkiv#hending)

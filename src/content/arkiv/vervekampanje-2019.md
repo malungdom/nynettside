@@ -1,0 +1,142 @@
+---
+title: "Vervekampanje 2019"
+date: 2019-02-01
+datopresisjon: år
+kategori: kampanje
+---
+*<center> Vervekampanjen 2019 er frå 12. august til 22. september. </center>
+<br>
+<center> Gjer ein skilnad for målsaka! Verv vener, sysken, klasse- eller studiekameratar og andre kjende. Slik kan DU gjere Norsk Målungdom til ein større og sterkare organisasjon. Det er på den måten me kan få endå meir gjennomslag for god språkpolitikk og meir nynorsk i kvardagen.</center>*
+
+# Registrer verving her
+## ## Verekampanjen er over for i år.
+
+# Ressurspakka
+Her kan du få tips til korleis du og lokallaget ditt kan hamne på toppen av vervetoppen! Klikk på bilete for å koma til ressurspakka.
+
+[<img src="/arkiv/bilete/vervekampanje-2019/ressurspakka.jpg" alt="">](https://issuu.com/motmale/docs/vervekampanjen_2019)
+
+<br>
+# Lokallagskonkurranse
+Kva lokallag vervar flest?
+
+Studentmållaga og elevmållaga kjempar om kvar sin vandregral.
+
+Lokallaget ditt får utteljing for kvar ny medlem som vert
+
+verva av nokon i laget. Det vil seie at den du vervar, både gjev utteljing for
+
+deg som einskildmedlem når det gjeld kva vervepremiar du kan få, og for laget
+
+ditt i kampen mot dei andre lokallaga eller studentmållaga.
+
+[Her finn du svar på ofte stilte spørsmål om vervekampanjen](/arkiv/vervekampanje-2019)
+
+## [Her finn du oversikt over kven som er fadder for dei ulike lokallaga](https://malungdom.no/organisasjon/lokallag)
+
+# Vervepremiar
+<dt><b>Verv 1</b>
+
+<dd>Ringhaldar til telefon
+
+<dd><img src="/arkiv/bilete/vervekampanje-2019/ring1.jpg" alt="">
+
+<dt><b>Verv 2</b>
+
+<dd>T-skjorte
+
+<dd><img src="/arkiv/bilete/vervekampanje-2019/tskjorte1.jpg" alt="">
+
+<dt><b>Verv 3</b>
+
+<dd>Notatbok
+
+<dd><img src="/arkiv/bilete/vervekampanje-2019/notatbok.jpg" alt="">
+
+<dt><b>Verv 5</b>
+
+<dd>Språkmangfaldig genser
+
+<dd><img src="/arkiv/bilete/vervekampanje-2019/genser.jpg" alt="">
+
+<dt><b>Verv 7</b>
+
+<dd>NMU-sekk
+
+<dd><img src="/arkiv/bilete/vervekampanje-2019/sekk.jpg" alt="">
+
+<dt><b>Verv 10</b>
+
+<dd>Gåvekort på samlaget eller storytel
+
+<dt><b>Verv 13</b>
+
+<dd>2 festivalpass til ein nynorskfestival
+
+## <dd><img src="/arkiv/bilete/vervekampanje-2019/verv13.jpg" alt="">
+
+# Vervetoppen
+<style>
+
+.toppen {
+
+  border: 0;
+
+  width: 100%;
+
+  height: 400px;
+
+}
+# </style>
+
+# Elevmållagsvervetoppen
+Firda Målungdom: 15 vervingar <br>
+
+Fron Målungdom: 14 vervingar <br>
+
+Søre Sunnmøre Målungdom: 5 verving <br>
+
+Indre Sunnfjord Målungdom: 4 verving <br>
+
+VelSygna Målungdom: 3 vervingar <br>
+
+Sumarøyo Målungdom: 1 verving <br>
+
+Akershus Målungdom: 1 verving <br>
+
+Sørfjorden Målungdom: 1 verving <br>
+
+Trøndersk Målungdom: 1 verving <br>
+
+Vågen Elevmållag: 1 verving <br>
+
+Sandefjord Elevmållag: 1 verving <br>
+
+Molde Målungdom: 1 verving <br>
+
+Hallingdal Målungdom: 1 verving <br>
+
+# Studentmållagsvervetoppen
+Studentmållaget i Oslo: 52 vervingar <br>
+
+Studentmållaget i Bergen: 13 vervingar <br>
+
+Studentmållaget i Sogndal: 4 vervingar <br>
+
+Studentmållaget i Tromsø: 3 verving <br>
+
+Studentmållaget i Nidaros: 2 verving <br>
+
+##
+
+## Ofte stilte spørsmål
+
+*Her får du svar på spørsmål om vervekampanjen. Om du ikkje finn svar på det du lurer på kan du sende ein e-post til norsk@malungdom.no*
+
+***Korleis verve?***
+
+Det er tre måtar å verve på: Nettsida, Vipps og SMS. Om du vil vere heilt sikker på at vervinga blir teljande er det lurast å bruke Vipps eller SMS, for da kjem medlemspengane inn med ein gong.
+
+<br>- Nettsida: Gå til [vervesida](/arkiv/vervekampanje-2019) og be personen du vervar om å fylle ut skjemaet. Den du vervar får giro i posten. 
+
+## ## ## <br>- Vipps: Be personen du vervar om å søke opp Norsk Målungdom på Vipps (#22472) og trykke på  «Meld deg inn!».  Personen du vervar må så hake av på nokre spørsmål og leggje bestillinga i handlekurven sin. I handlekurven fyllar ein inn namn og kontaktinformasjon under «Hjemlevering» og namnet på vervaren i kommentarfeltet.

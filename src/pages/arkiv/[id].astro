@@ -2,6 +2,7 @@
 import Layout from '@layouts/Layout.astro';
 import { render } from 'astro:content';
 import { getArkiv, kategoriTittel, visDato, type ArkivInnslag } from '@components/arkiv/arkiv';
+import { bileteUrl } from '@components/bilete/bilete';
 import '@styles/globals.css';
 import '@styles/artikkel.css';
 
@@ -18,6 +19,8 @@ const dato = visDato(d.date, d.datopresisjon);
 // Attachments (PDFs from the old site), copied to public/arkiv/filer/
 const vedlegg: { tittel: string; fil: string }[] = Array.isArray(d.vedlegg) ? d.vedlegg : [];
 const kjelder: string[] = (Array.isArray(d.kjelde) ? d.kjelde : [d.kjelde]).filter(Boolean);
+// Header image (pages moved from the 2017–2026 site have one)
+const imageSrc = await bileteUrl(d.image);
 ---
 
 <Layout currentPage='/arkiv'>
@@ -29,6 +32,7 @@ const kjelder: string[] = (Array.isArray(d.kjelde) ? d.kjelde : [d.kjelde]).filt
         <p class='text-body text-center italic-serif'>
             {d.forfattar && <>Av {d.forfattar} · </>}{dato}
         </p>
+        {imageSrc && <img src={imageSrc} class='w-full' alt='' />}
 
         <div class='content min-w-0'>
             <Content />

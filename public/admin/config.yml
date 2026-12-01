@@ -97,7 +97,7 @@ collections:
       - {label: "Tittel", name: "title", widget: "string"}
       - {label: "Dato", name: "date", widget: "datetime", time_format: false}
       - {label: "Kor nøyaktig er datoen?", name: "datopresisjon", widget: "select", required: false, options: ["år", "månad"], hint: "Tomt: heile datoen blir vist"}
-      - {label: "Kategori", name: "kategori", widget: "select", options: ["hending", "kampanje", "tekst", "soga"]}
+      - {label: "Kategori", name: "kategori", widget: "select", options: ["hending", "kampanje", "mytar", "tekst", "soga"]}
       - {label: "Forfattar", name: "forfattar", widget: "string", required: false}
       - label: "Dokument (PDF)"
         name: "vedlegg"

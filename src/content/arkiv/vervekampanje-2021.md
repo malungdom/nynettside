@@ -1,0 +1,31 @@
+---
+title: "Vervekampanje 2021"
+date: 2021-02-01
+datopresisjon: år
+kategori: kampanje
+---
+*<center> 16. august til 19. september føregår vervekampanjen 2021. <br><br>
+</center>
+
+<center><a href="/meld-deg-inn" class="button bli-medlem-stor">Verv ein ven!</a></center>*
+
+# Om vervekampanjen
+Gjer ein innsats for målsaka! Verv vener, sysken, klasse- eller studiekameratar og andre kjende. Slik kan DU gjere Norsk Målungdom til ein større og sterkare organisasjon. Det er på den måten me kan få endå meir gjennomslag for god språkpolitikk og meir nynorsk i kvardagen.
+
+Kampanjen varer frå 16. august til 19. september, og om du vervar nokon i denne perioden, samlar du vervepoeng. Dei kan du bruke til å handle premiane du ser på sida her!
+
+[Her finn du svar på ofte stilte spørsmål om vervekampanjen.](oss)
+
+[Her finn du kontaktinformasjon til lokallaga.](/lokallag/lokallag)
+
+# Korleis verve?
+
+## # # # # ## # # # # # # # # ## # Det er to måtar å verve på: Nettsida og SMS. Medlemspengane må vere betalt for at vervinga skal bli gjeldande.
+
+## Vanlege spørsmål og svar
+
+*Her får du svar på spørsmål om vervekampanjen. Om du ikkje finn svar på det du lurer på kan du sende ein e-post til [norsk@malungdom.no](mailto:norsk@malungdom.no).*
+
+***Korleis verve?***
+
+## ## ## Det er to måtar å verve på: Nettsida og SMS. Medlemspengane må vere betalt for at vervinga skal bli gjeldande.
