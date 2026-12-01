@@ -10,6 +10,8 @@ collections:
       - {label: "Tittel", name: "title", widget: "string"}
       - {label: "Dato", name: "date", widget: "datetime", time_format: false}
       - {label: "Vedteke av", name: "signatory", widget: "string"}
+      # Set on statements imported from the old site (nynorsk.no/nmu)
+      - {label: "Kjelde (gamal nettside)", name: "kjelde", widget: "string", required: false}
       - {required: false, label: "Bilete", name: "image", widget: "image"}
       # Credits for Creative Commons images on this page. Shown on /tilvising.
       # Defined once here (&bileteopphav) and reused in the other collections.
@@ -85,6 +87,27 @@ collections:
       - {required: false, label: "Bilete", name: "image", widget: "image"}
       - {required: false, label: "Lagtype", name: "lagtype", widget: "select", options: ['Studentlag', 'Elevlag', 'Anna']}
       - {required: false, label: "Aktiv", name: "active", widget: "select", options: ['Ja', 'Nei']}
+
+  # Pages from the old site (nynorsk.no/nmu), shown at /arkiv/<filename>
+  - name: "arkiv"
+    label: "Arkiv (gamal nettside)"
+    folder: "src/content/arkiv"
+    create: false
+    fields:
+      - {label: "Tittel", name: "title", widget: "string"}
+      - {label: "Dato", name: "date", widget: "datetime", time_format: false}
+      - {label: "Kor nøyaktig er datoen?", name: "datopresisjon", widget: "select", required: false, options: ["år", "månad"], hint: "Tomt: heile datoen blir vist"}
+      - {label: "Kategori", name: "kategori", widget: "select", options: ["hending", "kampanje", "tekst", "soga"]}
+      - {label: "Forfattar", name: "forfattar", widget: "string", required: false}
+      - label: "Dokument (PDF)"
+        name: "vedlegg"
+        widget: "list"
+        required: false
+        fields:
+          - {label: "Tittel", name: "tittel", widget: "string"}
+          - {label: "Fil", name: "fil", widget: "string"}
+      - {label: "Kjelde (gamal nettside)", name: "kjelde", widget: "list", required: false}
+      - {label: "Brødtekst", name: body, widget: "markdown"}
 
   - name: 'song'
     label: "Song i songhefte"

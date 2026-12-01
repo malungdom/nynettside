@@ -51,7 +51,7 @@
     --main-darkgreen: #081713;
     --dark-green: rgb(17, 41, 8);
     --dark-green: #000000;
-    --dark-green: #1f6b3f; 
+    --dark-green: #1f6b3f;
     --light-green: #9dd893;
     --light-green: #b4d3a7;
     --light-green: #e2f8d9;
@@ -100,7 +100,6 @@
       background-color: var(--main-green);
       color: #ffffff;
     }
-
   }
 
   h1 {
@@ -226,7 +225,10 @@
     font-size: var(--font-body);
     font-weight: 600;
   }
-  :where(.form) :is(input, textarea, select):where(:not([type='checkbox'], [type='radio'], [type='submit'], [type='button'])) {
+  :where(.form)
+    :is(input, textarea, select):where(
+      :not([type="checkbox"], [type="radio"], [type="submit"], [type="button"])
+    ) {
     width: 100%;
     padding: 0.7rem 0.9rem;
     background-color: #fff;
@@ -238,7 +240,9 @@
     font-size: max(1rem, var(--font-body));
     text-align: left;
     color: #000;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
   }
   :where(.form) textarea {
     min-height: 9rem;
@@ -256,7 +260,7 @@
   :where(.form) :is(input, textarea, select):user-invalid {
     border-color: #b42318;
   }
-  :where(.form) :is(button, input):where([type='submit']) {
+  :where(.form) :is(button, input):where([type="submit"]) {
     justify-self: center;
     min-width: 10rem;
     padding: 0.75rem 1.75rem;
@@ -269,10 +273,10 @@
     transition: background-color 0.15s ease;
   }
   /* main-blue is the site's activation colour */
-  :where(.form) :is(button, input):where([type='submit']):hover {
+  :where(.form) :is(button, input):where([type="submit"]):hover {
     background-color: var(--main-blue);
   }
-  :where(.form) :is(button, input):where([type='submit']):focus-visible {
+  :where(.form) :is(button, input):where([type="submit"]):focus-visible {
     outline: 2px solid var(--main-blue);
     outline-offset: 3px;
   }
@@ -356,7 +360,7 @@
 }
 /* Stretch the hover area over half the gap on each side so the cursor never falls between rows */
 .program-link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -0.25rem 0;
 }
@@ -384,7 +388,6 @@
     transition: none;
   }
 }
-
 
 @layer components {
   .card,
@@ -431,11 +434,16 @@
   .card:hover {
     box-shadow: 0 0 0 0 var(--card-bg, var(--light-grey));
     clip-path: inset(0 round var(--kort-radius, 0px));
-    transition: box-shadow 250ms ease-out, clip-path 250ms ease-out;
+    transition:
+      box-shadow 250ms ease-out,
+      clip-path 250ms ease-out;
   }
   .card:not(.card-flat):hover {
     box-shadow: 0 0 0 var(--kort-vekst) var(--card-bg, var(--light-grey));
-    clip-path: inset(calc(-1 * var(--kort-vekst)) round calc(var(--kort-radius, 0px) + var(--kort-vekst)));
+    clip-path: inset(
+      calc(-1 * var(--kort-vekst)) round
+        calc(var(--kort-radius, 0px) + var(--kort-vekst))
+    );
   }
   .card-flat,
   .card-flat:hover {

@@ -1,0 +1,60 @@
+---
+import Layout from '@layouts/Layout.astro';
+import '@styles/globals.css';
+import '@styles/artikkel.css';
+import { getNyhendeMaanader, gamalDato, type NyhendeMaanad } from '@components/arkiv/arkiv';
+
+// One page per month of the old nynorsk.no news feed, posts newest first.
+export async function getStaticPaths() {
+    const maanader = await getNyhendeMaanader();
+    return maanader.map((m, i) => ({
+        params: { aar: m.aar, maanad: m.maanad },
+        props: { m, forrige: maanader[i - 1], neste: maanader[i + 1] },
+    }));
+}
+
+const { m, forrige, neste } = Astro.props as { m: NyhendeMaanad; forrige?: NyhendeMaanad; neste?: NyhendeMaanad };
+const url = (x: NyhendeMaanad) => `/arkiv/nyhende/${x.aar}/${x.maanad}`;
+---
+
+<Layout currentPage='/arkiv'>
+    <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto grid grid-cols-1 gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] text-left'>
+        <p class='text-small'>
+            <a href='/arkiv' class='underline'>Arkivet</a> · <a href={`/arkiv#nyhende-${m.aar}`} class='underline'>Nyhende frå nynorskverda</a>
+        </p>
+        <h1 class='text-headline text-center'>{m.namn} {m.aar}</h1>
+
+        <div class='grid gap-12'>
+            {m.saker.map((sak) => (
+                <article id={`sak-${sak.id}`} class='grid gap-3 scroll-mt-32'>
+                    <h2 class='text-subhead font-semibold'>
+                        {sak.data.lenkje ? <a href={sak.data.lenkje} class='underline'>{sak.data.title}</a> : sak.data.title}
+                    </h2>
+                    <div class='content nyhende-tekst min-w-0' set:html={sak.data.html} />
+                    <p class='text-small nyhende-info'>
+                        Lagt ut {gamalDato(sak.data.date)}{sak.data.forfattar && <> av {sak.data.forfattar}</>}
+                    </p>
+                </article>
+            ))}
+        </div>
+
+        <nav class='flex justify-between gap-4 text-body' aria-label='Andre månader'>
+            {forrige ? <a href={url(forrige)} class='underline'>← {forrige.namn} {forrige.aar}</a> : <span />}
+            {neste ? <a href={url(neste)} class='underline'>{neste.namn} {neste.aar} →</a> : <span />}
+        </nav>
+    </div>
+</Layout>
+
+<style>
+    /* Links inside the old posts: underlined like the rest of the archive */
+    .nyhende-tekst :global(a) {
+        text-decoration: underline;
+    }
+    .nyhende-tekst :global(img) {
+        max-width: 100%;
+        height: auto;
+    }
+    .nyhende-info {
+        opacity: 0.6;
+    }
+</style>

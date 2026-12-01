@@ -1,0 +1,212 @@
+---
+import Layout from '@layouts/Layout.astro';
+import '@styles/globals.css';
+import { getArkiv, getNyhendeMaanader, kategoriar, visDato, type NyhendeMaanad } from '@components/arkiv/arkiv';
+import { getFraasegnerDelt, dagAv, type Fraasegn } from '@components/politikk/fraasegnerDeling';
+import FraasegnReact from '@components/politikk/fraasegnerReact';
+
+// Everything from the old site, grouped by category, newest first in each.
+const arkiv = await getArkiv();
+const grupper = kategoriar
+    .map((k) => ({ ...k, innslag: arkiv.filter((a) => a.data.kategori === k.key) }))
+    .filter((g) => g.innslag.length > 0);
+
+// Statements older than five years (the newer ones are on /politikk), by year.
+// The modal (FraasegnReact) finds each statement by its index in `eldre`.
+const { eldre } = await getFraasegnerDelt();
+const fraasegnAar = new Map<string, { f: Fraasegn; index: number }[]>();
+eldre.forEach((f, index) => {
+    const aar = dagAv(f.data.date).slice(0, 4) || '–';
+    if (!fraasegnAar.has(aar)) fraasegnAar.set(aar, []);
+    fraasegnAar.get(aar)!.push({ f, index });
+});
+
+// The nynorsk.no news feed: years, each opening to its months
+const nyhendeAar = new Map<string, NyhendeMaanad[]>();
+for (const m of await getNyhendeMaanader()) {
+    if (!nyhendeAar.has(m.aar)) nyhendeAar.set(m.aar, []);
+    nyhendeAar.get(m.aar)!.push(m);
+}
+---
+
+<Layout currentPage='/arkiv'>
+    <section class='margined max-w-4xl grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] text-left'>
+        <h1 class='text-headline text-center'>Arkivet</h1>
+        <!-- Intro text to come (written by NMU, not generated) -->
+
+        <nav class='flex flex-wrap gap-2' aria-label='Kategoriar i arkivet'>
+            {grupper.map((g) => (
+                <a href={`#${g.key}`} class='arkiv-kategori-lenkje'>{g.tittel}</a>
+            ))}
+            {fraasegnAar.size > 0 && <a href='#fraasegner' class='arkiv-kategori-lenkje'>Fråsegner</a>}
+            {nyhendeAar.size > 0 && <a href='#nyhende' class='arkiv-kategori-lenkje'>Nyhende frå nynorskverda</a>}
+        </nav>
+
+        {grupper.map((g) => (
+            <section id={g.key} class='grid gap-4 scroll-mt-32'>
+                <h2 class='text-display-s'>{g.tittel}</h2>
+                <ul class='arkiv-liste'>
+                    {g.innslag.map((a) => (
+                        <li>
+                            <a href={`/arkiv/${a.id}`} class='arkiv-rad bg-[var(--light-blue)] rounded-standard'>
+                                <span class='arkiv-tittel text-body'>{a.data.title}</span>
+                                <span class='arkiv-dato text-small'>{visDato(a.data.date, a.data.datopresisjon ?? 'år')}</span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+
+        {fraasegnAar.size > 0 && (
+            <section id='fraasegner' class='grid gap-4 scroll-mt-32'>
+                <h2 class='text-display-s'>Fråsegner</h2>
+                <div class='arkiv-liste'>
+                    {[...fraasegnAar].map(([aar, liste]) => (
+                        <details class='nyhende-aar bg-[var(--light-blue)] rounded-standard'>
+                            <summary class='arkiv-rad text-body'>
+                                <span>{aar}</span>
+                                <span class='arkiv-dato text-small'>{liste.length}</span>
+                            </summary>
+                            <ul class='nyhende-maanader'>
+                                {liste.map(({ f, index }) => (
+                                    <li>
+                                        <!-- Opens the statement in the same pop-up as on /politikk -->
+                                        <div id={`stmt-${index}`} class='nyhende-maanad fraasegn-opne' role='button' tabindex='0'>
+                                            <span class='text-body'>{f.data.title}</span>
+                                            <span class='arkiv-dato text-small'>{dagAv(f.data.date)}</span>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    ))}
+                </div>
+            </section>
+        )}
+
+        {nyhendeAar.size > 0 && (
+            <section id='nyhende' class='grid gap-4 scroll-mt-32'>
+                <h2 class='text-display-s'>Nyhende frå nynorskverda</h2>
+                <div class='arkiv-liste'>
+                    {[...nyhendeAar].map(([aar, maanader]) => (
+                        <details id={`nyhende-${aar}`} class='nyhende-aar bg-[var(--light-blue)] rounded-standard scroll-mt-32'>
+                            <summary class='arkiv-rad text-body'>
+                                <span>{aar}</span>
+                                <span class='arkiv-dato text-small'>{maanader.reduce((n, m) => n + m.saker.length, 0)}</span>
+                            </summary>
+                            <ul class='nyhende-maanader'>
+                                {maanader.map((m) => (
+                                    <li>
+                                        <a href={`/arkiv/nyhende/${m.aar}/${m.maanad}`} class='nyhende-maanad'>
+                                            <span class='text-body'>{m.namn}</span>
+                                            <span class='arkiv-dato text-small'>{m.saker.length}</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    ))}
+                </div>
+            </section>
+        )}
+    </section>
+    {eldre.length > 0 && <FraasegnReact fraasegner={eldre} client:load />}
+</Layout>
+
+<script>
+    // Statement rows are opened by click (FraasegnReact); let Enter/Space do the same
+    document.querySelectorAll<HTMLElement>('.fraasegn-opne').forEach((rad) => {
+        rad.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                rad.click();
+            }
+        });
+    });
+</script>
+
+<script>
+    // Coming back from a month page via its breadcrumb (#nyhende-2006): open that year
+    const aar = location.hash.match(/^#nyhende-\d{4}$/) && document.querySelector<HTMLDetailsElement>(location.hash);
+    if (aar) aar.open = true;
+</script>
+
+<style>
+    .arkiv-kategori-lenkje {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background-color: var(--main-blue);
+        color: #fff;
+        font-size: var(--font-small);
+        font-weight: 600;
+    }
+    .arkiv-liste {
+        display: grid;
+        gap: 0.5rem;
+    }
+    .arkiv-rad {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.75rem 1.25rem;
+        color: black;
+        transition: transform 0.2s ease;
+    }
+    .arkiv-rad:hover {
+        transform: translateX(4px);
+    }
+    .arkiv-tittel {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+    .arkiv-dato {
+        flex-shrink: 0;
+        color: var(--text-blue-dark);
+        font-variant-numeric: tabular-nums;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .arkiv-rad { transition: none; }
+    }
+
+    /* News feed: a year row opens to its months */
+    .nyhende-aar summary {
+        cursor: pointer;
+        list-style: none;
+    }
+    .nyhende-aar summary::-webkit-details-marker {
+        display: none;
+    }
+    .nyhende-aar summary > span:first-child::after {
+        content: ' ▾';
+        font-size: var(--font-small);
+        opacity: 0.6;
+    }
+    .nyhende-aar[open] summary > span:first-child::after {
+        content: ' ▴';
+    }
+    .nyhende-maanader {
+        display: grid;
+        padding: 0 1.25rem 0.75rem;
+    }
+    .nyhende-maanad {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+        padding: 0.4rem 0 0.4rem 1rem;
+        color: black;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .nyhende-maanad:hover span:first-child {
+        text-decoration: underline;
+    }
+    .fraasegn-opne {
+        cursor: pointer;
+    }
+    .fraasegn-opne span:first-child {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+</style>

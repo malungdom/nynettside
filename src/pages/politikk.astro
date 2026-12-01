@@ -3,51 +3,23 @@ import Layout from '../layouts/Layout.astro';
 import Button from '../components/ui/button.astro'
 import FraasegnModal from '../components/politikk/fraasegner.astro';
 import FraasegnReact from '@components/politikk/fraasegnerReact';
-import { buildDay } from '@components/hendingar/hendingar';
+import { getFraasegnerDelt, dagAv } from '@components/politikk/fraasegnerDeling';
 
 import '@styles/globals.css';
 
-import { getCollection } from 'astro:content';
+// Only statements still in force (under five years old), newest first; older
+// ones are on /arkiv. The modal (FraasegnReact) finds each statement by its
+// index in this same array.
+const { nyare: fraasegner } = await getFraasegnerDelt();
+const fraasegnerMetadata = fraasegner.map((fraasegn) => ({
+	title: fraasegn.data.title,
+	date: fraasegn.data.date,
+}));
 
-// Newest first. The modal (FraasegnReact) finds each statement by its index
-// in this same array, so sort it here and not just the list below.
-// Same date: alphabetical by title. No date: last.
-const dateValue = (date: unknown) => {
-	const time = date ? new Date(date as string | number | Date).getTime() : NaN;
-	return Number.isNaN(time) ? -Infinity : time;
-};
-const fraasegner = (await getCollection('fraasegner')).sort((a, b) =>
-	dateValue(b.data.date) - dateValue(a.data.date) ||
-	String(a.data.title).localeCompare(String(b.data.title), 'nn')
-);
-const fraasegnerMetadata = await Promise.all(
-	fraasegner.map((fraasegn) => {
-		return {
-			title: fraasegn.data.title,
-			date: fraasegn.data.date,
-		}
-	})
-)
-
-
+// The first five are always shown; "Vis fleire" opens the rest.
+// Each keeps its index in the full list, which the modal uses.
 const VISIBLE_COUNT = 5;
-
-// Statements expire after five years. Split the rest of the list (after the
-// first five) into the ones still in force and the older ones, using the date
-// the site is built. Each keeps its index in the full list, which the modal uses.
-const today = buildDay();
-const cutoff = `${Number(today.slice(0, 4)) - 5}${today.slice(4)}`; // same day, five years back
-const dayOf = (date: unknown) => {
-	const d = date ? new Date(date as string | number | Date) : null;
-	return d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(0, 10) : '';
-};
 const resten = fraasegnerMetadata.slice(VISIBLE_COUNT).map((stmt, j) => ({ ...stmt, index: j + VISIBLE_COUNT }));
-const nyareFraasegner = resten.filter((stmt) => dayOf(stmt.date) >= cutoff);
-const eldreFraasegner = resten.filter((stmt) => dayOf(stmt.date) < cutoff);
-const grupper = [
-	{ key: 'nyare', items: nyareFraasegner },
-	{ key: 'eldre', items: eldreFraasegner },
-].filter((gruppe) => gruppe.items.length > 0);
 
 const politiskProgram = [
 	{
@@ -129,8 +101,7 @@ const politiskProgram = [
 		</nav>
 		<div class='sticky-center grid gap-[var(--hl-con-gap)] max-md:order-first'>
 			<h1 class='text-headline max-md:text-center'>Politiske program</h1>
-			<p class='italic-serif text-subhead'>NMU vedtar ulike politiske program som legg grunnlag for organisajonen. Dei politiske programma er tankegrunnlaget til dei politiske standpunkta våre.</p>
-		</div>
+			<p class='italic-serif text-subhead'>NMU vedtar ulike politiske program som legg grunnlag for organisajonen. Dei politiske programma er tankegrunnlaget til dei politiske standpunkta våre.</p>		</div>
 	</section></div></div>
 	<!--Fråsegner-->
 	<section class='pb-[var(--global-gap)]'>
@@ -143,40 +114,41 @@ const politiskProgram = [
 			<h1 class='text-headline max-md:text-center'>Fråsegner</h1>
 			<p class='italic-serif text-subhead'>NMU uttalar seg om aktuelle tema</p>
 		</div>
-		<!-- Three steps: the first five → also the rest still in force (under five years old) → also the older ones -->
+		<!-- The first five, then "Vis fleire" opens the rest of the ones still in force (under five years old) -->
 		<nav class='fraasegn-nav my-5'>
 			<div class='grid grid-cols-1 gap-2 md:gap-2'>
 				{fraasegnerMetadata.slice(0, VISIBLE_COUNT).map((stmt, i) => (
 					<div id={`stmt-${i}`} class='bg-[var(--light-blue)] program-link rounded-standard'>
-						<p class='px-5 text-left text-body text-black'>{stmt.title}</p>
+						<div class='fraasegn-rad'>
+							<p class='text-left text-body text-black'>{stmt.title}</p>
+							<span class='fraasegn-dato'>{dagAv(stmt.date)}</span>
+						</div>
 					</div>
 				))}
 			</div>
-			{grupper.map((gruppe) => (
-				<div class='fraasegn-extra' id={`fraasegner-${gruppe.key}`} data-open='false'>
+			{resten.length > 0 && (
+				<div class='fraasegn-extra' id='fraasegner-nyare' data-open='false'>
 					<div class='fraasegn-extra-inner grid grid-cols-1 gap-2'>
-						{gruppe.items.map((stmt, j) => (
+						{resten.map((stmt, j) => (
 							<div id={`stmt-${stmt.index}`} class='program-link fraasegn-item bg-[var(--light-blue)] rounded-standard' style={`--i: ${j}`}>
-								<p class='px-5 text-left text-body text-black'>{stmt.title}</p>
+								<div class='fraasegn-rad'>
+									<p class='text-left text-body text-black'>{stmt.title}</p>
+									<span class='fraasegn-dato'>{dagAv(stmt.date)}</span>
+								</div>
 							</div>
 						))}
 					</div>
 				</div>
-			))}
-			{grupper.length > 0 && (
+			)}
+			{resten.length > 0 && (
 				<div class='fraasegn-knappar'>
-					<!-- First step: "Vis fleire" opens the statements still in force (or the older ones, if there are none) -->
-					<button type='button' class='fraasegn-toggle' data-handling='neste'>
-						{grupper[0].key === 'nyare' ? 'Vis fleire' : 'Sjå eldre'}
+					<button type='button' class='fraasegn-toggle' data-handling='fleire'>
+						Vis fleire
 						<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'></polyline></svg>
 					</button>
 					<button type='button' class='fraasegn-toggle' data-handling='faerre' hidden>
 						Vis færre
 						<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 15 12 9 18 15'></polyline></svg>
-					</button>
-					<button type='button' class='fraasegn-toggle' data-handling='eldre' hidden>
-						Sjå eldre
-						<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='6 9 12 15 18 9'></polyline></svg>
 					</button>
 				</div>
 			)}
@@ -187,37 +159,27 @@ const politiskProgram = [
 </Layout>
 
 <script>
-	// Statements open in steps: step 0 shows the first five, each further step
-	// opens the next group (still in force, then older). Buttons per step:
-	//   0:              "Vis fleire"
-	//   between:        "Vis færre" + "Sjå eldre"
-	//   everything open: "Vis færre" (back to step 0)
+	// The first five are always shown; "Vis fleire" opens the rest, "Vis færre" closes them again.
 	const nav = document.querySelector<HTMLElement>('.fraasegn-nav');
 	const groups = [...(nav?.querySelectorAll<HTMLElement>('.fraasegn-extra') ?? [])];
-	const btnNeste = nav?.querySelector<HTMLButtonElement>('[data-handling="neste"]');
+	const btnFleire = nav?.querySelector<HTMLButtonElement>('[data-handling="fleire"]');
 	const btnFaerre = nav?.querySelector<HTMLButtonElement>('[data-handling="faerre"]');
-	const btnEldre = nav?.querySelector<HTMLButtonElement>('[data-handling="eldre"]');
-	if (nav && groups.length && btnNeste && btnFaerre && btnEldre) {
-		let steg = 0;
+	if (nav && groups.length && btnFleire && btnFaerre) {
+		let open = false;
 		const render = () => {
-			groups.forEach((group, i) => {
-				const open = i < steg;
+			groups.forEach((group) => {
 				group.dataset.open = String(open);
 				group.inert = !open;
 			});
-			btnNeste.hidden = steg !== 0;
-			btnFaerre.hidden = steg === 0;
-			btnEldre.hidden = !(steg > 0 && steg < groups.length);
+			btnFleire.hidden = open;
+			btnFaerre.hidden = !open;
 		};
-		// Keep keyboard focus on a button that's still visible after the switch
-		const focusVisible = (...buttons: HTMLButtonElement[]) => buttons.find((b) => !b.hidden)?.focus();
 
-		btnNeste.addEventListener('click', () => { steg = 1; render(); focusVisible(btnEldre, btnFaerre); });
-		btnEldre.addEventListener('click', () => { steg = Math.min(steg + 1, groups.length); render(); focusVisible(btnEldre, btnFaerre); });
+		btnFleire.addEventListener('click', () => { open = true; render(); btnFaerre.focus(); });
 		btnFaerre.addEventListener('click', () => {
-			steg = 0;
+			open = false;
 			render();
-			btnNeste.focus();
+			btnFleire.focus();
 			if (nav.getBoundingClientRect().top < 0) {
 				nav.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			}
@@ -255,6 +217,25 @@ const politiskProgram = [
 
 <style>
 	/* The .program-nav / .program-link rows are styled in globals.css (shared with /omnmu) */
+
+	/* Title on the left, date (YYYY-MM-DD) faintly on the right */
+	.fraasegn-rad {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-inline: 1.25rem;
+	}
+	.fraasegn-rad p {
+		min-width: 0;
+		overflow-wrap: break-word;
+	}
+	.fraasegn-dato {
+		flex-shrink: 0;
+		font-size: var(--font-small);
+		font-variant-numeric: tabular-nums;
+		opacity: 0.35;
+	}
 
 	.fraasegn-extra {
 		display: grid;

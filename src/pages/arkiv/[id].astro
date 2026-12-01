@@ -1,0 +1,54 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { render } from 'astro:content';
+import { getArkiv, kategoriTittel, visDato, type ArkivInnslag } from '@components/arkiv/arkiv';
+import '@styles/globals.css';
+import '@styles/artikkel.css';
+
+export async function getStaticPaths() {
+    const arkiv = await getArkiv();
+    return arkiv.map((innslag) => ({ params: { id: innslag.id }, props: { innslag } }));
+}
+
+const { innslag } = Astro.props as { innslag: ArkivInnslag };
+const { Content } = await render(innslag);
+const d = innslag.data;
+
+const dato = visDato(d.date, d.datopresisjon);
+// Attachments (PDFs from the old site), copied to public/arkiv/filer/
+const vedlegg: { tittel: string; fil: string }[] = Array.isArray(d.vedlegg) ? d.vedlegg : [];
+const kjelder: string[] = (Array.isArray(d.kjelde) ? d.kjelde : [d.kjelde]).filter(Boolean);
+---
+
+<Layout currentPage='/arkiv'>
+    <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] grid grid-cols-1'>
+        <p class='text-small text-left'>
+            <a href='/arkiv' class='underline'>Arkivet</a> · <a href={`/arkiv#${d.kategori}`} class='underline'>{kategoriTittel(d.kategori)}</a>
+        </p>
+        <h1 class='text-headline break-words text-center'>{d.title}</h1>
+        <p class='text-body text-center italic-serif'>
+            {d.forfattar && <>Av {d.forfattar} · </>}{dato}
+        </p>
+
+        <div class='content min-w-0'>
+            <Content />
+        </div>
+
+        {vedlegg.length > 0 && (
+            <section class='text-left grid gap-2'>
+                <h2 class='text-subhead font-semibold'>Dokument</h2>
+                <ul class='grid gap-2'>
+                    {vedlegg.map((v) => (
+                        <li><a href={v.fil} class='underline text-body'>{v.tittel}</a> <span class='text-small'>(PDF)</span></li>
+                    ))}
+                </ul>
+            </section>
+        )}
+
+        {kjelder.length > 0 && (
+            <p class='text-small text-left break-words'>
+                Opphavleg adresse: {kjelder.map((k, i) => <>{i > 0 && ', '}<span>{k.replace(/^https?:\/\//, '')}</span></>)}
+            </p>
+        )}
+    </div>
+</Layout>

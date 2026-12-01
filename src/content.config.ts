@@ -1,5 +1,5 @@
 import { defineCollection, reference } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 
 const fraasegner = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/fraasegner" }),
@@ -25,6 +25,19 @@ const krambuvarer = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/krambua" }),
 });
 
+// Material from the old site (nynorsk.no/nmu, 1989–2011): programmes, events,
+// campaigns and texts. Each file is one page at /arkiv/<filename>.
+const arkiv = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/arkiv" }),
+});
+
+// The nynorsk.no news feed (Blogger, 2003–2010): one JSON array, one item per
+// post with id (Blogger post id), date, title, forfattar, lenkje and html.
+// Shown month by month at /arkiv/nyhende/<år>/<månad>.
+const nyhende = defineCollection({
+  loader: file("src/content/nyhende/nyhende.json"),
+});
+
 export const collections = {
   fraasegner,
   artiklar,
@@ -32,5 +45,7 @@ export const collections = {
   lokallag,
   songar,
   krambuvarer,
+  arkiv,
+  nyhende,
 };
 
