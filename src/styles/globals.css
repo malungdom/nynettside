@@ -489,4 +489,55 @@
   .delay-4 {
     animation-delay: 0.8s;
   }
+
+  /* Big section buttons ("Les om politikken vår ›", "Sjå alle hendingar ›",
+     "Gå til tingingskjema"): black Gloock text (end with
+     <span class='lenkjepil'>›</span>, Gloock's own chevron) and a colour that
+     stands out from the band they sit in:
+       stor-knapp-lys   light blue, for white sections
+       stor-knapp-kvit  white, for light-blue sections
+     Hover/focus/press: main-blue with white text, the site's activation colour. */
+  .stor-knapp {
+    display: inline-block;
+    padding: 0.55em 1.2em;
+    font-family: "Gloock", serif;
+    font-size: var(--font-display-s);
+    font-weight: 400;
+    font-synthesis: none;
+    line-height: 1.25;
+    text-align: center;
+    color: #000;
+    background-color: var(--knapp-bg);
+    border-radius: var(--rounded-standard);
+    /* First shadow: a ring in the button's colour, zero wide at rest; on
+       hover it grows to --kort-vekst, like the cards */
+    box-shadow: 0 0 0 0 var(--knapp-bg), 0 1px 3px rgba(0, 0, 0, 0.2);
+    /* Same duration and easing for all three, so the ring's colour always
+       matches the button's while both change */
+    transition: background-color 250ms ease-out, color 250ms ease-out, box-shadow 250ms ease-out;
+  }
+  .stor-knapp-lys {
+    --knapp-bg: var(--light-blue);
+  }
+  .stor-knapp-kvit {
+    --knapp-bg: #fff;
+  }
+  @media (hover: hover) {
+    .stor-knapp:hover {
+      background-color: var(--main-blue);
+      color: #fff;
+      box-shadow: 0 0 0 var(--kort-vekst) var(--main-blue), 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+  }
+  /* Pressed (also on touch screens, which have no hover) */
+  .stor-knapp:active {
+    background-color: var(--main-blue);
+    color: #fff;
+  }
+  .stor-knapp:focus-visible {
+    background-color: var(--main-blue);
+    color: #fff;
+    outline: 2px solid var(--main-blue);
+    outline-offset: 3px;
+  }
 }

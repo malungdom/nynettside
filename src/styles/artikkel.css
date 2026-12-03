@@ -59,7 +59,8 @@
     font-style: italic;
     font-weight: 400;
 }
-.content p a {
+.content p a,
+.content li a {
     @apply inline-block transition-all duration-150 hover:translate-x-1;
     max-width: 100%;
     color: var(--text-lav);

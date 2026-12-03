@@ -8,10 +8,12 @@ import { readFileSync } from 'node:fs';
 
 // Old addresses of pages that have moved into /arkiv (e.g. /2018/landsmote → /arkiv/landsmote-2018)
 const arkivOmdirigeringar = JSON.parse(readFileSync(new URL('./src/arkiv-omdirigeringar.json', import.meta.url), 'utf-8'));
+// Other addresses from the old Lektor site (its own redirect pages, and pages whose content now lives elsewhere)
+const andreOmdirigeringar = JSON.parse(readFileSync(new URL('./src/omdirigeringar.json', import.meta.url), 'utf-8'));
 
 // https://astro.build/config
 export default defineConfig({
-  redirects: arkivOmdirigeringar,
+  redirects: { ...arkivOmdirigeringar, ...andreOmdirigeringar },
 
   prefetch: {
     defaultStrategy: 'viewport'

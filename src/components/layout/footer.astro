@@ -8,19 +8,20 @@ const { class: className } = Astro.props;
             <h2>Ta kontakt</h2>
             <a href='/kontakt'>Kontaktskjema</a>
             <a>Folka våre</a>
+            <a href='/kontakt/presse'>Presse</a>
         </nav>
         <nav class='navSec'>
             <h2>For medlem</h2>
-            <a>Lokallagshandboka</a>
+	    <a href='/Lokallagshandboka 2025.pdf'>Lokallagshandboka</a>
             <a href='/utlegg'>Utleggskjema</a>
-            <a>Frifond</a>
+            <a href='/lokallag/frifond'>Frifond</a>
             <a href='/songheftet'>Songheftet</a>
             <a href='https://roisalen.malungdom.no'>Roisalen</a>
         </nav>
         <nav class='navSec'>
             <h2>Språkrettar</h2>
-            <a>Elevrettar</a>
-            <a>Studentrettar</a>
+            <a href='/nynorsk/spraklege-rettar'>Elevrettar</a>
+            <a href='/nynorsk/spraklege-rettar#studentrettar'>Studentrettar</a>
             <a href='/klag'>Klageportalen</a>
         </nav>
         <nav class='navSec'>
@@ -35,6 +36,9 @@ const { class: className } = Astro.props;
     <div class='flex flex-col items-center pb-10'>
         <p class='text-white text-small'>Rammeverk: <a class='font-semibold' href='https://astro.build/'>Astro</a> med <a class='font-semibold' href='https://sveltiacms.app/en/'>Sveltia CMS</a></p>
         <p class='text-white text-small'>Design og utvikling: <a class='font-semibold' href='https://www.linkedin.com/in/oliver-hovden-2aa9b0379/'>Oliver Hovden</a></p>
+        <!-- Contact details, as at the bottom of the old site -->
+        <p class='text-white text-small text-center mt-4'>Postadresse: Norsk Målungdom, Dronningens gate 22, 0154 Oslo</p>
+        <p class='text-white text-small text-center'>E-post: <a class='font-semibold' href='mailto:norsk@malungdom.no'>norsk@malungdom.no</a> | Telefon: <a class='font-semibold' href='tel:+4797342864'>97 34 28 64</a></p>
     </div>
 </footer>
 

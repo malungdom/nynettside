@@ -13,23 +13,49 @@ const items = (await getCollection('krambuvarer')).sort((a, b) =>
 	<section class='margined text-center grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
 		<h1 class='text-headline'>Krambua</h1>
 		<p class='text-subhead'>Norsk Målungdom sel tingfang som bøker, klede og anna! Porto kjem i tillegg, vanlegvis på 30 eller 50 kr.</p>
-		<ul class='vare-rutenett'>
-			{items.map((item) => (
-				<li class='vare rounded-standard'>
-					<div class='vare-bilete rounded-standard'>
-						<img src={item.data.image} alt={item.data.name} loading='lazy' />
-					</div>
-					<h2 class='vare-namn'>{item.data.name}</h2>
-					<p class='vare-pris'>{item.data.pris}</p>
-					{item.data.skildring && <p class='vare-skildring'>{item.data.skildring}</p>}
-				</li>
-			))}
-		</ul>
+		<!-- Phones and tablets (one column): a button that jumps down to the order form below the items -->
+		<a href='#tingingskjema' class='stor-knapp stor-knapp-lys justify-self-stretch lg:hidden'>Gå til tingingskjema</a>
+		<!-- Wide screens: items on the left, the order form as the whole right column (sticky, scrolls inside) -->
+		<div class='krambu-oppsett'>
+			<ul class='vare-rutenett'>
+				{items.map((item) => (
+					<li class='vare rounded-standard'>
+						<div class='vare-bilete rounded-standard'>
+							<img src={item.data.image} alt={item.data.name} loading='lazy' />
+						</div>
+						<h2 class='vare-namn'>{item.data.name}</h2>
+						<p class='vare-pris'>{item.data.pris}</p>
+						{item.data.skildring && <p class='vare-skildring'>{item.data.skildring}</p>}
+					</li>
+				))}
+			</ul>
+			<!-- The same Google Form as on the old site -->
+			<div id='tingingskjema' class='skjema-ramme rounded-standard'>
+				<iframe
+					class='skjema rounded-standard'
+					title='Krambua'
+					src='https://docs.google.com/forms/d/e/1FAIpQLSeiMf08MzY0CuXdpdMdH_n86P5nk6AVGffGW5wmS2uVwfMUJA/viewform?embedded=true'
+				>Lastar inn …</iframe>
+			</div>
+		</div>
 	</section>
 </Layout>
 
 <style>
-	/* 1 column on phones, then 2, 3 and 4 as the screen widens */
+	/* One column (items, then the form) below 1024px; from there the items
+	   take two thirds and the form the right third */
+	.krambu-oppsett {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--hl-con-gap);
+		align-items: start;
+	}
+	@media (min-width: 1024px) {
+		.krambu-oppsett { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+	}
+
+	/* Items: 1 column on phones, 2 from 500px, 3 when the items have the
+	   whole width or a wide left column */
 	.vare-rutenett {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -39,11 +65,36 @@ const items = (await getCollection('krambuvarer')).sort((a, b) =>
 	@media (min-width: 500px) {
 		.vare-rutenett { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
-	@media (min-width: 900px) {
+	@media (min-width: 800px) and (max-width: 1023px), (min-width: 1300px) {
 		.vare-rutenett { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
-	@media (min-width: 1200px) {
-		.vare-rutenett { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+	/* The form in a light-blue frame like the items. Google Forms does not
+	   resize its iframe, so it gets a fixed height and scrolls inside:
+	   1800px (as on the old site) under the items, and on wide screens the
+	   height of the window below the banner, following the reader */
+	#tingingskjema {
+		scroll-margin-top: calc(var(--banner-h-mobile) + 1rem);
+	}
+	.skjema-ramme {
+		padding: 0.75rem;
+		background-color: var(--light-blue);
+	}
+	.skjema {
+		display: block;
+		width: 100%;
+		height: 1800px;
+		border: 0;
+		background-color: #fff;
+	}
+	@media (min-width: 1024px) {
+		.skjema-ramme {
+			position: sticky;
+			top: calc(var(--banner-h-desktop) + 1.5rem);
+		}
+		.skjema {
+			height: calc(100vh - var(--banner-h-desktop) - 3rem - 1.5rem);
+		}
 	}
 
 	.vare {

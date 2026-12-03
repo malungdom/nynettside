@@ -32,6 +32,13 @@ const goalCards = [
 
 <Layout currentPage='/' class='text-center'>
     <Hero id='hero-section'/>
+    <!-- Notice while the new site replaces the old one: a card like the Målgåve card (light blue here, since it sits on white), centred text, no picture. About a third of the screen wide (full width inside the margin on phones) -->
+    <section class='margined'>
+        <div class='card [--card-bg:var(--light-blue)] rounded-standard mx-auto w-full md:w-[33svw] md:min-w-[28rem] flex flex-col gap-3 px-5 py-8 md:px-10 text-center'>
+            <h2 class='gloock text-display-m text-balance'>Denne sida er under utvikling</h2>
+            <p class='text-body'>Snart skal denne nettsida avløysa vår gamle. Me vonar at du finn informasjonen du treng her. Om ikkje ligg den gamle sida under URL-en <a class='text-link' href='https://gamal.malungdom.no'>gamal.malungdom.no</a></p>
+        </div>
+    </section>
         <!-- px-5: the same side margin as .margined, since this sits outside it; balanced lines when it wraps -->
         <h1 class='text-headline col-span-full px-5 text-balance'>Kva kjempar me for?</h1>
     <section id='goal-cards' class='margined grid gap-[var(--hl-con-gap)]'>
@@ -113,50 +120,7 @@ const goalCards = [
 </script>
 
 <style>
-    /* Big section buttons ("Les om politikken vår ›", "Sjå alle hendingar ›"):
-       black Gloock text (end with <span class='lenkjepil'>›</span>, Gloock's own
-       chevron) and a colour that stands out from the band they sit in:
-         stor-knapp-lys   light blue, for white sections
-         stor-knapp-kvit  white, for light-blue sections
-       Hover/focus: main-blue with white text, the site's activation colour. */
-    .stor-knapp {
-        display: inline-block;
-        padding: 0.55em 1.2em;
-        font-family: "Gloock", serif;
-        font-size: var(--font-display-s);
-        font-weight: 400;
-        font-synthesis: none;
-        line-height: 1.25;
-        text-align: center;
-        color: #000;
-        background-color: var(--knapp-bg);
-        border-radius: var(--rounded-standard);
-        /* First shadow: a ring in the button's colour, zero wide at rest; on
-           hover it grows to --kort-vekst, like the cards (globals.css) */
-        box-shadow: 0 0 0 0 var(--knapp-bg), 0 1px 3px rgba(0, 0, 0, 0.2);
-        /* Same duration and easing for all three, so the ring's colour always
-           matches the button's while both change */
-        transition: background-color 250ms ease-out, color 250ms ease-out, box-shadow 250ms ease-out;
-    }
-    .stor-knapp-lys {
-        --knapp-bg: var(--light-blue);
-    }
-    .stor-knapp-kvit {
-        --knapp-bg: #fff;
-    }
-    @media (hover: hover) {
-        .stor-knapp:hover {
-            background-color: var(--main-blue);
-            color: #fff;
-            box-shadow: 0 0 0 var(--kort-vekst) var(--main-blue), 0 1px 3px rgba(0, 0, 0, 0.2);
-        }
-    }
-    .stor-knapp:focus-visible {
-        background-color: var(--main-blue);
-        color: #fff;
-        outline: 2px solid var(--main-blue);
-        outline-offset: 3px;
-    }
+    /* The big section buttons (.stor-knapp) are in globals.css */
 
     /* The quote between guillemets in the quote's own serif, thin (decoration,
        not an eye-catcher). The marks belong to the paragraph:
