@@ -73,9 +73,10 @@ Me fører anonym statistikk over kor mange klager me har sendt til kvar utdannin
 
 <h1 id="skjema">Meldeskjema</h1>
 
-<form class="form" action="https://script.google.com/macros/s/AKfycbwVKs1ZlMf-qhfPGn8YbEv8W4LcfAaTMi7sWnL8IBo9zC6ch6w-enDl9MhvOSfXe3Fp3A/exec" method="POST">
+<form class="form" action="https://script.google.com/macros/s/AKfycbwntHMC_DEsPyJJKqaOu28CWKc-cN3Bd51A7zyZrqbFtRproqowYstAgt7NhffNC3zw-w/exec" method="POST">
 <input name="email" type="email" placeholder="E-postadresse" required>
 <input name="name" placeholder="Namn" required>
+<input name="subject" placeholder="Emne" required>
 <textarea name="message" placeholder="Skriv detaljar om lovbrotet du vil melda" required></textarea>
 <input name="website" style="display:none" tabindex="-1" autocomplete="off">
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGh1Sclpx7N6MDhu"></div>
