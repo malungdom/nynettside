@@ -270,7 +270,9 @@
     font-weight: 600;
     color: #fff;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition:
+      background-color 0.3s ease,
+      opacity 0.3s ease;
   }
   /* main-blue is the site's activation colour */
   :where(.form) :is(button, input):where([type="submit"]):hover {
@@ -280,7 +282,9 @@
     outline: 2px solid var(--main-blue);
     outline-offset: 3px;
   }
-  :where(.form) :is(button, input):where([disabled]) {
+  /* Greyed out while sending. :disabled (not :where) so it also beats :hover */
+  :where(.form) :is(button, input):disabled {
+    background-color: #8a9599;
     opacity: 0.6;
     cursor: not-allowed;
   }

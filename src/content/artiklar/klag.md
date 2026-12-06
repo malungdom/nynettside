@@ -73,7 +73,7 @@ Me fører anonym statistikk over kor mange klager me har sendt til kvar utdannin
 
 <h1 id="skjema">Meldeskjema</h1>
 
-<form class="form" action="https://script.google.com/macros/s/AKfycbwntHMC_DEsPyJJKqaOu28CWKc-cN3Bd51A7zyZrqbFtRproqowYstAgt7NhffNC3zw-w/exec" method="POST">
+<form class="form" action="https://script.google.com/macros/s/AKfycbzw3-PDd2uR8VkItr5MhGrY2ofWIF-FzcYYM1zsK9qL8VinJR9OmnY70Iy5DxjWUrhMPA/exec" method="POST">
 <input name="email" type="email" placeholder="E-postadresse" required>
 <input name="name" placeholder="Namn" required>
 <input name="subject" placeholder="Emne" required>
@@ -88,9 +88,12 @@ Me fører anonym statistikk over kor mange klager me har sendt til kvar utdannin
   const form = document.querySelector('form.form');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
     const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
     form.querySelector('.svar').innerHTML = await res.text();
     turnstile.reset();
+    button.disabled = false;
   });
 </script>
 
