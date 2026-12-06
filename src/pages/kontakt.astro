@@ -11,7 +11,7 @@ const turnstileSiteKey = '0x4AAAAAAGh1Sclpx7N6MDhu';
 
     <!--Form-->
     <section id='form' class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
-    <form class='form' action="https://script.google.com/macros/s/AKfycbzw3-PDd2uR8VkItr5MhGrY2ofWIF-FzcYYM1zsK9qL8VinJR9OmnY70Iy5DxjWUrhMPA/exec" method="POST">
+    <form class='form' action="https://script.google.com/macros/s/AKfycbxvLdIGFx_Im-a4tiECxWjLTpGOw3-ooGPH-AN17SgrUH7GWtWJ_B0rlgnwtH61E3dlZw/exec" method="POST">
         <h1 class='text-headline'>Ta kontakt med oss</h1>
         <input name="email" type="email" placeholder="E-postaddresse" required>
         <input name="name" placeholder="Namn" required>
@@ -35,7 +35,9 @@ const turnstileSiteKey = '0x4AAAAAAGh1Sclpx7N6MDhu';
             e.preventDefault();
             const button = form.querySelector('button[type="submit"]');
             button.disabled = true;
-            const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+            const data = new FormData(form);
+            data.set('subject', 'Kontaktskjema: ' + data.get('subject'));
+            const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(data) });
             form.querySelector('.svar').innerHTML = await res.text();
             turnstile.reset();
             button.disabled = false;

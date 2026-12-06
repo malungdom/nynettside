@@ -73,7 +73,7 @@ Me fører anonym statistikk over kor mange klager me har sendt til kvar utdannin
 
 <h1 id="skjema">Meldeskjema</h1>
 
-<form class="form" action="https://script.google.com/macros/s/AKfycbzw3-PDd2uR8VkItr5MhGrY2ofWIF-FzcYYM1zsK9qL8VinJR9OmnY70Iy5DxjWUrhMPA/exec" method="POST">
+<form class="form" action="https://script.google.com/macros/s/AKfycbxvLdIGFx_Im-a4tiECxWjLTpGOw3-ooGPH-AN17SgrUH7GWtWJ_B0rlgnwtH61E3dlZw/exec" method="POST">
 <input name="email" type="email" placeholder="E-postadresse" required>
 <input name="name" placeholder="Namn" required>
 <input name="subject" placeholder="Emne" required>
@@ -90,7 +90,9 @@ Me fører anonym statistikk over kor mange klager me har sendt til kvar utdannin
     e.preventDefault();
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
-    const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+    const data = new FormData(form);
+    data.set('subject', 'Klageportalen: ' + data.get('subject'));
+    const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(data) });
     form.querySelector('.svar').innerHTML = await res.text();
     turnstile.reset();
     button.disabled = false;
