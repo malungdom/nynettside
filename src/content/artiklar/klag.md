@@ -73,13 +73,15 @@ Me fører anonym statistikk over kor mange klager me har sendt til kvar utdannin
 
 <h1 id="skjema">Meldeskjema</h1>
 
-<form class="form" action="https://script.google.com/macros/s/AKfycbyTQsVoYoEgIwy77G-3WWO3nVgKjoLUlXOIEIq1Z3HCRLAokSa8nhu9MHsyVCx2oecbjA/exec" method="POST">
+<form class="form" action="https://script.google.com/macros/s/AKfycbxEujY-zUsoLzah8VUNVyA28CAlGfHCFQgxesvEa-BipqIJMbP_M6GsjH7Gi40lipxZSA/exec" method="POST">
 <input name="email" type="email" placeholder="E-postadresse" required>
 <input name="name" placeholder="Namn" required>
 <textarea name="message" placeholder="Skriv detaljar om lovbrotet du vil melda" required></textarea>
 <input name="website" style="display:none" tabindex="-1" autocomplete="off">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAGh1Sclpx7N6MDhu"></div>
 <button type="submit">Send</button>
 </form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 # Lovtilvisingar
 

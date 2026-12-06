@@ -1,5 +1,8 @@
 ---
 import Layout from '@layouts/Layout.astro';
+
+// Cloudflare Turnstile site key (public by design; the secret lives in the Apps Script)
+const turnstileSiteKey = '0x4AAAAAAGh1Sclpx7N6MDhu';
 ---
 
 <Layout>
@@ -8,7 +11,7 @@ import Layout from '@layouts/Layout.astro';
 
     <!--Form-->
     <section id='form' class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
-    <form class='form' action="https://script.google.com/macros/s/AKfycbyTQsVoYoEgIwy77G-3WWO3nVgKjoLUlXOIEIq1Z3HCRLAokSa8nhu9MHsyVCx2oecbjA/exec" method="POST">
+    <form class='form' action="https://script.google.com/macros/s/AKfycbxEujY-zUsoLzah8VUNVyA28CAlGfHCFQgxesvEa-BipqIJMbP_M6GsjH7Gi40lipxZSA/exec" method="POST">
         <h1 class='text-headline'>Ta kontakt med oss</h1>
         <input name="email" type="email" placeholder="E-postaddresse" required>
         <input name="name" placeholder="Namn" required>
@@ -17,7 +20,11 @@ import Layout from '@layouts/Layout.astro';
         <!-- honeypot, hidden from humans -->
         <input name="website" style="display:none" tabindex="-1" autocomplete="off">
 
+        <!-- Captcha: adds a hidden "cf-turnstile-response" field that the Apps Script verifies -->
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+
         <button type="submit">Send</button>
     </form>
     </section>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </Layout>
