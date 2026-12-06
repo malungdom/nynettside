@@ -11,7 +11,7 @@ const turnstileSiteKey = '0x4AAAAAAGh1Sclpx7N6MDhu';
 
     <!--Form-->
     <section id='form' class='margined pt-[var(--hl-con-gap)] pb-[var(--global-gap)]'>
-    <form class='form' action="https://script.google.com/macros/s/AKfycbx3PFAAbT6lLuwcc0Meghp-zWqPLDu1auaMrzmn8etOqdwnp4-xGFpg7qb8eAfZK1yCOA/exec" method="POST">
+    <form class='form' action="https://script.google.com/macros/s/AKfycbwVKs1ZlMf-qhfPGn8YbEv8W4LcfAaTMi7sWnL8IBo9zC6ch6w-enDl9MhvOSfXe3Fp3A/exec" method="POST">
         <h1 class='text-headline'>Ta kontakt med oss</h1>
         <input name="email" type="email" placeholder="E-postaddresse" required>
         <input name="name" placeholder="Namn" required>
@@ -24,7 +24,17 @@ const turnstileSiteKey = '0x4AAAAAAGh1Sclpx7N6MDhu';
         <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
 
         <button type="submit">Send</button>
+        <p class="svar"></p>
     </form>
     </section>
     <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script is:inline>
+        const form = document.querySelector('form.form');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+            form.querySelector('.svar').innerHTML = await res.text();
+            turnstile.reset();
+        });
+    </script>
 </Layout>
