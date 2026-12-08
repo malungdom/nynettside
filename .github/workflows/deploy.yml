@@ -5,7 +5,7 @@ on:
   workflow_dispatch:        # adds a manual "Run workflow" button
 
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: true  # a newer push supersedes an older deploy
 
 jobs:
@@ -37,4 +37,4 @@ jobs:
           echo "${{ secrets.DEPLOY_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
 
       - name: Upload site
-        run: rsync -avz --delete dist/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:./"
+        run: rsync -rltvz --delete dist/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:./"
