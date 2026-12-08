@@ -1,7 +1,7 @@
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:        # adds a manual "Run workflow" button
 
 concurrency:
@@ -11,6 +11,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: ${{ github.ref_name = 'main' && 'Produksjon' || 'Utvikling' }}
     steps:
       - uses: actions/checkout@v4
       
