@@ -11,7 +11,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ github.ref_name = 'main' && 'Produksjon' || 'Utvikling' }}
+    environment: ${{ github.ref_name == 'main' && 'Produksjon' || 'Utvikling' }}
     steps:
       - uses: actions/checkout@v4
       
