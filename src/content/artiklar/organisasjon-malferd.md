@@ -24,14 +24,13 @@ Me tilpassar undervisingsopplegget etter klassetrinn, kor klassen din har kome i
 Ein eller to engasjerte studentar vil besøka klassen din og ha eit opplegg som består av eit velutvikla føredrag og som involverer klassen i undervisinga.
 
 **[Lærar Marta Birgitte Sevland på Vormedal Ungdomsskule:](https://www.karmoynytt.no/nynorskveke-pa-vormedal-sprakstrid-pugging-og-storfint-besok/s/5-161-107381)**
-
 «Der er spinnvilt at ikkje fleire skular takkar ja til dette gratisopplegget!»
 
-**Når kan me få besøk?**
+## Når kan me få besøk?
 
 Me har engasjerte målungdomar i alle landsdelar samt heiltidstilsette i Oslo, og me kan reisa til alle kantar. Me etterstrever å besøka alle skulane som tar kontakt.
 
-**Praktisk**
+## Praktisk
 
 Alt etter kor skulen din ligg i landet er det mogleg at NMU treng å få dekt reiseutgifter. I slike tilfelle plar anten skulane, kommunen eller det lokale mållaget å hjelpa til.
 
