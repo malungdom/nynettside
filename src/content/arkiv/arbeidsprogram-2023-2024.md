@@ -1,31 +1,19 @@
 ---
-title: ""
-date: 
-slug: politikk/program/arbeidsprogram/2023-2024
-image: 
-vis_framside: false
+title: "Arbeidsprogram 2023–2024"
+date: 2023-04-23
+kategori: arbeidsprogram
 ---
 <small>Vedteke av landsmøtet i Sogndal 21. - 23. april 2023.</small>
-
-
 
 ## INNLEIING
 Norsk Målungdom (NMU) skal nytte dette programmet som grunnlag i arbeidet for nynorsk, dialekt og språkmangfald. Organisasjonen skal arbeide politisk og vera med på å utforme den norske språkpolitikken. Organisatorisk skal me arbeide for å verte større og sterkare.
 
-
-
 ## 1 POLITISKE PRIORITERINGAR
 NMU skal prioritere dei følgjande sakene i den komande perioden. Me skal òg markere standpunkt i og arbeida med andre språkpolitiske saker som vert aktuelle.
 
-
-
 **1.1. Språk i høgare utdanning**
 
-
-
 Høgare utdanning er ein viktig arena for å styrkje språket vårt, men er spesielt utsett for domenetap til engelsk. Det akademiske språket i Noreg er i stor grad etablert som bokmål, og det er ein stor mangel på akademisk språk på nynorsk. Universitets- og høgskulesektoren har ei lovfest plikt til å ta vare på og utvikle norsk fagspråk.
-
-
 
 NMU skal jobbe for:
 
@@ -39,17 +27,9 @@ NMU skal jobbe for:
 
 - at språklova ogso må gjelde studentsamskipnadane
 
-
-
-
-
 **1.2 Språk i grunnskule og vidaregåande utdanning**
 
-
-
 Halvparten av nynorskelevane på grunnskulen byter hovudmål når dei begynner på vidaregåande. Mangelfull opplæring, og skriveprogram og læremiddel utan støtte for nynorsk, er frustrerande for elevane.
-
-
 
 NMU skal jobbe for:
 
@@ -61,17 +41,9 @@ NMU skal jobbe for:
 
 - at skulebibliotek tek inn meir litteratur på nynorsk, til dømes gjennom Nynorsk kultursentrum si pilotbibliotek-satsing
 
-
-
-
-
 **1.3 Språkmangfald i Noreg**
 
-
-
 I Noreg har me alltid hatt eit mangfald av språk. I det fleirspråklege samfunnet må alle ha rett til å nytte språket sitt, for det er ein viktig del av identiteten vår. Språk deler oss inn i grupper, men kan ogso gje oss moglegheita til å ta del i nye grupper. Kvart språk har sin eigen måte å sjå røynda på. Eit mangfald av språk gjev oss eit mangfald av perspektiv, og dette mangfaldet er ein styrke for alle i Noreg. 
-
-
 
 NMU skal:
 
@@ -85,18 +57,10 @@ NMU skal:
 
 - at Oslo skal få offisielt sørsamisk namn
 
-
-
-
-
 ## 2 ORGANISASJON
 For å synleggjera organisasjonen, engasjere medlemmar og fremja politikken vår, har NMU desse satsingsområda:
 
-
-
 **2.1 Utvikling**
-
-
 
 NMU skal:
 
@@ -112,13 +76,7 @@ NMU skal:
 
 - synleggjera organisasjonen gjennom å nytte kommunikasjonsstrategien
 
-
-
-
-
 **2.2 Aktivitet**
-
-
 
 NMU skal:
 
@@ -132,13 +90,7 @@ NMU skal:
 
 - arrangere innspurtskampanje ved årsskiftet
 
-
-
-
-
 **2.2.1 Tilskipingar**
-
-
 
 NMU skal:
 
@@ -152,13 +104,7 @@ NMU skal:
 
 - tilby skuleringar på arrangementa våre, slik at medlemmar får ny gjev til å arbeide for politikken vår
 
-
-
-
-
 **2.2.2 Annan aktivitet**
-
-
 
 NMU skal:
 
@@ -178,14 +124,8 @@ NMU skal:
 
 - jobbe opp mot dei politiske partia rundt valet og laga ein gaid om standpunktet deira i språkspørsmål
 
-
-
-
-
 ## 3 UTVAL
 Norsk Målungdom har fleire utval med konkrete oppgåver.
-
-
 
 - Landsstyret skal setja ned og konkretisere mandat for bladstyret, som har ansvar for å gje ut og skaffe innkommer til Motmæle. Bladstyret skal gje ut minst tre Motmæle i perioden.
 

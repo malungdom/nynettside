@@ -6,6 +6,7 @@ export type ArkivInnslag = CollectionEntry<'arkiv'>;
 
 // Order and headings of the categories on /arkiv
 export const kategoriar = [
+    { key: 'arbeidsprogram', tittel: 'Arbeidsprogram' },
     { key: 'hending', tittel: 'Landsmøte, leirar og konferansar' },
     { key: 'kampanje', tittel: 'Kampanjar og aksjonar' },
     { key: 'mytar', tittel: 'Nynorsk myteknusar' },

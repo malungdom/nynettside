@@ -93,5 +93,16 @@
   "/organisasjon/formedlemmar/utlegg": "/utlegg",
   "/politikk/fraasegner": "/politikk",
   "/politikk/program": "/politikk",
-  "/politikk/program/arbeidsprogram": "/politikk/program/arbeidsprogram/2025-2026"
+  "/politikk/program/arbeidsprogram": "/arbeidsprogram-2026-2027",
+  "/politikk/program/arbeidsprogram/2016-2017": "/arkiv/arbeidsprogram-2016-2017",
+  "/politikk/program/arbeidsprogram/2017-2018": "/arkiv/arbeidsprogram-2017-2018",
+  "/politikk/program/arbeidsprogram/2018-2019": "/arkiv/arbeidsprogram-2018-2019",
+  "/politikk/program/arbeidsprogram/2019-2020": "/arkiv/arbeidsprogram-2019-2020",
+  "/politikk/program/arbeidsprogram/2020-2021-1": "/arkiv/arbeidsprogram-2020-2021-1",
+  "/politikk/program/arbeidsprogram/2020-2021-2": "/arkiv/arbeidsprogram-2020-2021-2",
+  "/politikk/program/arbeidsprogram/2021-2022": "/arkiv/arbeidsprogram-2021-2022",
+  "/politikk/program/arbeidsprogram/2022-2023": "/arkiv/arbeidsprogram-2022-2023",
+  "/politikk/program/arbeidsprogram/2023-2024": "/arkiv/arbeidsprogram-2023-2024",
+  "/politikk/program/arbeidsprogram/2024-2025": "/arkiv/arbeidsprogram-2024-2025",
+  "/politikk/program/arbeidsprogram/2025-2026": "/arkiv/arbeidsprogram-2025-2026"
 }

@@ -68,6 +68,16 @@ const politiskProgram = [
 
 	},
 ]
+
+// Same list as /politikk/styringsdokument on the old Lektor site, with Tufta first
+const styringsdokument = [
+	{ title: 'Tufta', path: '/politikk/tufta' },
+	{ title: 'Lovene', path: '/politikk/styringsdokument/lovene' },
+	{ title: 'Etiske føresegner', path: '/politikk/styringsdokument/etiske-foresegner' },
+	{ title: 'Økonomiske føresegner', path: '/politikk/styringsdokument/okonomiske-foresegner' },
+	{ title: 'Valnemnds­føresegner', path: '/politikk/styringsdokument/valnemndsforesegner' },
+	{ title: 'Standardlover for lokallag', path: '/politikk/styringsdokument/standardlover-for-lokallag' },
+]
 ---
 
 <Layout currentPage='/politikk'>
@@ -155,6 +165,22 @@ const politiskProgram = [
 		</nav>
 	</div>
 	</section>
+	<!--Styringsdokument: blue background with white cards on the left, as "Politiske program" above-->
+	<div class='bg-[var(--light-blue)] py-40 max-md:py-12'>
+	<section class='margined section-3-2 relative items-start'>
+		<nav class='program-nav grid grid-cols-1 gap-2 p-0'>
+			{styringsdokument.map((dokument) => (
+				<a href={dokument.path} class='program-link bg-white rounded-standard'>
+					<p class='px-5 w-full text-left text-body'>{dokument.title}</p>
+				</a>
+			))}
+		</nav>
+		<div class='sticky-center grid gap-[var(--hl-con-gap)] max-md:order-first'>
+			<h1 class='text-headline max-md:text-center'>Styrings&shy;dokument</h1>
+			<!-- From the old site's /politikk/styringsdokument -->
+			<p class='italic-serif text-subhead'>Styringsdokumenta er føresegnene eller vedtektene som styrer organisasjonen. Tufta er prinsipprogrammet vårt som legg fram ideologien og føremålet vårt.</p>
+		</div>
+	</section></div>
 	<FraasegnReact fraasegner={fraasegner} client:load />
 </Layout>
 

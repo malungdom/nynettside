@@ -30,7 +30,7 @@ for (const m of await getNyhendeMaanader()) {
 
 // Order of the sections on the page (and of the links at the top). The
 // categories of the arkiv collection sit between the two special sections.
-const REKKJEFOLGJE = ['tekst', 'fraasegner', 'soga', 'mytar', 'kampanje', 'hending', 'nyhende'];
+const REKKJEFOLGJE = ['tekst', 'fraasegner', 'arbeidsprogram', 'soga', 'mytar', 'kampanje', 'hending', 'nyhende'];
 const seksjonar = REKKJEFOLGJE.flatMap((key) => {
     if (key === 'fraasegner') return fraasegnAar.size > 0 ? [{ key, tittel: 'Fråsegner' }] : [];
     if (key === 'nyhende') return nyhendeAar.size > 0 ? [{ key, tittel: 'Nyhende frå nynorskverda' }] : [];

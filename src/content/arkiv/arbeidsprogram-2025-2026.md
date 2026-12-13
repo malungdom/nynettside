@@ -1,31 +1,19 @@
 ---
-title: "Arbeidsprogram 2025-2026"
-date: 
-slug: politikk/program/arbeidsprogram/2025-2026
-image: 
-vis_framside: false
+title: "Arbeidsprogram 2025–2026"
+date: 2025-04-06
+kategori: arbeidsprogram
 ---
 <small>Vedteke av landsmøtet i Drammen 4. - 6. april 2025.</small>
-
-
 
 ## INNLEIING
 Norsk Målungdom (NMU) skal nytte dette programmet som grunnlag i arbeidet for nynorsk, dialekt og språkmangfald. Organisasjonen skal arbeide politisk og vere med på å utforme den norske språkpolitikken. Organisatorisk skal me arbeide for å verte større og sterkare.
 
-
-
 ## 1 POLITISKE PRIORITERINGAR
 NMU skal prioritere dei følgjande sakene i den komande perioden. Me skal òg markere standpunkt i og arbeide med andre språkpolitiske saker som vert aktuelle. Under stortingsvalet hausten 2025 skal me fremje politikken vår ved å mellom anna ha kontakt med ungdomspartia og kaste lys over kva parti me er samde eller usamde med.
 
-
-
 **1.1 Språk i høgare utdanning**
 
-
-
 Høgare utdanning er ein viktig arena for å styrkje norsk som språk. Universiteta er sterkt utsette for domenetap til engelsk, og på mange studie går all undervisning på engelsk. Dette er svært uheldig, for undervisning på engelsk i staden for morsmålet viser seg å gå negativt ut over studentane si læring og prestasjonar. Det er viktig at universiteta er språkmedvitne slik at internasjonalisering ikkje skal tyde at engelsk blir det einaste språket ein kan uttrykkje seg fagleg på.
-
-
 
 NMU skal:
 
@@ -41,15 +29,9 @@ NMU skal:
 
 - bleste Termportalen som eit tiltak for å fremje norsk fagspråk
 
-
-
 **1.2 Språk i skulen**
 
-
-
 Skulen er ein viktig språkberar og fører språka våre vidare til framtidige borgarar. Me vil arbeide for at alle elevane skal sjå og bruke nynorsk i skulen. Det er viktig å leggje til rette for at nynorsk får ein styrkt posisjon i møte med bokmål. Me vil sikre at sidemålsopplæringa på ungdomsskulen og vidaregåande består, men også at elevar i barneskulen skal få møte nynorsk i tekstar tidleg. Dette er for at dei skal få eit positivt inntrykk av det før dei skal vurderast i det. Me vil at alle norske elevar skal oppleve nynorsk som ein naturleg del av den språklege identiteten sin.
-
-
 
 NMU skal:
 
@@ -67,15 +49,9 @@ NMU skal:
 
 - fremje politikken vår på dette punktet under stortingsvalet ved å mellom anna ha kontakt med  ungdomspartia og kaste lys over kva parti me er samde eller usamde med
 
-
-
 **1.3 Språkmangfald i Noreg**
 
-
-
 Noreg har alltid hatt eit mangfald av språk. Språk deler oss inn i grupper, men kan også gje oss høve til å ta del i nye grupper. Kvart språk har sitt eige perspektiv på verda, og eit mangfald av språk gjev oss difor eit mangfald av perspektiv. Dette er ei stor styrke ved det fleirspråklege samfunnet. Det er difor viktig at Noreg tar vare på språkmangfaldet sitt, og syter for at urfolks- og minoritetsspråk som opplever press frå større språk, held fram som levedyktige språk.
-
-
 
 NMU skal:
 
@@ -87,16 +63,10 @@ NMU skal:
 
 - arbeide for at fleire vedtek stadnamn på minoritetsspråka, slik til dømes Oslo har gjort på samisk
 
-
-
 ## 2 ORGANISASJON
 For å synleggjera organisasjonen, engasjere medlemmar og fremjw politikken vår, har NMU desse satsingsområda:
 
-
-
 **2.1 Utvikling**
-
-
 
 NMU skal:
 
@@ -108,11 +78,7 @@ NMU skal:
 
 - sørgje for opplæring av nye verv og god erfaringsoverføring i overlappinga til nye lokallagsstyre gjennom fadderordninga
 
-
-
 **2.2 Aktivitet**
-
-
 
 NMU skal:
 
@@ -130,11 +96,7 @@ NMU skal:
 
 - skipe til innspurtskampanje ved årsskiftet
 
-
-
 **2.2.1 Tilskipingar**
-
-
 
 NMU skal:
 
@@ -146,11 +108,7 @@ NMU skal:
 
 - tilby politiske og faglege skuleringar slik at medlemmar får ny gjev til å arbeide for politikken vår
 
-
-
 **2.2.2 Annan aktivitet**
-
-
 
 NMU skal:
 
@@ -176,12 +134,8 @@ NMU skal:
 
 - vere med på nynorskstafetten til Noregs Mållag
 
-
-
 ## 3 UTVAL
 Norsk Målungdom har fleire utval med konkrete oppgåver.
-
-
 
 - Landsstyret skal setja ned og konkretisere mandat for bladstyret, som har ansvar for å gje ut og skaffe innkommer til Motmæle. Bladstyret skal gje ut minst tre Motmæle i perioden.
 

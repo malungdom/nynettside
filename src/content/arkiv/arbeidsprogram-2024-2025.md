@@ -1,31 +1,19 @@
 ---
-title: ""
-date: 
-slug: politikk/program/arbeidsprogram/2024-2025
-image: 
-vis_framside: false
+title: "Arbeidsprogram 2024–2025"
+date: 2024-04-07
+kategori: arbeidsprogram
 ---
 <small>Vedteke av landsmøtet på Vinstra 5. - 7. april 2024.</small>
-
-
 
 ## INNLEIING
 Norsk Målungdom (NMU) skal nytte dette programmet som grunnlag i arbeidet for nynorsk, dialekt og språkmangfald. Organisasjonen skal arbeide politisk og vera med på å utforme den norske språkpolitikken. Organisatorisk skal me arbeide for å verte større og sterkare.
 
-
-
 ## 1 POLITISKE PRIORITERINGAR
 NMU skal prioritere dei følgjande sakene i den komande perioden. Me skal òg markere standpunkt i og arbeida med andre språkpolitiske saker som vert aktuelle.
 
-
-
 **1.1. Språk i skulen**
 
-
-
 Skulen er ein viktig språkberar og fører språka våre vidare til framtidige borgarar. Me vil arbeide for at alle elevane skal sjå og bruke nynorsk i skulen. Det er viktig å leggje til rette for at nynorsk får ein styrkt posisjon i møte med bokmål i skulen. Difor er det viktig å sikre tidleg sidemålsopplæring, då dette vil skape interesse for språk og kultur allereie i dei første skuleåra. Dette vil hjelpe elevane til å oppleve nynorsk som ein naturleg del av den språklege identiteten deira.
-
-
 
 NMU skal:
 
@@ -41,15 +29,9 @@ NMU skal:
 
 - arbeida for at skuleeigarane følgjer opp dei nye språkkrava i opplæringslova
 
-
-
 **1.2 Språk i ein digital kvardag**
 
-
-
 Det digitale landskapet me lever i, er stadig i utvikling, og har vorte ein vesentleg del av kvardagen vår. Me er avhengige av digitale plattformer og programvare for å arbeide, kommunisere, og få tilgang til informasjon. Diverre kan det vera utfordrande å finne digitale plattformar og programvare som er tilgjengleg på språket vårt. Difor er det særs viktig at det blir produsert programvare og andre digitale plattformer på språket til brukarane. Gjennom eit auka fokus på nynorsk i det digitale landskapet kan me bidra til å styrkje nynorsk som språkval og sikre at språket blir ivareteke og får ein sterkare posisjon også i den digitale verda.
-
-
 
 NMU skal:
 
@@ -63,15 +45,9 @@ NMU skal:
 
 - lære ungdomar meir om den norske målstoda og dele dette gjennom sosiale medium
 
-
-
 **1.3 Språkmangfald i Noreg**
 
-
-
 I Noreg har me alltid hatt eit mangfald av språk. I det fleirspråklege samfunnet må alle ha rett til å nytte språket sitt, for det er ein viktig del av identiteten vår. Språk deler oss inn i grupper, men kan også gje oss høve til å ta del i nye grupper. Kvart språk har sin eigen måte å sjå røynda på. Eit mangfald av språk gjev oss eit mangfald av perspektiv, og dette mangfaldet er ein styrke for alle i Noreg.
-
-
 
 NMU skal:
 
@@ -83,16 +59,10 @@ NMU skal:
 
 - arbeide for at fleire vedtek stadnamn på minoritetsspråka, slik til dømes Oslo har gjort på samisk
 
-
-
 ## 2 ORGANISASJON
 For å synleggjera organisasjonen, engasjere medlemmar og fremja politikken vår, har NMU desse satsingsområda:
 
-
-
 **2.1 Utvikling**
-
-
 
 NMU skal:
 
@@ -110,11 +80,7 @@ NMU skal:
 
 - laga ei landsstyrehandbok som gjev ei innføring i møteskikk og møtekultur
 
-
-
 **2.2 Aktivitet**
-
-
 
 NMU skal:
 
@@ -130,11 +96,7 @@ NMU skal:
 
 - skipa til minst tre fysiske landsstyremøte i perioden
 
-
-
 **2.2.1 Tilskipingar**
-
-
 
 NMU skal:
 
@@ -146,11 +108,7 @@ NMU skal:
 
 - tilby politiske og faglege skuleringar slik at medlemmar får ny gjev til å arbeide for politikken vår
 
-
-
 **2.2.2 Annan aktivitet**
-
-
 
 NMU skal:
 
@@ -176,12 +134,8 @@ NMU skal:
 
 - vere med på nynorskstafetten til Noregs Mållag
 
-
-
 ## 3 UTVAL
 Norsk Målungdom har fleire utval med konkrete oppgåver.
-
-
 
 - Landsstyret skal setja ned og konkretisere mandat for bladstyret, som har ansvar for å gje ut og skaffe innkommer til Motmæle. Bladstyret skal gje ut minst tre Motmæle i perioden.
 

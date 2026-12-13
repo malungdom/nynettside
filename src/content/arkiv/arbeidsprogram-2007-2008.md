@@ -1,7 +1,7 @@
 ---
 title: "Arbeidsprogram 2007–2008"
 date: 2007-03-18
-kategori: program
+kategori: arbeidsprogram
 kjelde:
   - http://www.nynorsk.no/nmu/omnmu/meiningar/arbprog0708.shtml
 ---

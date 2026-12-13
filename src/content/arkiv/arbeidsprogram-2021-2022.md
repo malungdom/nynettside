@@ -1,31 +1,19 @@
 ---
-title: ""
-date: 
-slug: politikk/program/arbeidsprogram/2021-2022
-image: 
-vis_framside: false
+title: "Arbeidsprogram 2021–2022"
+date: 2021-04-25
+kategori: arbeidsprogram
 ---
 <small>Vedteke av det digitale landsmøtet 24.–25. april 2021.</small>
-
-
 
 ## INNLEIING
 Norsk Målungdom (NMU) skal bruka dette programmet som grunnlag i arbeidet for nynorsk, dialekt og språkmangfald. Organisasjonen skal arbeida politisk og vera med på å utforma den norske språkpolitikken. Organisatorisk skal me arbeida for å verta større og sterkare.
 
-
-
 ## 1 POLITISKE PRIORITERINGAR
 NMU skal prioritera dei følgjande sakene i den komande perioden. Me skal òg markera standpunkt i og arbeida med andre språkpolitiske saker som vert aktuelle.
 
-
-
 **1.1 Språk i høgare utdanning**
 
-
-
 Høgare utdanning er spesielt utsett for domenetap til engelsk, men er ein viktig arena for å styrkja språket vårt. Det akademiske språket i Noreg er i stor grad etablert som bokmål, og det er ein stor mangel på akademisk språk på nynorsk. Universitets- og høgskulesektoren har ei lovfesta plikt til å taka vare på, og utvikla norsk fagspråk. NMU skal: 
-
-
 
 - jobba for at denne plikta skal fylgjast opp
 
@@ -39,15 +27,9 @@ Høgare utdanning er spesielt utsett for domenetap til engelsk, men er ein vikti
 
 - arbeide for å skapa fokus på rundt desse punkta opp mot stortingsvalet 2021.
 
-
-
 **1.2 Stortingsval**
 
-
-
 Hausten 2021 er det stortingsval. NMU skal:
-
-
 
 - fremja språkpolitikk som sak i valkampen
 
@@ -57,32 +39,18 @@ Hausten 2021 er det stortingsval. NMU skal:
 
 - gje medlemar og andre oversyn over språkpolitikken til dei ulike partia
 
-
-
 **1.3 Språk i skulen**
-
-
 
 NMU skal:
 
-
-
 - halda fram arbeidet med den nye opplæringslova, og syrgje for at lova tek vare på rettane til brukarar av nynorsk og andre minoritetsspråk
-
-
 
 ## 2 ORGANISASJON
 For å synleggjera organisasjonen, engasjera medlemar og fremja politikken vår, har NMU desse satsingsområda:
 
-
-
 **2.1 Utvikling**
 
-
-
 NMU skal: 
-
-
 
 - ha 1 050 teljande medlemar ved årsslutt 2021
 
@@ -100,15 +68,9 @@ NMU skal:
 
 - bruka kommunikasjonsstrategien til å synleggjera organisasjonen
 
-
-
 **2.2 Aktivitet**
 
-
-
 NMU skal:
-
-
 
 - synleggjera seg for medlemmane ved å skipa til ulike arrangement
 
@@ -118,15 +80,9 @@ NMU skal:
 
 - arrangera innspurtskampanje ved årsskiftet
 
-
-
 **2.2.1 Tilskipingar og jubileumsaktivitet**
 
-
-
 NMU skal:
-
-
 
 - arrangera jubileumsfeiring knytt til at NMU fyller 60 år
 
@@ -136,15 +92,9 @@ NMU skal:
 
 - tilby skuleringar på arrangementa, slik at medlemar får ny gjev til å arbeida for politikken vår
 
-
-
 **2.2.3 Anna aktivitet**
 
-
-
 NMU skal:
-
-
 
 - hjelpa elevar og studentar som treng det med å klaga på brot på språklege rettar
 
@@ -158,13 +108,8 @@ NMU skal:
 
 - dela ut Dialektprisen til eit godt dialektføredøme for ungdom
 
-
-
 ## 3 UTVAL
 
-
 Norsk Målungdom har fleire utval som har konkrete oppgåver. NMU skal leggja til rette for at:
-
-
 
 - Landsstyret skal setja ned og konkretisera mandat for bladstyret, som har ansvar for å gjeva ut og skaffa innkomer til Motmæle. Bladstyret skal gjeva ut tre Motmæle i perioden.

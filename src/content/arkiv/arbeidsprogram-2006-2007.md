@@ -1,7 +1,7 @@
 ---
 title: "Arbeidsprogram 2006–2007"
 date: 2006-03-26
-kategori: program
+kategori: arbeidsprogram
 kjelde:
   - http://www.nynorsk.no/nmu/omnmu/meiningar/arbprog0607.rtf
 ---

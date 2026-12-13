@@ -1,31 +1,19 @@
 ---
-title: ""
-date: 
-slug: politikk/program/arbeidsprogram/2022-2023
-image: 
-vis_framside: false
+title: "Arbeidsprogram 2022–2023"
+date: 2022-03-20
+kategori: arbeidsprogram
 ---
 <small>Vedteke av landsmøtet 18.–20. mars 2022.</small>
-
-
 
 ## INNLEIING
 Norsk Målungdom (NMU) skal nytte dette programmet som grunnlag i arbeidet for nynorsk, dialekt og språkmangfald. Organisasjonen skal arbeide politisk og vera med på å utforme den norske språkpolitikken. Organisatorisk skal me arbeide for å verte større og sterkare.
 
-
-
 ## 1 POLITISKE PRIORITERINGAR
 NMU skal prioritere dei følgjande sakene i den kommande perioden. Me skal òg markere standpunkt i og arbeida med andre språkpolitiske saker som vert aktuelle.
 
-
-
 **1.1 Språk i høgare utdanning**
 
-
-
 Høgare utdanning er ein viktig arena for å styrkje språket vårt, men er spesielt utsett for domenetap til engelsk. Det akademiske språket i Noreg er i stor grad etablert som bokmål, og det er ein stor mangel på akademisk språk på nynorsk. Universitets- og høgskulesektoren har ei lovfesta plikt til å ta vare på og utvikle norsk fagspråk. NMU skal jobbe for
-
-
 
 - at denne plikta vert følgd opp
 
@@ -39,15 +27,9 @@ Høgare utdanning er ein viktig arena for å styrkje språket vårt, men er spes
 
 - at studentar ved private utdanningsinstitusjonar skal ha like gode språkrettar som ved offentlege institusjonar
 
-
-
 **1.2 Språk i grunnskule og vidaregåande utdanning**
 
-
-
 Halvparten av nynorskelevane på grunnskulen byter hovudmål når dei begynner på vidaregåande. Dårleg opplæring, avgrensa ressursar, som til dømes Chromebooks utan støtte for nynorsk, gjer det frustrerande for elevane. Haldninga til nynorsk har også vore avgjerande for elevar som byter målform. NMU skal jobbe for
-
-
 
 - å gå målferd og vitja på ungdomsskular og vidaregåande skular, for auka synleggjering
 
@@ -59,15 +41,9 @@ Halvparten av nynorskelevane på grunnskulen byter hovudmål når dei begynner p
 
 - sikre at den nye opplæringslova blir følgd opp, og tydeleg omfattar digitale læremiddel
 
-
-
 **1.3 Kommunikasjon på fjernsyn retta mot born**
 
-
-
 Det norske språket har eit fantastisk stort mangfald, og det ønskjer me å halde på. Dialektene betyr mykje for folka som nyttar dei, for den norske kulturen og for korleis me kommuniserer med kvarandre. Difor er det viktig at borna for høyre dialekter heilt frå dei er små, og at barne-TV syner fram mangfaldet av dialekter og dialektbrukarar. NMU skal jobbe for
-
-
 
 -at eit breitt spekter av dialekter er representerte i fjernsynsproduksjonar retta mot born
 
@@ -77,36 +53,22 @@ Det norske språket har eit fantastisk stort mangfald, og det ønskjer me å hal
 
 - at fjernsynsprogram på dei andre skandinaviske språka i så lita grad som mogleg vert dubba til norsk. 
 
-
-
 **1.4 Språklova**
-
-
 
 Den nye språklova tredde i kraft 1. januar 2022. Lova har som føremål å styrke norsk språk og fremja likestilling mellom bokmål og nynorsk. § 14 inneheld spesielt eit viktig avsnitt: “Statsorgan skal gje ut dokument som er meinte til bruk i skulen, på både bokmål og nynorsk samtidig.”
 
  NMU skal jobbe for
 
-
-
 - å følgje med på at at § 14 vert følgd, og klaga dersom me oppdagar brot på paragrafen
 
 - å laga eit snøggkurs i språklova 
 
-
-
 ## 2 ORGANISASJON
 For å synleggjera organisasjonen, engasjere medlemmar og fremja politikken vår, har NMU desse satsingsområda:
 
-
-
 **2.1 Utvikling**
 
-
-
 NMU skal: 
-
-
 
 - ha 1000 teljande medlemmar ved årsslutt 2023
 
@@ -124,15 +86,9 @@ NMU skal:
 
 - sørgje for opplæring av nye verv og god erfaringsoverføring i overlappinga til nye lokallagsstyre
 
-
-
 **2.2 Aktivitet**
 
-
-
 NMU skal:
-
-
 
 - gjera seg synlege for medlemmane ved å skipe til ulike arrangement
 
@@ -144,15 +100,9 @@ NMU skal:
 
 - arrangere innspurtskampanje ved årsskiftet
 
-
-
 **2.2.1 Tilskipingar**
 
-
-
 NMU skal:
-
-
 
 - arrangere vinterleir og haustkonferanse
 
@@ -160,17 +110,11 @@ NMU skal:
 
 - tilby skuleringar på arrangementa, slik at medlemmar får ny gjev til å arbeide for politikken vår
 
-
-
 **2.2.2 Kampanje: Student på norsk**
-
-
 
 Fleire studieretningar har mykje engelsk fagstoff. Det må vera lett å vera student på norsk, både med tanke på pensum, andre læremiddel, og kommunikasjon frå utdanningsinstitusjonane. Det er  òg eit viktig prinsipp at studentar skal kunna svara på sitt eige språk i undervisingssamanheng.
 
 NMU skal
-
-
 
 - jobbe for at studentar skal sjå og møte sitt språk i undervisingssamanheng
 
@@ -180,15 +124,9 @@ NMU skal
 
 - bleste klageportalen
 
-
-
 **2.2.3 Annan aktivitet**
 
-
-
 NMU skal:
-
-
 
 - hjelpe elevar og studentar som treng det med å klaga på brot på språklege rettar
 
@@ -202,14 +140,9 @@ NMU skal:
 
 - dele ut Dialektprisen til eit godt dialektføredøme for ungdom
 
-
-
 ## 3 UTVAL
 
-
 Norsk Målungdom har fleire utval som har konkrete oppgåver.
-
-
 
 - Landsstyret skal setja ned og konkretisere mandat for Bladstyret, som har ansvar for å gje ut og skaffe innkommer til Motmæle. Bladstyret skal gje ut tre Motmæle i perioden.
 
