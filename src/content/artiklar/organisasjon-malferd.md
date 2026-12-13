@@ -15,10 +15,7 @@ Norsk Målungdom er ein ungdomsorganisasjon med 1200 elevar og studentar som kje
 
 Me plar halda eit undervisingsopplegg i norsktimen som dekkjer språkhistorie, språkpolitikk i dag og internasjonale perspektiv på språk.
 
-## 
-
 ## Kva ser opplegget ut som?
-
 Me tilpassar undervisingsopplegget etter klassetrinn, kor klassen din har kome i pensum, om du vil ha enkeltime eller dobbeltime og kor du er i landet. 
 
 Ein eller to engasjerte studentar vil besøka klassen din og ha eit opplegg som består av eit velutvikla føredrag og som involverer klassen i undervisinga.
@@ -27,11 +24,9 @@ Ein eller to engasjerte studentar vil besøka klassen din og ha eit opplegg som 
 «Der er spinnvilt at ikkje fleire skular takkar ja til dette gratisopplegget!»
 
 ## Når kan me få besøk?
-
-Me har engasjerte målungdomar i alle landsdelar samt heiltidstilsette i Oslo, og me kan reisa til alle kantar. Me etterstrever å besøka alle skulane som tar kontakt.
+Me har engasjerte målungdomar i alle landsdelar i tillegg til heiltidstilsette i Oslo, og me kan reisa til alle kantar. Me freistar å vitja alle skulane som tar kontakt med oss.
 
 ## Praktisk
-
 Alt etter kor skulen din ligg i landet er det mogleg at NMU treng å få dekt reiseutgifter. I slike tilfelle plar anten skulane, kommunen eller det lokale mållaget å hjelpa til.
 
 Me oppfordrar deg til å tipsa om oss vidare til andre lærarar på skulen din og andre skular i kommunen din slik at me kan reisa innom fleire på same turen.
