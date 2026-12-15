@@ -37,6 +37,14 @@
     --main-blue: #b2cee3;
     --main-blue: #00637d;
     --light-blue: #d7ebed;
+
+    /* The page's "white": a hair off white and slightly warm, with a fine paper
+       grain on top (black specks, about 0.5% opacity on average). Meant
+       to be felt, not seen. To tune the grain, change the .06 (strength);
+       for a flat colour, set --papir-korn to none. Cards on light blue stay
+       pure white. Use the .papir class for sections. */
+    --papir: #fffefc;
+    --papir-korn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='k' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0 0 0 -.025'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23k)'/%3E%3C/svg%3E");
     /* Text colour in cards: a very dark blue in the same hue as --light-blue
        and the main teal (#00637d) */
     --text-blue-dark: #0c2a36;
@@ -87,9 +95,13 @@
     --bleed: calc(max(0px, (100vw - var(--margined-max-width)) / 2) + 15px);
   }
 
+  body,
+  .papir {
+    background: var(--papir) var(--papir-korn);
+  }
+
   body {
     font-family: "Plus Jakarta Sans", sans-serif;
-    background-color: #ffffff;
 
     ::selection {
       background-color: var(--main-green);

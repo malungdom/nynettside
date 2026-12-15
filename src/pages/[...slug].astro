@@ -23,6 +23,34 @@ const [articles, hendingar] = await Promise.all([getCollection('artiklar'), getC
 const allItems = [...articles, ...hendingar];
 const thisSlug = article.data.slug.toString();
 
+// Browser-tab names for articles with an empty title (they show no heading).
+// One that is missing here gets the last part of its address instead.
+const fanenamn: Record<string, string> = {
+    'nynorsk': 'Nynorsk',
+    'nynorsk/byt-til-nynorsk': 'Byt til nynorsk',
+    'nynorsk/dialekt': 'Dialekt',
+    'nynorsk/ressursar': 'Nynorskressursar',
+    'nynorsk/sidemal': 'Sidemål',
+    'nynorsk/sidemal/5-gode-grunnar': '5 gode grunnar for sidemål',
+    'nynorsk/sidemal/svar': 'Svar om sidemål',
+    'organisasjon': 'Organisasjon',
+    'organisasjon/malferd/standard-malfararbrev': 'Standard målfararbrev',
+    'organisasjon/soga/leiarar': 'Leiarar gjennom soga',
+    'organisasjon/tilskipingar': 'Tilskipingar',
+    'organisasjon/tilskipingar/informasjon-til-foresette': 'Informasjon til føresette',
+    'organisasjon/valnemnda': 'Valnemnda',
+    'politikk/styringsdokument': 'Styringsdokument',
+    'politikk/styringsdokument/etiske-foresegner': 'Etiske føresegner',
+    'politikk/styringsdokument/lovene': 'Lovene',
+    'politikk/styringsdokument/okonomiske-foresegner': 'Økonomiske føresegner',
+    'politikk/styringsdokument/standardlover-for-lokallag': 'Standardlover for lokallag',
+    'politikk/styringsdokument/valnemndsforesegner': 'Valnemndsføresegner',
+    'politikk/tufta': 'Tufta',
+};
+const sti = thisSlug.replace(/^\/+|\/+$/g, '');
+const sisteLedd = (sti.split('/').pop() ?? '').replace(/-/g, ' ');
+const tittel = article.data.title || fanenamn[sti] || sisteLedd.charAt(0).toUpperCase() + sisteLedd.slice(1);
+
 const imageSrc = await bileteUrl(article.data.image);
 // Events with a sign-up link get a "Meld deg på!" button
 const paameldingslenkje = typeof article.data.paameldingslenkje === 'string' ? article.data.paameldingslenkje.trim() : '';
@@ -56,7 +84,7 @@ let subpages = allItems
 */
 ---
 
-<Layout>
+<Layout tittel={tittel}>
     <!-- Padding, not margin, for the side gutter: w-full plus margins made the page wider than the screen -->
     <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto text-center gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] grid grid-cols-1'>
         <h1 class='text-headline break-words'>{article.data.title}</h1>

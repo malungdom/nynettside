@@ -17,7 +17,7 @@ const { m, forrige, neste } = Astro.props as { m: NyhendeMaanad; forrige?: Nyhen
 const url = (x: NyhendeMaanad) => `/arkiv/nyhende/${x.aar}/${x.maanad}`;
 ---
 
-<Layout currentPage='/arkiv'>
+<Layout currentPage='/arkiv' tittel={`Nyhende ${m.namn.toLowerCase()} ${m.aar}`}>
     <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto grid grid-cols-1 gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] text-left'>
         <p class='text-small'>
             <a href='/arkiv' class='underline'>Arkivet</a> · <a href={`/arkiv#nyhende-${m.aar}`} class='underline'>Nyhende frå nynorskverda</a>

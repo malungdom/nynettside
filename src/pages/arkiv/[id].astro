@@ -23,7 +23,7 @@ const kjelder: string[] = (Array.isArray(d.kjelde) ? d.kjelde : [d.kjelde]).filt
 const imageSrc = await bileteUrl(d.image);
 ---
 
-<Layout currentPage='/arkiv'>
+<Layout currentPage='/arkiv' tittel={d.title}>
     <div class='w-full max-w-4xl px-5 md:px-0 mx-auto md:m-auto gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)] grid grid-cols-1'>
         <p class='text-small text-left'>
             <a href='/arkiv' class='underline'>Arkivet</a> · <a href={`/arkiv#${d.kategori}`} class='underline'>{kategoriTittel(d.kategori)}</a>

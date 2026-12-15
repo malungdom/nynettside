@@ -7,7 +7,7 @@ import { getAlleInnslag } from '@components/hendingar/hendingar';
 const hendingar = await getAlleInnslag();
 ---
 
-<Layout currentPage='/hendingar'>
+<Layout currentPage='/hendingar' tittel='Hendingar'>
     <!-- --hending-bakgrunn: light-blue event cards on this white page -->
     <section class='margined grid gap-[var(--hl-con-gap)] pt-[var(--hl-con-gap)] pb-[var(--global-gap)]' style='--hending-bakgrunn: var(--light-blue)'>
         <h1 class='text-headline text-center'>Tidlegare hendingar</h1>

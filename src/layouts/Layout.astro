@@ -1,7 +1,13 @@
 ---
 import '../styles/globals.css'
 
-const { currentPage, class: className } = Astro.props;
+// tittel: the page's own name, shown first in the browser tab. Left out on the front page.
+const { currentPage, tittel, class: className } = Astro.props;
+// Soft hyphens are dropped, and titles that already name NMU don't get it twice.
+const sidenamn = String(tittel ?? '').replace(/­|&shy;/g, '').trim();
+const fanetittel = !sidenamn ? 'Norsk Målungdom'
+	: sidenamn.includes('Norsk Målungdom') ? sidenamn
+	: `${sidenamn} – Norsk Målungdom`;
 import Banner from '@components/layout/banner.astro';
 import Footer from '@components/layout/footer.astro';
 ---
@@ -29,7 +35,7 @@ import Footer from '@components/layout/footer.astro';
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Norsk Målungdom</title>
+		<title>{fanetittel}</title>
 		<!-- Cloudflare Web Analytics (cookieless) -->
 		<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a6258b94d6eb4f8d86b729b7f5fc9673"}'></script>
 	</head>

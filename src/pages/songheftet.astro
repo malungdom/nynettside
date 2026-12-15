@@ -39,7 +39,7 @@ const listRanges = Object.fromEntries(lists.map((list) => [list.key, { start: li
 const defaultList = lists[0].key
 ---
 
-<Layout currentPage='/songheftet' class='bg-[var(--light-blue)]'>
+<Layout currentPage='/songheftet' tittel='Songheftet' class='bg-[var(--light-blue)]'>
     <div class='flex flex-col items-center px-5'>
         <h1 class='page-title text-headline text-center pt-[var(--hl-con-gap)]'>Songheftet til Norsk Målungdom</h1>
         <div id='list-toggle' class='list-toggle rounded-standard' role='group' aria-label='Vel songliste' data-active={defaultList}>
@@ -86,7 +86,7 @@ const defaultList = lists[0].key
             <p class='text-white text-subhead'>Gå til songteksten</p>
         </a>
     </section>
-    <section id='song-section' class='bg-[var(--light-blue)] bg-white py-[var(--hl-con-gap)]'>
+    <section id='song-section' class='papir py-[var(--hl-con-gap)]'>
         <div class='margined text-center'>
             {songData.map((song, i) => (
                 <div id={`song-${i}`} class='hidden'>
